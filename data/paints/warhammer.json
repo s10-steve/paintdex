@@ -60,12 +60,22 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-aeldari-emerald",
+    "name": "Aeldari Emerald",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#008973",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-aethermatic-blue",
     "name": "Aethermatic Blue",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#1C7E92",
+    "hex": "#82BCC8",
     "code": null,
     "discontinued": false
   },
@@ -75,7 +85,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#706542",
+    "hex": "#D0BF6D",
     "code": null,
     "discontinued": false
   },
@@ -145,7 +155,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#004F63",
+    "hex": "#007B9B",
     "code": null,
     "discontinued": false
   },
@@ -185,7 +195,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#A5BED4",
+    "hex": "#F6FBFF",
     "code": null,
     "discontinued": false
   },
@@ -413,12 +423,42 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-asurmen-blue",
+    "name": "Asurmen Blue",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#0083CA",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-baal-red",
+    "name": "Baal Red",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#D51C29",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-bad-moon-yellow",
+    "name": "Bad Moon Yellow",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#FFE100",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-basilicanum-grey",
     "name": "Basilicanum Grey",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#212121",
+    "hex": "#989897",
     "code": null,
     "discontinued": false
   },
@@ -489,7 +529,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#232324",
+    "hex": "#434345",
     "code": null,
     "discontinued": false
   },
@@ -499,7 +539,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#171717",
+    "hex": "#6A6A69",
     "code": null,
     "discontinued": false
   },
@@ -529,7 +569,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#860B0E",
+    "hex": "#C11519",
     "code": null,
     "discontinued": false
   },
@@ -1012,12 +1052,32 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-briar-queen-chill",
+    "name": "Briar Queen Chill",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#91BDCA",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-celestium-blue",
+    "name": "Celestium Blue",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#275996",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-creed-camo",
     "name": "Creed Camo",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#145D2E",
+    "hex": "#5D9272",
     "code": null,
     "discontinued": false
   },
@@ -1037,7 +1097,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#3E1A17",
+    "hex": "#754A47",
     "code": null,
     "discontinued": false
   },
@@ -1057,7 +1117,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#00110F",
+    "hex": "#004E45",
     "code": null,
     "discontinued": false
   },
@@ -1107,7 +1167,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#98615B",
+    "hex": "#D89987",
     "code": null,
     "discontinued": false
   },
@@ -1553,12 +1613,32 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-doomfire-magenta",
+    "name": "Doomfire Magenta",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#EC008C",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-dreadful-visage",
+    "name": "Dreadful Visage",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#E4D3DF",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-flesh-tearers-red",
     "name": "Flesh Tearers Red",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#4B0402",
+    "hex": "#880E0B",
     "code": null,
     "discontinued": false
   },
@@ -1614,12 +1694,22 @@
     "metallic": true
   },
   {
+    "id": "warhammer-frostheart",
+    "name": "Frostheart",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#003B54",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-fyreslayer-flesh",
     "name": "Fyreslayer Flesh",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#724E3C",
+    "hex": "#BD7866",
     "code": null,
     "discontinued": false
   },
@@ -1735,12 +1825,22 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-garaghaks-sewer",
+    "name": "Garaghak's Sewer",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#8D6019",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-gore-grunta-fur",
     "name": "Gore-Grunta Fur",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#613B1F",
+    "hex": "#8F4001",
     "code": null,
     "discontinued": false
   },
@@ -1822,7 +1922,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#25698A",
+    "hex": "#AAC9DA",
     "code": null,
     "discontinued": false
   },
@@ -1832,7 +1932,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#94300E",
+    "hex": "#E96134",
     "code": null,
     "discontinued": false
   },
@@ -1862,7 +1962,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#9F4639",
+    "hex": "#D1A194",
     "code": null,
     "discontinued": false
   },
@@ -1908,12 +2008,22 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-gutrippa-flesh",
+    "name": "Gutrippa Flesh",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#94B18E",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-hexwraith-flame",
     "name": "Hexwraith Flame",
     "brand": "Warhammer",
-    "range": "Technical",
-    "type": "technical",
-    "hex": "#29A236",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#00A237",
     "code": null,
     "discontinued": false
   },
@@ -2073,12 +2183,32 @@
     "discontinued": true
   },
   {
+    "id": "warhammer-imperial-fist",
+    "name": "Imperial Fist",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#FDBA12",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-ironjawz-yellow",
+    "name": "Ironjawz Yellow",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#FFCF62",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-iyanden-yellow",
     "name": "Iyanden Yellow",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#DB7F0C",
+    "hex": "#FBC827",
     "code": null,
     "discontinued": false
   },
@@ -2346,12 +2476,32 @@
     "discontinued": true
   },
   {
+    "id": "warhammer-karandras-green",
+    "name": "Karandras Green",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#00A850",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-kroxigor-scales",
+    "name": "Kroxigor Scales",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#0099AA",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-leviadon-blue",
     "name": "Leviadon Blue",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#000A13",
+    "hex": "#002D59",
     "code": null,
     "discontinued": false
   },
@@ -2527,12 +2677,42 @@
     "discontinued": true
   },
   {
+    "id": "warhammer-leviathan-purple",
+    "name": "Leviathan Purple",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#27004B",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-luxion-purple",
+    "name": "Luxion Purple",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#431E75",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-magmadroth-flame",
+    "name": "Magmadroth Flame",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#F26524",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-magos-purple",
     "name": "Magos Purple",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#7A3F6E",
+    "hex": "#C2A7C3",
     "code": null,
     "discontinued": false
   },
@@ -2637,12 +2817,22 @@
     "discontinued": true
   },
   {
+    "id": "warhammer-mantis-warriors-green",
+    "name": "Mantis Warriors Green",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#8FB15D",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-militarum-green",
     "name": "Militarum Green",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#6B7711",
+    "hex": "#989C4D",
     "code": null,
     "discontinued": false
   },
@@ -2773,7 +2963,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#6C4C00",
+    "hex": "#D99A00",
     "code": null,
     "discontinued": false
   },
@@ -2832,9 +3022,9 @@
     "id": "citadel-nighthaunt-gloom",
     "name": "Nighthaunt Gloom",
     "brand": "Warhammer",
-    "range": "Technical",
-    "type": "technical",
-    "hex": "#3A686E",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#4C838A",
     "code": null,
     "discontinued": false
   },
@@ -2954,7 +3144,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#00591E",
+    "hex": "#00832B",
     "code": null,
     "discontinued": false
   },
@@ -3054,7 +3244,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#718025",
+    "hex": "#C8CEA3",
     "code": null,
     "discontinued": false
   },
@@ -3367,12 +3557,32 @@
     "metallic": true
   },
   {
+    "id": "warhammer-pylar-glacier",
+    "name": "Pylar Glacier",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#74C0EB",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-ratling-grime",
+    "name": "Ratling Grime",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#8E8684",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-shyish-purple",
     "name": "Shyish Purple",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#2B0E42",
+    "hex": "#573F6A",
     "code": null,
     "discontinued": false
   },
@@ -3417,12 +3627,22 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-sigvald-burgundy",
+    "name": "Sigvald Burgundy",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#810054",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-skeleton-horde",
     "name": "Skeleton Horde",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#A4966F",
+    "hex": "#EBE2C2",
     "code": null,
     "discontinued": false
   },
@@ -3513,7 +3733,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#694C29",
+    "hex": "#B26B0C",
     "code": null,
     "discontinued": false
   },
@@ -3573,7 +3793,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#1F486B",
+    "hex": "#8FADC8",
     "code": null,
     "discontinued": false
   },
@@ -3782,12 +4002,32 @@
     "discontinued": false
   },
   {
+    "id": "warhammer-stormfiend",
+    "name": "Stormfiend",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#00628F",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-striking-scorpion-green",
+    "name": "Striking Scorpion Green",
+    "brand": "Warhammer",
+    "range": "Contrast",
+    "type": "contrast",
+    "hex": "#12B259",
+    "code": null,
+    "discontinued": false
+  },
+  {
     "id": "citadel-talassar-blue",
     "name": "Talassar Blue",
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#003B70",
+    "hex": "#0073C2",
     "code": null,
     "discontinued": false
   },
@@ -3937,7 +4177,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#005862",
+    "hex": "#008DA5",
     "code": null,
     "discontinued": false
   },
@@ -4139,7 +4379,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#091948",
+    "hex": "#294F86",
     "code": null,
     "discontinued": false
   },
@@ -4250,7 +4490,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#60001C",
+    "hex": "#8F0243",
     "code": null,
     "discontinued": false
   },
@@ -4330,7 +4570,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#005E26",
+    "hex": "#00964E",
     "code": null,
     "discontinued": false
   },
@@ -4481,7 +4721,7 @@
     "brand": "Warhammer",
     "range": "Contrast",
     "type": "contrast",
-    "hex": "#432822",
+    "hex": "#6A504B",
     "code": null,
     "discontinued": false
   },

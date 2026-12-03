@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-03
+
+### Added
+
+- **The whole Contrast range: 24 paints we were missing.** We only had the
+  original 2019–20 Contrast paints, so nothing from the 2022 expansion
+  appeared: Ratling Grime, Bad Moon Yellow, Baal Red, Leviathan Purple,
+  Kroxigor Scales, Garaghak's Sewer and the other eighteen. All 61 Contrast
+  paints are in now, with their own pages and alternatives, and you can add
+  them to your paints. The new Bad Moon Yellow is a separate paint from the
+  old Foundation one of the same name.
+
+### Changed
+
+- **Contrast colours now look the way they do on a model.** Our Contrast
+  swatches showed the paint as it looks in the pot, much darker than it goes
+  on: Basilicanum Grey was almost black and Space Wolves Grey a deep navy. Other
+  brands' one-coat paints, like Speedpaint and Xpress Color, are shown as
+  they look painted over white, so a Contrast paint rarely came up as a
+  match for its nearest Speedpaint. Every Contrast paint now uses
+  the over-white colour too, so matches between brands make sense. The cost:
+  alternatives for any Contrast paint, and any paint that matched one, have
+  shifted. If you have a Contrast paint in a scheme, its bar is now lighter.
+- **Hexwraith Flame and Nighthaunt Gloom are filed under Contrast**, where
+  Games Workshop moved them in 2022, rather than Technical. They're the same
+  paints, so they stay in your collection and schemes.
+
 ## [0.16.0] - 2026-09-28
 
 ### Added
