@@ -112,6 +112,13 @@ licensed under the MIT License (© 2022 Rick Fleuren / the Miniature Painter Pro
 team). The import step lives in
 [`scripts/import-source.mjs`](../../scripts/import-source.mjs).
 
+The Warhammer Contrast hexes, and the 24 Contrast paints from the 2022 expansion
+that upstream lacks, come from
+[Basecoat Lab](https://basecoatlab.com/ranges/citadel-contrast)'s swatches,
+which show each paint over white. That's how other brands' one-coat paints
+(Speedpaint, Xpress Color) are already recorded, and upstream's darker in-pot
+values matched poorly against them. A re-import would put the old values back.
+
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
 
