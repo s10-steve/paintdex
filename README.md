@@ -156,8 +156,8 @@ checks changes, and CI runs it on every PR.
 The initial paint data was imported from the MIT-licensed
 [`Arcturus5404/miniature-paints`](https://github.com/Arcturus5404/miniature-paints)
 dataset (© 2022 Rick Fleuren / the Miniature Painter Pro team). Warhammer
-Contrast colours come from [Basecoat Lab](https://basecoatlab.com/ranges/citadel-contrast)'s
-swatches. Hex values are
+Contrast paints take their colours from Games Workshop's official Warhammer
+Colour chart. Hex values are
 best-effort and community-correctable. See
 [`data/paints/README.md`](data/paints/README.md) for details.
 

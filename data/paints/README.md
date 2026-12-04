@@ -112,12 +112,15 @@ licensed under the MIT License (© 2022 Rick Fleuren / the Miniature Painter Pro
 team). The import step lives in
 [`scripts/import-source.mjs`](../../scripts/import-source.mjs).
 
-The Warhammer Contrast hexes, and the 24 Contrast paints from the 2022 expansion
-that upstream lacks, come from
-[Basecoat Lab](https://basecoatlab.com/ranges/citadel-contrast)'s swatches,
-which show each paint over white. That's how other brands' one-coat paints
-(Speedpaint, Xpress Color) are already recorded, and upstream's darker in-pot
-values matched poorly against them. A re-import would put the old values back.
+All 61 Warhammer Contrast hexes are sampled from Games Workshop's official
+[Warhammer Colour chart](https://images.ctfassets.net/ur4mtvpiojcu/2c4LUxfCxdfRyH9EP4J071/882fe0bd96dca477e43263e90e68a71f/LPB_P-25-WHColourChat.jpg).
+That includes the 24 from the 2022 expansion that upstream lacks. Each swatch
+there is a flat colour that fades to shadow over its right third, so every
+paint was read from the same spot: a 9×9 median at 80% across and 92% down.
+Further right, dark paints like Garaghak's Sewer come out almost black; further
+left, the colour is the pale over-white tone that v0.17.0 briefly used and that
+read far too light in the scheme designer. A re-import would bring back
+upstream's older Contrast values and drop the 2022 paints.
 
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.

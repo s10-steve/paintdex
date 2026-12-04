@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-04
+
+### Fixed
+
+- **Contrast colours now come from Games Workshop's own chart.** In 0.17.0
+  we showed every Contrast paint as it looks brushed over white. In the
+  scheme designer that was far too light: a Contrast layer read as a pale
+  tint rather than the deep colour it gives a model. Now all 61 take their
+  colour from GW's official Warhammer Colour chart, read from the same spot
+  on every swatch: where the colour has deepened but before it fades to
+  shadow. That puts the whole range on one consistent footing. Before
+  0.17.0, the older paints mixed near-blacks with much brighter colours.
+  Now Dark Angels Green reads as a deep green rather than black, and
+  Gryph-Charger Grey as the grey-green on the pot. The trade-off: matches
+  between a Contrast paint and another brand's one-coat paint, such as
+  Speedpaint or Xpress Color, are looser again, because those are still
+  recorded over white.
+
 ## [0.17.0] - 2026-12-03
 
 ### Added
