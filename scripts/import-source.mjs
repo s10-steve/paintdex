@@ -9,9 +9,8 @@
  * **It rewrites each output file wholesale — diff before committing.** It
  * knows nothing about paints added by hand (Warhammer Tone Pro, the 24
  * Contrast paints from 2022, Army Painter's John Blanche range), nor that every
- * Warhammer Contrast hex was re-based by hand onto over-white swatches (upstream
- * has darker in-pot values, which a re-import would restore), and nothing about
- * the categorisation
+ * Warhammer Contrast hex was sampled by hand from GW's colour chart (a re-import
+ * restores upstream's values), and nothing about the categorisation
  * migration's one-off fixes (`scripts/categorise/`: the old-formula Game Air
  * split, paints moved to their right range, codes reassigned after splitting
  * merged records). What it does carry forward, by id, is each existing
