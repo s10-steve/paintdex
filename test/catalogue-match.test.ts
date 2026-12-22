@@ -201,6 +201,29 @@ describe("cataloguePaintId", () => {
       expect(cataloguePaintId({ ...saved, code: "99.999", hex: "#424345" }, all)).toBe(dark.id);
     });
 
+    it("prefers the paint of that name and colour when its code has moved", () => {
+      // WP1405 is on both today. Once one is corrected, a scheme that saved the
+      // old code must not resolve to the paint that kept it.
+      const corrected = [
+        paint("ap-brown", "Basilisk Brown", "Army Painter", "Warpaints", {
+          hex: "#CF8100",
+          code: "WP1405",
+        }),
+        paint("ap-beige", "Brainmatter Beige", "Army Painter", "Warpaints", {
+          hex: "#F1F2E2",
+          code: "WP9999",
+        }),
+      ];
+      const q = {
+        ...query("Brainmatter Beige", "Army Painter", "Warpaints"),
+        code: "WP1405",
+        hex: "#F1F2E2",
+      };
+      expect(cataloguePaintId(q, corrected)).toBe("ap-beige");
+      // With no colour to go on, the code is still the better evidence.
+      expect(cataloguePaintId({ ...q, hex: undefined }, corrected)).toBe("ap-brown");
+    });
+
     it("lets the name decide when two paints carry one code", () => {
       const shared = [
         paint("ap-brown", "Basilisk Brown", "Army Painter", "Warpaints", { code: "WP1405" }),

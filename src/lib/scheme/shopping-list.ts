@@ -18,10 +18,10 @@
  * - **One row per catalogue paint.** A basecoat used on three elements is one
  *   pot, listed once with the elements it's used on, in first-appearance order.
  * - **A scheme paint has no catalogue id** (see "My paints" in CLAUDE.md), so
- *   ids come from `cataloguePaintId`, which matches on name and maker and knows
- *   the old "Citadel" brand. An ingredient it can't resolve — a custom colour,
- *   or a paint that has been renamed — is `unmatched` rather than dropped, so
- *   the counts add up to what's on screen.
+ *   ids come from `cataloguePaintId`, which matches on the maker's code, then on
+ *   name and maker, and knows the old "Citadel" brand. An ingredient it can't
+ *   resolve — a custom colour, or a renamed paint with no code — is `unmatched`
+ *   rather than dropped, so the counts add up to what's on screen.
  * - **"Closest you own" is like-for-like, then by colour.** A candidate has to be
  *   the same kind of paint (`paintGroup`: an opaque paint for an opaque one, a
  *   wash for a wash), in the same binder, with the same metallic finish, and

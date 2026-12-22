@@ -153,18 +153,21 @@ export function cataloguePaintId(
   if (!paint.name || !paint.brand) return null;
 
   const { code, narrow, wide } = indexOf(paints);
+  const byName =
+    narrow.get(narrowKey(paint.brand, paint.range, paint.name)) ??
+    wide.get(wideKey(paint.brand, paint.name));
 
   // A code isn't quite unique in our data (Army Painter's WP1405 is on two
   // paints), so among several the name decides, then the colour. A code we no
   // longer have falls through to the name: codes get corrected too.
   const coded = paint.code ? code.get(codeKey(paint.brand, paint.code)) : undefined;
-  if (coded) {
-    const named = coded.filter((p) => norm(p.name) === norm(paint.name));
-    return closest(named.length ? named : coded, paint.hex);
-  }
+  if (!coded) return closest(byName, paint.hex);
 
-  return (
-    closest(narrow.get(narrowKey(paint.brand, paint.range, paint.name)), paint.hex) ??
-    closest(wide.get(wideKey(paint.brand, paint.name)), paint.hex)
-  );
+  const agreed = coded.filter((p) => norm(p.name) === norm(paint.name));
+  if (agreed.length) return closest(agreed, paint.hex);
+
+  // The code and the name point at different paints. Either the maker renamed
+  // this one and reused its name, or we corrected a code that was on the wrong
+  // record. The colour tells those apart; the code comes first, so it wins a tie.
+  return closest([...coded, ...(byName ?? [])], paint.hex);
 }

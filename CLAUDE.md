@@ -1066,7 +1066,9 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
     directions of `io.ts`. Miss one and it silently falls back to the name.
   - **Codes aren't quite unique** (Army Painter WP1405 and Vallejo 72.483 are
     each on two records), so among several the name decides, then the colour. An
-    unknown code falls through to the name, because codes get corrected too.
+    unknown code falls through to the name, because codes get corrected too. A
+    code whose records all have another name is either a rename or a code we
+    moved, so the colour picks between those records and the name's.
   - **Hex is never part of a key, only the tie-break.** Catalogue hexes get
     corrected, and keying on colour would break every older scheme the day one
     landed. But Vallejo Model Color has two paints called "Dark Blue Grey"
