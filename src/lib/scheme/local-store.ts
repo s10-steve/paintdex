@@ -12,13 +12,25 @@
  * and was re-inserted as a brand-new row. With a binding, "which row is this?"
  * is a fact, not an inference — see `planReload` in `./sync.ts`.
  *
- * `syncedCanon` is the canonical form of what we last *successfully* wrote to
- * that row. It answers the other half of the question: if it still matches the
- * document, we have nothing unflushed and the server's copy can safely win; if
- * it doesn't, the editor holds edits that never reached Supabase (the autosave
- * debounce is 1s and there's no `pagehide` flush) and they must not be thrown
- * away. Comparing timestamps instead would be unsound — `updated_at` comes from
- * the server's `now()`, and the client's clock is its own.
+ * `syncedCanon` is the canonical form of what we last *successfully* wrote to,
+ * or loaded from, that row, and `version` is the row's version at that moment.
+ * Together they are the **base** of a three-way merge: `planReload` compares the
+ * document and the server's copy against them to tell "I have unflushed edits"
+ * from "someone else saved since" — and to notice when it is both. Comparing
+ * timestamps instead would be unsound: `updated_at` comes from the server's
+ * `now()`, and the client's clock is its own.
+ *
+ * **This is a snapshot for the next page load, not shared state.** Every
+ * visualiser tab in a browser writes this one key, so what it holds at any
+ * moment is whichever tab wrote last. A tab therefore reads it exactly once, at
+ * mount, to restore itself, and from then on its binding lives in its own
+ * memory (`useLocalScheme`). v0.17.1 read the binding back from here on every
+ * tab focus: one tab opening "Death Guard" re-pointed a second tab, editing
+ * "Raptors", at the Death Guard row — and the second tab's autosave wrote
+ * Raptors over it. For the same reason the document and its binding are only
+ * ever written together, by one tab, as one `writeLocalDoc`: written as two
+ * patches from two tabs, a reload could pair one tab's scheme with the other's
+ * binding, which is the same overwrite by a different road.
  *
  * Everything here is lazy and defensive: no module-level `localStorage` access
  * (the pages are statically prerendered), and a corrupt or half-written payload
@@ -37,8 +49,21 @@ export const SCHEME_STORE_KEY = "paintdex-scheme-v1";
 export type SchemeBinding = {
   id: string;
   userId: string;
-  /** `canonicalScheme()` of the last thing we successfully saved to that row. */
+  /** `canonicalScheme()` of the last copy this editor and that row agreed on. */
   syncedCanon: string;
+  /**
+   * The row's `version` when they agreed. Absent from a binding stored before
+   * versions existed; `planReload` then falls back to comparing content, and
+   * records one.
+   */
+  version?: number;
+  /**
+   * `canonicalScheme()` of a save that was sent and never heard back from. The
+   * server may or may not hold it — a dropped response looks the same as a
+   * dropped request — so if the row turns out to contain exactly this, the
+   * change is ours and not somebody else's. See `planReload`.
+   */
+  sentCanon?: string;
 };
 
 export type LocalDoc = {
@@ -54,7 +79,9 @@ const isBinding = (v: unknown): v is SchemeBinding => {
   return (
     typeof b.id === "string" &&
     typeof b.userId === "string" &&
-    typeof b.syncedCanon === "string"
+    typeof b.syncedCanon === "string" &&
+    (b.version === undefined || (typeof b.version === "number" && Number.isInteger(b.version))) &&
+    (b.sentCanon === undefined || typeof b.sentCanon === "string")
   );
 };
 
@@ -94,17 +121,6 @@ export function writeLocalDoc(doc: LocalDoc): void {
 }
 
 /**
- * Merge fields into the stored document.
- *
- * Two hooks write this key: `useLocalScheme` owns `scheme`/`blend`, and
- * `useSchemeSync` owns `binding`. Read-merge-write keeps them from clobbering
- * each other's field without either having to own the other's state.
- */
-export function patchLocalDoc(patch: Partial<LocalDoc>): void {
-  writeLocalDoc({ ...readLocalDoc(), ...patch });
-}
-
-/**
  * Forget a row that no longer exists — clearing the binding **and blanking the
  * document**, but only if the stored binding is for that row.
  *
@@ -131,11 +147,4 @@ export function clearBoundScheme(id: string): void {
  */
 export function clearStoredScheme(): void {
   writeLocalDoc({ scheme: emptyScheme(), blend: readLocalDoc().blend, binding: null });
-}
-
-/** Drop the binding but keep the document — what signing out does. */
-export function clearBinding(): void {
-  const doc = readLocalDoc();
-  if (!doc.binding) return;
-  writeLocalDoc({ ...doc, binding: null });
 }

@@ -4,9 +4,10 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { importSchemeObject } from "@/lib/scheme/io";
 import {
   clearStoredScheme,
-  patchLocalDoc,
   readLocalDoc,
+  writeLocalDoc,
   SCHEME_STORE_KEY,
+  type SchemeBinding,
 } from "@/lib/scheme/local-store";
 import { uid } from "@/lib/scheme/uid";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
@@ -24,6 +25,13 @@ export type LocalScheme = {
    */
   blend: boolean;
   setBlend: Dispatch<SetStateAction<boolean>>;
+  /**
+   * Which saved row this tab's document belongs to — **this tab's**, held in
+   * memory. Owned by `useSchemeSync`, which is the only thing that sets it; it
+   * lives here so it is persisted in the same write as the scheme it describes.
+   */
+  binding: SchemeBinding | null;
+  setBinding: Dispatch<SetStateAction<SchemeBinding | null>>;
   /** False during SSR and the first render; gates everything client-only. */
   mounted: boolean;
 };
@@ -36,14 +44,18 @@ export type LocalScheme = {
  * account layer lives in `useSchemeSync`, which shares this `scheme`/`setScheme`
  * pair rather than keeping a second copy.
  *
- * Two hooks write the stored document and they own different fields: this one
- * owns `scheme`/`blend`, `useSchemeSync` owns `binding` (which saved row the
- * document belongs to). Hence `patchLocalDoc` rather than a whole-payload write
- * — see `@/lib/scheme/local-store`.
+ * The stored document is a **snapshot of this tab** for the next page load: it
+ * is read once, at mount, and from then on this tab's own state is the truth.
+ * The scheme, the view preference and the binding are written together, in one
+ * effect, so the snapshot always describes one tab at one moment. Other tabs
+ * write the same key; whichever wrote last is what a reload restores, which is
+ * coherent either way — what can't happen is a scheme from one tab paired with
+ * a binding from another. See `@/lib/scheme/local-store` for what that cost.
  */
 export function useLocalScheme(): LocalScheme {
   const [scheme, setScheme] = useState<Scheme>(() => emptyScheme());
   const [blend, setBlend] = useState(false);
+  const [binding, setBinding] = useState<SchemeBinding | null>(null);
   const [mounted, setMounted] = useState(false);
 
   // Restore after mount: localStorage is client-only, so reading it during SSR
@@ -62,22 +74,24 @@ export function useLocalScheme(): LocalScheme {
         setScheme(restored);
       }
       if (typeof stored.blend === "boolean") setBlend(stored.blend);
+      // Only alongside the scheme it describes: a binding without its document
+      // would claim the blank seed was that row's content.
+      if (stored.scheme) setBinding(stored.binding);
     } catch {
-      // The stored scheme is unusable, so the editor stays on the blank seed.
-      // Drop the whole document, not just the scheme: the autosave below writes
-      // `{ scheme, blend }` through `patchLocalDoc`, which *preserves* the
-      // binding — so leaving it behind claimed the empty seed was row X's
-      // content, and the next sign-in flushed a blank scheme over row X.
+      // The stored scheme is unusable, so the editor stays on the blank seed,
+      // with no binding: keeping one would claim the empty seed was row X's
+      // content, and the next sign-in would flush a blank scheme over row X.
       clearStoredScheme();
     }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  // Autosave. Stays on when signed in, per the note above.
+  // Autosave. Stays on when signed in, per the note above. One write of the
+  // whole snapshot — never a patch merged into whatever another tab left there.
   useEffect(() => {
     if (!mounted) return;
-    patchLocalDoc({ scheme, blend });
-  }, [scheme, blend, mounted]);
+    writeLocalDoc({ scheme, blend, binding });
+  }, [scheme, blend, binding, mounted]);
 
-  return { scheme, setScheme, blend, setBlend, mounted };
+  return { scheme, setScheme, blend, setBlend, binding, setBinding, mounted };
 }

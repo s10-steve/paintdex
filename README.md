@@ -265,6 +265,15 @@ Still open:
 - [ ] Quantity, "running low" and notes per paint. *Needs a database
       migration.*
 
+### Saved schemes
+
+- [x] Schemes edited in two tabs or on two devices can't overwrite one
+      another: changes to different parts are combined, and a real clash asks
+      which version to keep.
+- [ ] Restore an earlier copy of a scheme from *My schemes*. The history is
+      already kept (the last 20 copies per scheme), but restoring one is still
+      done by hand on the server. *Needs a read policy on `scheme_revisions`.*
+
 ## License
 
 [MIT](LICENSE)

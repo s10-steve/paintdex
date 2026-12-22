@@ -69,19 +69,42 @@ export async function createScheme(
  */
 export type WriteResult = { matched: boolean };
 
-/** Update an existing scheme's data + title. */
+/** What a content write reports: whether it landed, and the row's new version. */
+export type SaveResult = { matched: true; version: number } | { matched: false };
+
+/**
+ * Update a scheme's data + title — **only if the row is still at
+ * `baseVersion`**, the version this content was edited from.
+ *
+ * This is the rule that stops one copy of a scheme being written over another.
+ * A second tab, a second device, a cache that missed a save, a binding borrowed
+ * from another tab: every one of the overwrite bugs this table has had was a
+ * writer that hadn't seen the latest copy, and `where id = $1` accepted it
+ * anyway. With the version in the `where`, it can't — the update matches no row,
+ * and the caller has to fetch, merge and ask (see `planReload`).
+ *
+ * `matched: false` is therefore three things, and the caller must tell them
+ * apart: the row moved on, the row is gone, or the session lapsed (RLS hides
+ * every row from an anon-key request). `fetchScheme` settles the first two —
+ * but only once `hasLiveSession()` has ruled out the third.
+ */
 export async function updateScheme(
   id: string,
   data: StoredScheme,
   title: string,
-): Promise<WriteResult> {
+  baseVersion: number,
+): Promise<SaveResult> {
   const { data: rows, error } = await client()
     .from("schemes")
     .update({ data, title })
     .eq("id", id)
-    .select("id");
+    .eq("version", baseVersion)
+    .select("id, version");
   if (error) throw error;
-  return { matched: (rows?.length ?? 0) > 0 };
+  const row = rows?.[0] as { version?: unknown } | undefined;
+  return row && typeof row.version === "number"
+    ? { matched: true, version: row.version }
+    : { matched: false };
 }
 
 /**
@@ -89,6 +112,11 @@ export async function updateScheme(
  * `updateScheme`: a renamer holds whatever `data` it last read, which can be
  * stale (the visualiser autosaves the same row on a debounce), so writing it
  * back would quietly revert edits made elsewhere.
+ *
+ * Not version-checked — a rename is the user's latest word on the title, and it
+ * touches nothing else. It does **bump** the version (the title is content), so
+ * a visualiser holding the old title finds out on its next save and merges the
+ * new one in rather than writing the old one back over it.
  */
 export async function renameScheme(id: string, title: string): Promise<WriteResult> {
   const { data: rows, error } = await client()
@@ -107,6 +135,7 @@ export async function renameScheme(id: string, title: string): Promise<WriteResu
  * studio holds no `data`, and the visualiser is autosaving the same row on a
  * debounce. It works the other way round too — `updateScheme` writes only
  * `{ data, title }`, so an autosave can never blank a photo the studio just set.
+ * Not content, so it doesn't move the row's `version` either.
  */
 export async function setSchemePhotoPath(
   id: string,
@@ -140,24 +169,25 @@ export async function deleteScheme(id: string): Promise<WriteResult> {
 }
 
 /**
- * Whether a scheme is still readable by the current session.
+ * One scheme, as the current session can read it — or `null` if it can't.
  *
- * Used as the *second* half of disambiguating a `matched: false` write. Note
- * what this can and cannot tell you: it runs under the same RLS policies as the
- * write, so a lapsed session gets an empty, error-free answer here too, exactly
- * like a deleted row. On its own it therefore proves nothing about deletion.
+ * Used to find out what a refused save ran into: a row at a newer version (merge
+ * against it), or no row at all. Note what `null` can and cannot tell you: this
+ * runs under the same RLS policies as the write, so a lapsed session gets an
+ * empty, error-free answer here too, exactly like a deleted row. On its own it
+ * proves nothing about deletion.
  *
  * The caller must establish the session is good first — `hasLiveSession()` in
- * `@/lib/supabase/session` — and only then read an empty result as "gone".
+ * `@/lib/supabase/session` — and only then read `null` as "gone".
  */
-export async function schemeExists(id: string): Promise<boolean> {
+export async function fetchScheme(id: string): Promise<SchemeRow | null> {
   const { data, error } = await client()
     .from("schemes")
-    .select("id")
+    .select("*")
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
-  return data !== null;
+  return data;
 }
 
 /**
@@ -231,7 +261,7 @@ const SESSION_MESSAGE =
  * "Matched no row" is ambiguous: the row may be gone, or this session may have
  * lapsed to the anon key, where `auth.uid()` is null and RLS hides every row we
  * own. Reading the row back can't separate them — that select runs under the
- * same policies (see `schemeExists`) — so only asking about the *session* can.
+ * same policies (see `fetchScheme`) — so only asking about the *session* can.
  * This is the two-step the autosave already does; without it, un-swallowing
  * `GONE_MESSAGE` would tell users with a merely-expired session that their
  * scheme had been deleted on another device, which is worse than the generic

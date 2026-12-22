@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSuggestionsOpen } from "@/hooks/use-suggestions-open";
 import { filterPaints } from "@/lib/paints/filter";
 import { PaintSuggestions } from "./paint-suggestions";
 import type { BrowsePaint } from "@/lib/paints/types";
@@ -34,7 +35,7 @@ export function PaintSearchBox({
   paints: BrowsePaint[] | null;
   loadError: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, closeSoon } = useSuggestionsOpen();
   const [active, setActive] = useState(-1);
 
   const suggestions = useMemo(() => {
@@ -64,7 +65,7 @@ export function PaintSearchBox({
         }}
         onFocus={() => setOpen(true)}
         // Delay the close so a click (mousedown) on a suggestion registers first.
-        onBlur={() => setTimeout(() => setOpen(false), 120)}
+        onBlur={closeSoon}
         onKeyDown={(e) => {
           if (!visible || !suggestions.length) return;
           if (e.key === "ArrowDown") {

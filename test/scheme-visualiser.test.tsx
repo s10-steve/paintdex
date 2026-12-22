@@ -48,7 +48,8 @@ vi.mock("@/hooks/use-browse-index", () => ({
 const listSchemes = vi.fn<(userId: string) => Promise<SchemeRow[]>>();
 const createScheme = vi.fn();
 const updateScheme = vi.fn();
-const schemeExists = vi.fn<(id: string) => Promise<boolean>>();
+/** What a refused save reads back: the row as it now stands, or null if gone. */
+const fetchScheme = vi.fn<(id: string) => Promise<SchemeRow | null>>();
 const publishScheme = vi.fn<(id: string, slug: string) => Promise<string>>();
 
 /**
@@ -64,7 +65,7 @@ vi.mock("@/lib/data/schemes", () => ({
   listSchemes: (...args: unknown[]) => listSchemes(...(args as [string])),
   createScheme: (...args: unknown[]) => createScheme(...args),
   updateScheme: (...args: unknown[]) => updateScheme(...args),
-  schemeExists: (...args: unknown[]) => schemeExists(...(args as [string])),
+  fetchScheme: (...args: unknown[]) => fetchScheme(...(args as [string])),
   renameScheme: vi.fn(),
   deleteScheme: vi.fn(),
   // The visualiser imports this for the share-image studio's photo. Absent from
@@ -111,7 +112,13 @@ function scheme(title: string, elementName = "Armour"): Scheme {
   };
 }
 
-function row(id: string, title: string, data: Scheme, updated: string): SchemeRow {
+function row(
+  id: string,
+  title: string,
+  data: Scheme,
+  updated: string,
+  version = 1,
+): SchemeRow {
   return {
     id,
     user_id: "u1",
@@ -120,6 +127,7 @@ function row(id: string, title: string, data: Scheme, updated: string): SchemeRo
     is_public: false,
     share_slug: null,
     photo_path: null,
+    version,
     created_at: updated,
     updated_at: updated,
   } as SchemeRow;
@@ -138,19 +146,36 @@ function seedLocal(s: Scheme) {
  * plus a binding saying which row it came from and what we last had in sync with
  * it. `synced` defaults to the document itself (nothing unflushed).
  */
-function seedBound(s: Scheme, id: string, opts: { userId?: string; synced?: Scheme } = {}) {
-  localStorage.setItem(
-    STORE,
-    JSON.stringify({
-      scheme: s,
-      blend: true,
-      binding: {
-        id,
-        userId: opts.userId ?? "u1",
-        syncedCanon: canonicalScheme(opts.synced ?? s),
-      },
-    }),
-  );
+function seedBound(
+  s: Scheme,
+  id: string,
+  opts: { userId?: string; synced?: Scheme; version?: number } = {},
+) {
+  localStorage.setItem(STORE, snapshot(s, id, opts));
+}
+
+/** A stored document, as a tab writes it: the scheme and its binding together. */
+function snapshot(
+  s: Scheme,
+  id: string,
+  opts: { userId?: string; synced?: Scheme; version?: number } = {},
+) {
+  return JSON.stringify({
+    scheme: s,
+    blend: true,
+    binding: {
+      id,
+      userId: opts.userId ?? "u1",
+      syncedCanon: canonicalScheme(opts.synced ?? s),
+      ...(opts.version === undefined ? {} : { version: opts.version }),
+    },
+  });
+}
+
+/** Another tab in this browser writing its snapshot: the key, and the event. */
+function otherTabWrites(value: string) {
+  localStorage.setItem(STORE, value);
+  window.dispatchEvent(new StorageEvent("storage", { key: STORE, newValue: value }));
 }
 
 const storedBinding = () => JSON.parse(localStorage.getItem(STORE) ?? "{}").binding ?? null;
@@ -161,15 +186,21 @@ beforeEach(() => {
   listSchemes.mockReset();
   createScheme.mockReset();
   updateScheme.mockReset();
-  schemeExists.mockReset();
+  fetchScheme.mockReset();
   // Carries both a queued rejection and its call count into the next test
   // otherwise — the publish suites assert on both.
   publishScheme.mockReset();
   createScheme.mockImplementation(async (_uid: string, data: unknown, title: string) =>
     row("new-row", title, scheme(title), "2026-01-03T00:00:00.000Z"),
   );
-  updateScheme.mockResolvedValue({ matched: true });
-  schemeExists.mockResolvedValue(true);
+  // The server's side of the version check: a save lands, and moves the row on.
+  updateScheme.mockImplementation(
+    async (_id: string, _data: unknown, _title: string, base: number) => ({
+      matched: true,
+      version: base + 1,
+    }),
+  );
+  fetchScheme.mockResolvedValue(null);
   hasLiveSession.mockReset();
   hasLiveSession.mockResolvedValue(true);
 });
@@ -425,7 +456,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
 
     // Deleted elsewhere: the write matches no row, and it really is gone.
     updateScheme.mockResolvedValue({ matched: false });
-    schemeExists.mockResolvedValue(false);
+    fetchScheme.mockResolvedValue(null);
     listSchemes.mockResolvedValue([]);
 
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
@@ -455,7 +486,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     await waitFor(() => expect(editorTitle()).toBe("Being edited"));
 
     updateScheme.mockResolvedValue({ matched: false });
-    schemeExists.mockResolvedValue(false);
+    fetchScheme.mockResolvedValue(null);
     listSchemes.mockRejectedValue(new Error("network"));
 
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
@@ -471,7 +502,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
   });
 
   it("does not claim a deletion when the session has lapsed", async () => {
-    // The ambiguity that makes `schemeExists` alone insufficient: an anon-key
+    // The ambiguity that makes `fetchScheme` alone insufficient: an anon-key
     // request has `auth.uid() = null`, so RLS matches none of our rows and a
     // live scheme reads back exactly like a deleted one. Only the session check
     // separates them — without it this blanks a scheme that is alive and well.
@@ -483,7 +514,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
 
     updateScheme.mockResolvedValue({ matched: false });
     // Same empty answer a deletion gives — the row is invisible either way.
-    schemeExists.mockResolvedValue(false);
+    fetchScheme.mockResolvedValue(null);
     hasLiveSession.mockResolvedValue(false);
 
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
@@ -514,7 +545,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     // moved on to another scheme.
     let finish!: (v: { matched: boolean }) => void;
     updateScheme.mockImplementation(() => new Promise((res) => (finish = res)));
-    schemeExists.mockResolvedValue(false);
+    fetchScheme.mockResolvedValue(null);
     // Deliberately headed by a row the user did NOT pick: an ungated completion
     // would open this one, so the assertion can tell the two apart.
     listSchemes.mockResolvedValue([
@@ -641,8 +672,11 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     await renderSignedIn([row("row-1", "Still there", doc, "2026-01-04T00:00:00.000Z")]);
     await waitFor(() => expect(editorTitle()).toBe("Still there"));
 
+    // Refused every time, yet the row is there, unchanged. Something odd is
+    // going on server-side; the editor must not give up the user's text or
+    // claim a deletion over it.
     updateScheme.mockResolvedValue({ matched: false });
-    schemeExists.mockResolvedValue(true);
+    fetchScheme.mockResolvedValue(row("row-1", "Still there", doc, "2026-01-04T00:00:00.000Z"));
 
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
     await act(async () => {
@@ -692,8 +726,9 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     await waitFor(() => expect(editorTitle()).toBe("Before"));
 
     listSchemes.mockClear();
+    // A rename bumps the row's version, server-side, like any content change.
     listSchemes.mockResolvedValue([
-      row("row-1", "Renamed on the phone", doc, "2026-01-05T00:00:00.000Z"),
+      row("row-1", "Renamed on the phone", doc, "2026-01-05T00:00:00.000Z", 2),
     ]);
     // The refetch is throttled; the initial load counts as the last one.
     vi.setSystemTime(Date.now() + 60_000);
@@ -722,8 +757,9 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
       fireEvent.change(input, { target: { value: "Mid-sentence" } });
     });
 
+    // A rename bumps the row's version, server-side, like any content change.
     listSchemes.mockResolvedValue([
-      row("row-1", "Renamed on the phone", doc, "2026-01-05T00:00:00.000Z"),
+      row("row-1", "Renamed on the phone", doc, "2026-01-05T00:00:00.000Z", 2),
     ]);
     vi.advanceTimersByTime(60_000);
     await act(async () => {
@@ -1007,5 +1043,444 @@ describe("SchemeVisualiser sign-out", () => {
     // The binding goes — it belongs to a session that has ended — but the
     // document stays, so signed-out editing carries on as it always did.
     expect(stored.binding ?? null).toBeNull();
+  });
+});
+
+/**
+ * The tab and device cases, end to end. Every overwrite bug this feature has had
+ * was one of these: a writer that hadn't seen the latest copy of a scheme, and
+ * nothing between it and the row to say so. The design now has three layers,
+ * and each test below is aimed at one:
+ *
+ * - a tab's binding is its own (the v0.17.1 bug: a second tab re-pointed this
+ *   one at its scheme, and the autosave wrote over it);
+ * - every save names its base version, and a refused one is merged rather than
+ *   forced (renames, a second device, a reopened tab with unflushed edits);
+ * - only a genuine same-part clash asks the user, and every answer keeps both
+ *   copies reachable until the user says otherwise.
+ */
+describe("SchemeVisualiser across tabs and devices", () => {
+  const raptors = scheme("Raptors", "Green armour");
+  const deathGuard = scheme("Death Guard 30k", "Power armour");
+  const exported = (call: unknown[]) => call[1] as { elements: { name: string }[] };
+
+  it("never writes another tab's scheme over this one's row (the v0.17.1 overwrite)", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    seedBound(raptors, "row-raptors", { version: 1 });
+    await renderSignedIn([
+      row("row-raptors", "Raptors", raptors, "2026-01-05T00:00:00.000Z"),
+      row("row-dg", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z"),
+    ]);
+    await waitFor(() => expect(editorTitle()).toBe("Raptors"));
+
+    // Another tab opens Death Guard: its snapshot, binding and all, lands in the
+    // shared key, and this tab hears about it.
+    await act(async () => {
+      otherTabWrites(snapshot(deathGuard, "row-dg", { version: 1 }));
+    });
+    // …and later this tab comes back to the foreground and is edited.
+    vi.setSystemTime(Date.now() + 60_000);
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Raptors II" } });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(updateScheme.mock.calls.map((c) => c[0])).toEqual(["row-raptors"]);
+    expect(editorTitle()).toBe("Raptors II");
+    // And what this tab persists is its own scheme *with its own binding* — so
+    // a reload can't pair Raptors with Death Guard's row either.
+    const stored = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+    expect(stored.scheme.title).toBe("Raptors II");
+    expect(stored.binding.id).toBe("row-raptors");
+  });
+
+  it("merges a rename made elsewhere into this tab's unsaved edits", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const base = scheme("Death Guard", "Armour");
+    // Edits this tab hasn't saved yet, based on version 1…
+    seedBound(scheme("Death Guard", "Weathered armour"), "row-1", { synced: base, version: 1 });
+    await renderSignedIn([row("row-1", "Death Guard", base, "2026-01-04T00:00:00.000Z", 1)]);
+    // …while /my-schemes renamed the row, moving it to version 2.
+    updateScheme.mockResolvedValueOnce({ matched: false });
+    fetchScheme.mockResolvedValue(row("row-1", "Death Guard 30k", base, "2026-01-05T00:00:00.000Z", 2));
+
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    // Refused once, then saved on top of version 2: the new name *and* the edits.
+    expect(updateScheme).toHaveBeenCalledTimes(2);
+    const [id, data, title, baseVersion] = updateScheme.mock.calls[1];
+    expect([id, title, baseVersion]).toEqual(["row-1", "Death Guard 30k", 2]);
+    expect(exported([id, data]).elements[0].name).toBe("Weathered armour");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("takes another tab's newer copy at once when this one has nothing unsaved", async () => {
+    seedBound(deathGuard, "row-1", { version: 1 });
+    await renderSignedIn([row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 1)]);
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+
+    listSchemes.mockResolvedValue([
+      row("row-1", "Death Guard (Heresy)", deathGuard, "2026-01-05T00:00:00.000Z", 2),
+    ]);
+    // No focus change and no wait for the throttle: two windows side by side
+    // never fire `visibilitychange`, so the other tab's save is the signal.
+    await act(async () => {
+      otherTabWrites(snapshot(scheme("Death Guard (Heresy)", "Power armour"), "row-1", { version: 2 }));
+    });
+
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard (Heresy)"));
+    expect(updateScheme).not.toHaveBeenCalled();
+  });
+
+  describe("when both sides changed the same part", () => {
+    const base = scheme("Death Guard", "Armour");
+    const mine = scheme("Death Guard", "Green armour");
+    const theirs = row("row-1", "Death Guard", scheme("Death Guard", "Rusted armour"), "2026-01-05T00:00:00.000Z", 2);
+
+    /** Unsaved edits here; a different edit saved elsewhere since. */
+    async function renderConflicted() {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      seedBound(mine, "row-1", { synced: base, version: 1 });
+      await renderSignedIn([
+        theirs,
+        row("row-2", "Raptors", raptors, "2026-01-03T00:00:00.000Z"),
+      ]);
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+    }
+
+    it("writes nothing, keeps the edits, and asks", async () => {
+      // The reopened-tab case that used to push these edits straight over the
+      // other device's save.
+      await renderConflicted();
+      expect(screen.getByRole("alert").textContent).toMatch(/also changed in another tab/i);
+
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Still typing" } });
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(updateScheme).not.toHaveBeenCalled();
+      expect(editorTitle()).toBe("Still typing");
+      // Persisted, so a reload finds the same question rather than losing the work.
+      expect(JSON.parse(localStorage.getItem(STORE) ?? "{}").scheme.title).toBe("Still typing");
+    });
+
+    it("keep mine: saves this version on top of the other one", async () => {
+      await renderConflicted();
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Keep mine" }));
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme).toHaveBeenCalledTimes(1);
+      const call = updateScheme.mock.calls[0];
+      expect(call[0]).toBe("row-1");
+      expect(call[3]).toBe(2); // based on the version it chose to replace
+      expect(exported(call).elements[0].name).toBe("Green armour");
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("use the other: opens the other version and writes nothing", async () => {
+      await renderConflicted();
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Use the other" }));
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme).not.toHaveBeenCalled();
+      expect(JSON.parse(localStorage.getItem(STORE) ?? "{}").scheme.elements[0].name).toBe(
+        "Rusted armour",
+      );
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("keep both: saves this version as a new scheme and leaves the other alone", async () => {
+      await renderConflicted();
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Keep both" }));
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(createScheme).toHaveBeenCalledTimes(1);
+      const [, data, title] = createScheme.mock.calls[0];
+      expect(title).toBe("Death Guard (copy)");
+      expect((data as { elements: { name: string }[] }).elements[0].name).toBe("Green armour");
+      expect(updateScheme.mock.calls.filter((c) => c[0] === "row-1")).toEqual([]);
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("asks before switching away, and stays put if told no", async () => {
+      await renderConflicted();
+      const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
+      });
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(editorTitle()).toBe("Death Guard");
+      expect(screen.getByRole("alert")).toBeTruthy();
+
+      confirm.mockReturnValue(true);
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
+      });
+      await waitFor(() => expect(editorTitle()).toBe("Raptors"));
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(updateScheme).not.toHaveBeenCalled();
+      confirm.mockRestore();
+    });
+  });
+
+  it("still opens its scheme on first load if the server's version went backwards", async () => {
+    // Can't happen in normal use — versions only rise — but a project rebuilt
+    // from a backup would do it, and sitting the load out left an unbound
+    // editor and an empty picker.
+    seedBound(deathGuard, "row-1", { version: 9 });
+    await renderSignedIn([row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 3)]);
+    await waitFor(() => expect(storedBinding()?.version).toBe(3));
+    expect(editorTitle()).toBe("Death Guard 30k");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("sends one save at a time, each based on the last one's version", async () => {
+    // Two saves out at once would both name version 1, and the second would be
+    // refused by the first — a conflict with yourself.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    seedBound(deathGuard, "row-1", { version: 1 });
+    await renderSignedIn([row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 1)]);
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+
+    let land!: (v: { matched: true; version: number }) => void;
+    updateScheme.mockImplementationOnce(() => new Promise((res) => (land = res)));
+    const input = screen.getByLabelText("Scheme name");
+    await act(async () => {
+      fireEvent.change(input, { target: { value: "First" } });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    await act(async () => {
+      fireEvent.change(input, { target: { value: "Second" } });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(updateScheme).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      land({ matched: true, version: 2 });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(updateScheme).toHaveBeenCalledTimes(2);
+    expect(updateScheme.mock.calls[1][2]).toBe("Second");
+    expect(updateScheme.mock.calls[1][3]).toBe(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("reopens a scheme from the picker as last saved, not as first loaded", async () => {
+    // The picker's cached rows used to keep `data` from the initial list, so
+    // switching away and back opened the pre-save copy — and the next keystroke
+    // saved it over the newer one.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    seedBound(deathGuard, "row-1", { version: 1 });
+    await renderSignedIn([
+      row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 1),
+      row("row-2", "Raptors", raptors, "2026-01-03T00:00:00.000Z", 1),
+    ]);
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Death Guard (saved)" } });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(updateScheme).toHaveBeenCalledTimes(1);
+
+    const picker = screen.getByLabelText("My schemes");
+    await act(async () => {
+      fireEvent.change(picker, { target: { value: "row-2" } });
+    });
+    await waitFor(() => expect(editorTitle()).toBe("Raptors"));
+    await act(async () => {
+      fireEvent.change(picker, { target: { value: "row-1" } });
+    });
+    await waitFor(() => expect(editorTitle()).toBe("Death Guard (saved)"));
+
+    // And it is reopened *as* version 2, so the next save is based on it rather
+    // than being refused for naming the copy it replaced.
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Again" } });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(updateScheme.mock.calls.at(-1)?.slice(2)).toEqual(["Again", 2]);
+  });
+
+  describe("saves that are still out", () => {
+    type Landed = { matched: true; version: number };
+    const pick = (id: string) =>
+      act(async () => {
+        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: id } });
+      });
+    const rename = (value: string) =>
+      act(async () => {
+        fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value } });
+      });
+    const wait = (ms = 2000) =>
+      act(async () => {
+        vi.advanceTimersByTime(ms);
+      });
+
+    async function renderTwo() {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      seedBound(deathGuard, "row-1", { version: 1 });
+      await renderSignedIn([
+        row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 1),
+        row("row-2", "Raptors", raptors, "2026-01-03T00:00:00.000Z", 1),
+      ]);
+      await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+    }
+
+    it("keeps an edit when its scheme is left and reopened before the save lands", async () => {
+      await renderTwo();
+      let land!: (v: Landed) => void;
+      updateScheme.mockImplementationOnce(() => new Promise((res) => (land = res)));
+      await rename("Edited");
+      await wait();
+      await pick("row-2");
+      await pick("row-1");
+      expect(editorTitle()).toBe("Edited");
+      await act(async () => land({ matched: true, version: 2 }));
+      await wait();
+      expect(editorTitle()).toBe("Edited");
+      // Nothing may put the pre-edit copy back.
+      expect(updateScheme.mock.calls.every((c) => c[2] === "Edited")).toBe(true);
+      expect(storedBinding().syncedCanon).toContain("Edited");
+    });
+
+    it("still saves an edit that was queued behind another when the scheme is left", async () => {
+      await renderTwo();
+      let land!: (v: Landed) => void;
+      updateScheme.mockImplementationOnce(() => new Promise((res) => (land = res)));
+      await rename("First");
+      await wait();
+      await rename("Second");
+      await wait();
+      await pick("row-2");
+      await act(async () => land({ matched: true, version: 2 }));
+      await wait();
+      const saves = updateScheme.mock.calls.filter((c) => c[0] === "row-1");
+      expect(saves.map((c) => [c[2], c[3]])).toEqual([
+        ["First", 1],
+        ["Second", 2],
+      ]);
+      expect(editorTitle()).toBe("Raptors");
+    });
+
+    it("says so, and brings the edit back on reopening, when it can't be saved after leaving", async () => {
+      await renderTwo();
+      updateScheme.mockRejectedValue(new Error("offline"));
+      await rename("Edited");
+      await pick("row-2");
+      await wait();
+      expect(screen.getByRole("status").textContent).toMatch(/Edited.*haven't been saved/);
+      await pick("row-1");
+      expect(editorTitle()).toBe("Edited");
+    });
+
+    it("recognises its own save when the response was lost", async () => {
+      await renderTwo();
+      updateScheme.mockRejectedValueOnce(new Error("dropped"));
+      await rename("First");
+      await wait();
+      // It had landed all the same.
+      fetchScheme.mockResolvedValue(
+        row("row-1", "First", { ...deathGuard, title: "First" }, "2026-01-05T00:00:00.000Z", 2),
+      );
+      await rename("Second");
+      await wait();
+      await wait();
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(updateScheme.mock.calls.at(-1)?.slice(2)).toEqual(["Second", 2]);
+    });
+  });
+
+  describe("answering a conflict when something is in the way", () => {
+    const base = scheme("Death Guard", "Armour");
+    const click = (name: string) =>
+      act(async () => {
+        fireEvent.click(screen.getByRole("button", { name }));
+      });
+    async function conflicted(title = "Death Guard", data?: unknown) {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      seedBound(scheme(title, "Green armour"), "row-1", {
+        synced: { ...base, title },
+        version: 1,
+      });
+      const theirs = row("row-1", title, scheme(title, "Rusted armour"), "2026-01-05T00:00:00.000Z", 2);
+      await renderSignedIn([data ? { ...theirs, data: data as SchemeRow["data"] } : theirs]);
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+    }
+
+    it("keep both: keeps what is typed while the copy is being created", async () => {
+      await conflicted();
+      let created!: (r: SchemeRow) => void;
+      createScheme.mockImplementationOnce(() => new Promise((res) => (created = res)));
+      await click("Keep both");
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Typed since" } });
+      });
+      await act(async () => created(row("new-row", "x", base, "2026-01-06T00:00:00.000Z", 1)));
+      expect(editorTitle()).toBe("Typed since");
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme.mock.calls.map((c) => [c[0], c[2]])).toEqual([["new-row", "Typed since"]]);
+    });
+
+    it("keep both: says why when the account is at its scheme limit", async () => {
+      await conflicted();
+      createScheme.mockRejectedValueOnce({ message: "Scheme limit reached (max 100 per account)." });
+      await click("Keep both");
+      expect(screen.getByRole("alert").textContent).toMatch(/maximum number of saved schemes/i);
+      expect(screen.getByRole("button", { name: "Keep both" })).toBeTruthy();
+    });
+
+    it("keep both: fits the copy's title within the limit", async () => {
+      await conflicted("x".repeat(200));
+      await click("Keep both");
+      const title = createScheme.mock.calls[0][2] as string;
+      expect(title).toHaveLength(200);
+      expect(title.endsWith(" (copy)")).toBe(true);
+    });
+
+    it("can still be answered when the other version is unreadable", async () => {
+      await conflicted("Death Guard", { elements: "nope" });
+      await click("Use the other");
+      expect(screen.getByRole("alert").textContent).toMatch(/can't be read/i);
+      await click("Keep mine");
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme.mock.calls[0]?.[3]).toBe(2);
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
   });
 });

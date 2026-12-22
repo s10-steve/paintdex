@@ -9,14 +9,18 @@
  *   change what happens to the scheme already in it;
  * - `clearBoundScheme` blanks the *document*, not just the binding. Clearing the
  *   binding alone leaves the deleted scheme's content behind for the unbound path
- *   to adopt as a new row, which is the resurrection bug one step further along.
+ *   to adopt as a new row, which is the resurrection bug one step further along;
+ * - a binding carries the row `version` it was synced at, and one written before
+ *   versions existed still reads (the reconcile path records one).
+ *
+ * There is deliberately no field-level patch any more. The document and its
+ * binding are one tab's snapshot, written whole: two patches from two tabs is
+ * how a reload paired one tab's scheme with another tab's binding.
  */
 import { describe, it, expect, beforeEach } from "vitest";
 import {
-  clearBinding,
   clearBoundScheme,
   clearStoredScheme,
-  patchLocalDoc,
   readLocalDoc,
   writeLocalDoc,
   SCHEME_STORE_KEY,
@@ -79,18 +83,21 @@ describe("readLocalDoc", () => {
   });
 });
 
-describe("patchLocalDoc", () => {
-  it("merges one field without disturbing the others", () => {
-    writeLocalDoc({ scheme: scheme("Mine"), blend: true, binding: null });
-    patchLocalDoc({ binding: binding("row-1") });
-    expect(readLocalDoc().scheme?.title).toBe("Mine");
-    expect(readLocalDoc().blend).toBe(true);
-    expect(readLocalDoc().binding?.id).toBe("row-1");
+describe("binding versions", () => {
+  it("round-trips a binding's version", () => {
+    const b = { ...binding("row-1"), version: 7 };
+    writeLocalDoc({ scheme: scheme("Mine"), blend: false, binding: b });
+    expect(readLocalDoc().binding).toEqual(b);
+  });
 
-    // …and the other direction: the scheme writer must not drop the binding.
-    patchLocalDoc({ scheme: scheme("Edited") });
-    expect(readLocalDoc().binding?.id).toBe("row-1");
-    expect(readLocalDoc().scheme?.title).toBe("Edited");
+  it("drops a binding whose version is not a whole number rather than trusting it", () => {
+    for (const version of ["7", 1.5, null]) {
+      localStorage.setItem(
+        SCHEME_STORE_KEY,
+        JSON.stringify({ scheme: scheme("X"), binding: { ...binding("row-1"), version } }),
+      );
+      expect(readLocalDoc().binding).toBeNull();
+    }
   });
 });
 
@@ -134,14 +141,5 @@ describe("clearStoredScheme", () => {
     // this blank as row-1's latest content and flush it over the real one.
     expect(doc.scheme).toEqual({ title: "", elements: [] });
     expect(doc.blend).toBe(true);
-  });
-});
-
-describe("clearBinding", () => {
-  it("drops the binding but keeps the document (what signing out does)", () => {
-    writeLocalDoc({ scheme: scheme("Still mine"), blend: false, binding: binding("row-1") });
-    clearBinding();
-    expect(readLocalDoc().binding).toBeNull();
-    expect(readLocalDoc().scheme?.title).toBe("Still mine");
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { useSuggestionsOpen } from "@/hooks/use-suggestions-open";
 import { filterPaints } from "@/lib/paints/filter";
 import type { BrowsePaint } from "@/lib/paints/types";
 import type { SchemePaint, SchemeRole } from "@/lib/scheme/types";
@@ -42,7 +43,7 @@ export function AddPaint({
   autoFocus?: boolean;
 }) {
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, closeSoon } = useSuggestionsOpen();
   const [active, setActive] = useState(-1);
   const [showCustom, setShowCustom] = useState(false);
   const [customName, setCustomName] = useState("");
@@ -91,7 +92,7 @@ export function AddPaint({
             setActive(-1);
           }}
           onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 120)}
+          onBlur={closeSoon}
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               setOpen(false);
