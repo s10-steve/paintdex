@@ -33,6 +33,13 @@ export type SchemeRow = {
    * and out of what `duplicateScheme` copies.
    */
   photo_path: string | null;
+  /**
+   * The server's revision number, bumped by the `schemes_version` trigger on
+   * every change to `data` or `title` (and on nothing else). A content write
+   * names the version it was based on and matches no row if it isn't current —
+   * see `updateScheme`.
+   */
+  version: number;
   created_at: string;
   updated_at: string;
 };

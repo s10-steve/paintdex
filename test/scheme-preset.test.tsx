@@ -77,7 +77,7 @@ vi.mock("@/lib/data/schemes", () => ({
   listSchemes: (...args: unknown[]) => listSchemes(...(args as [string])),
   createScheme: (...args: unknown[]) => createScheme(...args),
   updateScheme: (...args: unknown[]) => updateScheme(...args),
-  schemeExists: async () => true,
+  fetchScheme: async () => null,
   renameScheme: vi.fn(),
   deleteScheme: vi.fn(),
   publishScheme: vi.fn(),
@@ -149,7 +149,7 @@ beforeEach(() => {
   createScheme.mockImplementation(async (_uid: string, _data: unknown, title: string) =>
     row("new-row", title, scheme(title), "2026-01-03T00:00:00.000Z"),
   );
-  updateScheme.mockResolvedValue({ matched: true });
+  updateScheme.mockResolvedValue({ matched: true, version: 2 });
 });
 
 afterEach(() => {

@@ -14,7 +14,8 @@
  * already owns the state (`use-scheme-sync` has `notice`, `schemes-manager` has
  * `error`), so a context would add plumbing to a static site and buy nothing.
  * The trade-off is that two banners from two owners would stack on top of each
- * other; nothing renders two at once today.
+ * other; nothing renders two at once today (the visualiser shows its conflict
+ * in place of its notice, not on top of it).
  */
 
 export type AlertTone = "error" | "warning";
@@ -23,6 +24,7 @@ export function AlertBanner({
   message,
   tone = "error",
   onDismiss,
+  actions,
 }: {
   message: string;
   /**
@@ -39,6 +41,13 @@ export function AlertBanner({
    */
   tone?: AlertTone;
   onDismiss?: () => void;
+  /**
+   * Choices, for a notice that needs a decision rather than an acknowledgement
+   * (the visualiser's save conflict). Rendered as a row of buttons under the
+   * message; a banner with actions usually has no `onDismiss`, because
+   * dismissing it would leave the question unanswered.
+   */
+  actions?: { label: string; onClick: () => void }[];
 }) {
   return (
     <div
@@ -51,7 +60,23 @@ export function AlertBanner({
       <span aria-hidden className="leading-tight">
         ⚠️
       </span>
-      <span className="min-w-0 flex-1">{message}</span>
+      <div className="min-w-0 flex-1">
+        <p>{message}</p>
+        {actions?.length ? (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {actions.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                onClick={a.onClick}
+                className="rounded-md border border-red-500/40 bg-white/60 px-2.5 py-1 font-medium text-red-800 transition-colors hover:bg-red-500/10 dark:bg-red-900/40 dark:text-red-200"
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
       {onDismiss ? (
         <button
           type="button"

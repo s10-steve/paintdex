@@ -67,6 +67,9 @@ create table if not exists public.schemes (
   -- `canonicalScheme()` to detect unflushed edits, and is what `duplicateScheme`
   -- copies wholesale.
   photo_path text,
+  -- Bumped by the server on every content change; a save names the version it
+  -- was based on, and is refused if that isn't current. See `schemes_version`.
+  version    integer not null default 1,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -380,6 +383,109 @@ create trigger schemes_delete_photo
   for each row execute function public.delete_scheme_photo();
 
 -- ---------------------------------------------------------------------------
+-- Scheme versions and revision history (see migration 0006 for the reasoning).
+-- ---------------------------------------------------------------------------
+-- `version` is the server's revision number: a content write names the version
+-- it was based on, and matches no row if another tab or device got there first.
+-- `scheme_revisions` keeps the copy each content change replaced (title changes,
+-- plus one per ten-minute editing session, newest 20 per scheme) so an
+-- overwrite can be undone from the SQL editor. No client can read it.
+create or replace function public.bump_scheme_version()
+  returns trigger
+  language plpgsql
+  set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.version := 1;
+  elsif (new.data, new.title) is distinct from (old.data, old.title) then
+    new.version := old.version + 1;
+  else
+    new.version := old.version;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists schemes_version on public.schemes;
+create trigger schemes_version
+  before insert or update on public.schemes
+  for each row execute function public.bump_scheme_version();
+
+-- ---------------------------------------------------------------------------
+-- 2. Revision history — the backstop.
+-- ---------------------------------------------------------------------------
+-- The version check stops the overwrites we know how to describe. This is for
+-- the ones we don't: when a scheme's content changes, the copy it replaced is
+-- kept, so a bad write is something to undo rather than something lost.
+-- (v0.17.1 lost a published scheme to a cross-tab overwrite, and there was
+-- nothing to restore it from.)
+--
+-- Not every autosave: the visualiser saves a second after each pause in typing,
+-- and keeping each one would bury the copy worth having under hundreds that
+-- aren't. A revision is kept when
+--   - the title changes (one scheme written over another nearly always changes
+--     it — that is exactly the overwrite above), or
+--   - this scheme has no revision from the last ten minutes, which keeps one
+--     copy from before each editing session.
+-- The newest 20 per scheme are kept. They go with their scheme when it is
+-- deleted.
+--
+-- No client can read or write the table: RLS is on and there are deliberately
+-- no policies, so recovery is a SQL-editor job for now. A restore UI would add
+-- a "select own" policy, the way `schemes` has one.
+create table if not exists public.scheme_revisions (
+  id         bigint generated always as identity primary key,
+  scheme_id  uuid not null references public.schemes (id) on delete cascade,
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  version    integer not null,
+  title      text not null,
+  data       jsonb not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists scheme_revisions_scheme_idx
+  on public.scheme_revisions (scheme_id, created_at desc);
+alter table public.scheme_revisions enable row level security;
+
+-- security definer: the table has no policies, so the trigger has to write it
+-- as its owner rather than as the user whose save fired it.
+create or replace function public.keep_scheme_revision()
+  returns trigger
+  language plpgsql
+  security definer
+  set search_path = public
+as $$
+begin
+  if new.version = old.version then
+    return null;  -- not a content change (publish, photo, a no-op save)
+  end if;
+  if new.title is distinct from old.title
+     or not exists (
+       select 1 from public.scheme_revisions r
+       where r.scheme_id = old.id
+         and r.created_at > now() - interval '10 minutes'
+     ) then
+    insert into public.scheme_revisions (scheme_id, user_id, version, title, data)
+    values (old.id, old.user_id, old.version, old.title, old.data);
+    delete from public.scheme_revisions r
+    where r.scheme_id = old.id
+      and r.id not in (
+        select r2.id from public.scheme_revisions r2
+        where r2.scheme_id = old.id
+        order by r2.created_at desc, r2.id desc
+        limit 20
+      );
+  end if;
+  return null;
+end;
+$$;
+
+drop trigger if exists schemes_keep_revision on public.schemes;
+create trigger schemes_keep_revision
+  after update on public.schemes
+  for each row execute function public.keep_scheme_revision();
+
+-- ---------------------------------------------------------------------------
 -- Quotas / abuse limits
 -- ---------------------------------------------------------------------------
 -- The browser inserts rows directly with the public anon key, so per-account
@@ -472,5 +578,6 @@ insert into public.schema_migrations (filename) values
   ('0002-v0.13.0-migration-tracking.sql'),
   ('0003-v0.13.0-scheme-photos.sql'),
   ('0004-v0.13.0-fix-published-photo-read.sql'),
-  ('0005-v0.14.0-paint-collection.sql')
+  ('0005-v0.14.0-paint-collection.sql'),
+  ('0006-v0.18.0-scheme-revisions.sql')
 on conflict (filename) do nothing;

@@ -65,7 +65,7 @@ import { uid } from "@/lib/scheme/uid";
 
 export function SchemeVisualiser() {
   // The scheme document plus its localStorage layer (always on — see above).
-  const { scheme, setScheme, blend, setBlend, mounted } = useLocalScheme();
+  const { scheme, setScheme, blend, setBlend, binding, setBinding, mounted } = useLocalScheme();
   // Bar hover + tooltip live in a shared hook so the read-only viewer can reuse
   // the same visualisation; here we additionally link hover to the editor rows.
   const { hovered, hover, tooltip } = useBarHover();
@@ -86,7 +86,9 @@ export function SchemeVisualiser() {
     adoptScheme,
     ready,
     patchRow,
-  } = useSchemeSync({ scheme, setScheme, mounted });
+    conflict,
+    resolveConflict,
+  } = useSchemeSync({ scheme, setScheme, binding, setBinding, mounted });
   // Publishing the active scheme under an unguessable share link.
   const { shareBusy, copied, togglePublished, copyShareLink } = useSchemeShare({
     activeRow,
@@ -508,9 +510,22 @@ export function SchemeVisualiser() {
           layer, so a later-in-DOM banner painted over it, and the modal's Tab
           trap cycles within its own subtree — leaving Dismiss on screen with no
           keyboard path to it. `notice` is state, so it reappears on close. */}
-      {notice && !studioOpen && (
+      {/* A conflict outranks a notice: it is holding the user's edits back
+          until they choose, so it must not be hidden behind something they can
+          dismiss. The notice is state too and shows once this is settled. */}
+      {conflict && !studioOpen ? (
+        <AlertBanner
+          tone="error"
+          message={`"${conflict.title}" was also changed in another tab or on another device, in a way that can't be combined with your changes here. Your changes haven't been saved yet. Which do you want to keep?`}
+          actions={[
+            { label: "Keep mine", onClick: () => resolveConflict("mine") },
+            { label: "Use the other", onClick: () => resolveConflict("theirs") },
+            { label: "Keep both", onClick: () => resolveConflict("both") },
+          ]}
+        />
+      ) : notice && !studioOpen ? (
         <AlertBanner message={notice} tone="warning" onDismiss={dismissNotice} />
-      )}
+      ) : null}
 
       {/* Shared hover tooltip (positioned imperatively; see useBarHover). */}
       {tooltip}

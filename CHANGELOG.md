@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-22
+
+### Fixed
+
+- **A saved scheme can no longer be overwritten by another one.** With the
+  designer open in two tabs, switching back to one tab could re-point it at
+  the scheme the other tab had open, and its autosave then wrote its own
+  scheme over that one. A published scheme's share link would start showing
+  the wrong scheme, and the original was gone. Every save now says which
+  version of the scheme it was made from, and the server turns it away if
+  that scheme has changed since. So a tab or device that hasn't seen the
+  latest copy can't overwrite it, however it got confused. The same check
+  closes the older cases too: two tabs on one scheme taking turns to undo
+  each other, a rename from *My schemes* being reverted by an open designer,
+  and edits made just before closing a tab being pushed over work saved on
+  another device since.
+- **Switching away from a scheme and back no longer reopens an older copy.**
+  The designer remembered the scheme as it was when the page loaded, not as
+  last saved.
+
+### Added
+
+- **Changes from elsewhere are combined where they can be, and you're asked
+  where they can't.** Rename a scheme on *My schemes* while editing its
+  paints in the designer, and both changes are kept. If the same part was
+  changed in two places, nothing is saved until you choose: keep yours, use
+  the other, or keep both as separate schemes. Two windows on the same scheme
+  now stay in step, without waiting for you to switch tabs.
+- **Saved schemes keep a short history**, so if something does go wrong, an
+  earlier copy can be restored. There's no button for it yet: for now, a
+  restore has to be done by hand on the server.
+
 ## [0.17.1] - 2026-12-04
 
 ### Fixed

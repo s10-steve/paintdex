@@ -617,6 +617,118 @@ describe("planReload (reconciling a bound document)", () => {
   });
 });
 
+describe("planReload (three-way merge against the last synced copy)", () => {
+  const el = (name: string, hex = "#6B6F72") => ({
+    id: `e-${name}`,
+    name,
+    paints: [{ id: `p-${name}`, name: "Leadbelcher", brand: "Citadel", range: "Base", hex, role: "base" as const }],
+  });
+  const make = (title: string, ...names: string[]): Scheme => ({ title, elements: names.map((n) => el(n)) });
+  const asRow = (s: Scheme, version: number, title = s.title): SchemeRow =>
+    ({
+      id: "row-1",
+      user_id: "u1",
+      title,
+      data: toExportShape(s),
+      is_public: false,
+      share_slug: null,
+      photo_path: null,
+      version,
+      created_at: "2026-01-01T00:00:00.000Z",
+      updated_at: "2026-01-01T00:00:00.000Z",
+    }) as SchemeRow;
+  const base = make("Death Guard", "Armour");
+  const bound = (version?: number): SchemeBinding => ({
+    id: "row-1",
+    userId: "u1",
+    syncedCanon: canonicalScheme(base),
+    ...(version === undefined ? {} : { version }),
+  });
+  const plan = (local: Scheme, row: SchemeRow, version: number | undefined = 1) =>
+    planReload({ rows: [row], binding: bound(version), local, userId: "u1" });
+
+  it("is in sync when neither side has moved", () => {
+    expect(plan(base, asRow(base, 1)).kind).toBe("in-sync");
+  });
+
+  it("takes the server's copy when only the server moved", () => {
+    expect(plan(base, asRow(make("Death Guard", "Rusted armour"), 2)).kind).toBe("load-row");
+  });
+
+  it("pushes local edits when only the editor moved", () => {
+    expect(plan(make("Death Guard", "Green armour"), asRow(base, 1)).kind).toBe("keep-local");
+  });
+
+  it("trusts an unchanged version over a title the row stores differently", () => {
+    // A blank title is saved as "Untitled scheme": same version, so nothing moved.
+    const blank = { ...base, title: "" };
+    const p = planReload({
+      rows: [asRow(blank, 4, "Untitled scheme")],
+      binding: { id: "row-1", userId: "u1", syncedCanon: canonicalScheme(blank), version: 4 },
+      local: blank,
+      userId: "u1",
+    });
+    expect(p.kind).toBe("in-sync");
+  });
+
+  it("combines a rename made elsewhere with element edits made here", () => {
+    // The /my-schemes rename case: it writes the title column only, which used
+    // to be either clobbered by the next autosave or win over the user's edits.
+    const local = make("Death Guard", "Green armour");
+    const p = plan(local, asRow(base, 2, "Death Guard 30k"));
+    expect(p.kind).toBe("merged");
+    if (p.kind !== "merged") return;
+    expect(p.scheme.title).toBe("Death Guard 30k");
+    // The editor's own elements, ids and all — the rows being typed in don't remount.
+    expect(p.scheme.elements).toBe(local.elements);
+  });
+
+  it("combines element edits made elsewhere with a rename made here", () => {
+    const p = plan(make("Death Guard 30k", "Armour"), asRow(make("Death Guard", "Rusted armour"), 2));
+    expect(p.kind).toBe("merged");
+    if (p.kind !== "merged") return;
+    expect(p.scheme.title).toBe("Death Guard 30k");
+    expect(p.scheme.elements.map((e) => e.name)).toEqual(["Rusted armour"]);
+  });
+
+  it("is a conflict when both sides changed the elements differently", () => {
+    const p = plan(make("Death Guard", "Green armour"), asRow(make("Death Guard", "Rusted armour"), 2));
+    expect(p.kind).toBe("conflict");
+  });
+
+  it("is in sync when both sides made the same change", () => {
+    const same = make("Death Guard", "Green armour");
+    expect(plan(same, asRow(same, 2)).kind).toBe("in-sync");
+  });
+
+  it("no longer pushes unflushed edits over work saved elsewhere since", () => {
+    // The latent multi-device loss: a tab closed mid-save, another device saves,
+    // the first tab reopens. This was "keep-local" — the other device's work
+    // was overwritten without a word. It is a conflict now, and nothing is
+    // written until the user chooses.
+    const p = plan(make("Raptors", "Green armour"), asRow(make("Death Guard", "Rusted armour"), 3));
+    expect(p.kind).toBe("conflict");
+  });
+
+  it("falls back to comparing content for a binding stored before versions", () => {
+    expect(plan(make("Death Guard", "Green armour"), asRow(base, 5), undefined).kind).toBe("keep-local");
+    expect(plan(base, asRow(make("Death Guard", "Rusted armour"), 5), undefined).kind).toBe("load-row");
+    expect(
+      plan(make("Death Guard", "Green armour"), asRow(make("Death Guard", "Rusted"), 5), undefined).kind,
+    ).toBe("conflict");
+  });
+
+  it("ignores a row older than the version this editor already has", () => {
+    // A list fetched before one of our own saves landed.
+    expect(plan(make("Death Guard", "Green armour"), asRow(base, 3), 4).kind).toBe("stale");
+  });
+
+  it("asks rather than guesses when the row can't be read", () => {
+    const broken = { ...asRow(base, 2), data: { elements: "nope" } } as unknown as SchemeRow;
+    expect(plan(make("Death Guard", "Green armour"), broken).kind).toBe("conflict");
+  });
+});
+
 describe("share links", () => {
   it("renders a published row under its column title, not the one inside data", () => {
     // A rename on /my-schemes writes only the `title` column, so `data.title`

@@ -461,51 +461,92 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
     `/visualiser` opens whatever the editor last held — nothing in the load path
     asks for a blank document — so the button reopened your last scheme.
 
-## Which saved scheme is this? (the binding)
+## Which saved scheme is this? (the binding, and who may overwrite what)
 
-The visualiser's `localStorage` document (`paintdex-scheme-v1`, owned by
-`src/lib/scheme/local-store.ts`) carries a **binding**: `{ id, userId,
-syncedCanon }` — which saved row it came from, and the canonical form of what we
-last successfully wrote to it.
+**Every overwrite bug this feature has had was the same bug**: a writer that
+hadn't seen the latest copy of a scheme, and nothing between it and the row to
+say so. A scheme renamed or deleted on another device and re-created; two tabs
+ping-ponging one row; unflushed edits from a reopened tab pushed over another
+device's save; and v0.17.1's, where a second tab re-pointed the first at *its*
+scheme and the first tab's autosave wrote "Raptors" over a published "Death
+Guard 30k" — share link and all. Each was patched where it surfaced, and the
+next turned up somewhere else. v0.18.0 replaced the patches with three rules.
+**Don't fix a sync bug without asking which of them it broke.**
 
-**Identity used to be inferred from content** (`planSignInScheme` compares
-canonical JSON, and `title` is part of it), and all three multi-device bugs came
-from that one guess: a scheme renamed on another device, or deleted on another
-device, stopped matching anything saved, looked like unsaved work, and was
-inserted as a **new row**. Don't reintroduce content-matching for a document that
-has a binding — `planReload` in `scheme/sync.ts` is the decision, and it's pure
-and unit-tested.
+1. **Every content save names the version it was edited from, and the server
+   refuses it if that isn't current.** `schemes.version` is bumped by the
+   `schemes_version` trigger on any change to `data` or `title` — server-owned,
+   so a client can't set it, and not on publish/photo writes, which aren't
+   content. `updateScheme` sends `where id = $1 and version = $2`. This is the
+   rule that holds for writers this repo never sees: another tab, another
+   device, a tab left open across a deploy. A refused save is ambiguous
+   (moved on, deleted, or a lapsed session where RLS hides every row), so the
+   autosave asks `hasLiveSession()` first, and only then reads `fetchScheme()`
+   — `null` is "deleted elsewhere", a row is something to merge with.
+2. **A tab's binding is its own.** The stored document (`paintdex-scheme-v1`,
+   owned by `scheme/local-store.ts`) is `{ scheme, blend, binding }`, and the
+   binding is `{ id, userId, syncedCanon, version }`: which row, and the copy
+   and version both sides last agreed on. Every tab writes that one key, so it
+   is a **snapshot for the next page load, never shared state**: read once at
+   mount, written whole by `useLocalScheme` (scheme and binding in one write, so
+   a reload can't pair one tab's scheme with another's binding), and otherwise
+   held in the tab's memory (`bindingRef`). Another tab's write is a *hint* —
+   the `storage` listener refetches from the server when it names our row at a
+   newer version — never an answer.
+3. **Reconciliation is a three-way merge, and only a real clash asks.**
+   `planReload` in `scheme/sync.ts` (pure, unit-tested) compares the editor and
+   the server's row against the base, part by part — `title` and `elements`.
+   One side moved: take it (`load-row` / `keep-local`). Both moved different
+   parts: combine (`merged` — a rename on `/my-schemes` plus element edits
+   here keeps both). Both moved the same part differently: `conflict`, and
+   **nothing is written** until the user picks Keep mine / Use the other / Keep
+   both from the banner. The edits stay in the editor and its snapshot, so a
+   reload asks again rather than losing them; switching schemes while in
+   conflict asks first. Merging is deliberately not per element: two copies
+   have no stable element ids, and a wrong guess writes a blend nobody made.
+   The same function runs on load, on refetch, and after a refused save.
 
-Four things hold this together, and removing any one reopens a bug:
+Things that hold those together, each of which has been a bug:
 
-- **`syncedCanon` decides who wins**, not a timestamp (`updated_at` is the
-  server's clock, ours is not). Equal to the document ⇒ nothing unflushed ⇒ the
-  server's copy wins, which is how a remote rename lands. Different ⇒ the editor
-  holds edits that never reached Supabase (the autosave is a 1s debounce with no
-  `pagehide` flush) ⇒ keep them and let the autosave push them to the same row.
-- **A row known to be gone clears the document, not just the binding**
-  (`clearBoundScheme`). Clearing the binding alone leaves the content for the
-  unbound path to adopt — the resurrection bug, one step further along. The user
-  is told, and the most recent survivor is opened; nothing is ever re-created.
-- **Writes report whether they matched a row.** `updateScheme`/`renameScheme`/
-  `deleteScheme` end in `.select("id")` for that reason. Zero rows is ambiguous —
-  it also happens when a session lapses to the anon key, where `auth.uid()` is
-  null and RLS hides every row of ours — and **reading the row back cannot settle
-  it**, because that select runs under the same policies. So the autosave asks
-  `hasLiveSession()` (`supabase/session.ts`, a real `auth.getUser()` round trip,
-  not `getSession()`) *first*, and only then reads `schemeExists()` as evidence.
-  `/my-schemes` deliberately does **not** blank the local document when a rename
-  reports zero rows — same ambiguity, and dropping a card is reversible where
+- **One save in flight per tab.** Two out at once would both name the same
+  base version, and the second would be refused by the first: a conflict with
+  yourself. A save that comes due while one is out waits (`resaveRef`) and runs
+  when it lands. Refusals are capped (`MAX_REFUSALS`) rather than retried
+  forever.
+- **A successful save moves the base only if the binding is still the one it
+  was based on.** If the user reopened the row from the picker meanwhile, the
+  editor's content didn't descend from that save.
+- **The picker's cached row is updated with the saved `data` and `version`,
+  not just the title.** It used to keep the data from the first list, so
+  switching away and back opened the pre-save copy.
+- **A row known to be gone clears the document, not just the binding.**
+  Clearing the binding alone leaves the content for the unbound path to adopt —
+  the resurrection bug, one step further along. The user is told, and the most
+  recent survivor is opened; nothing is ever re-created. `/my-schemes`
+  deliberately does **not** blank the local document when a rename reports zero
+  rows — same session ambiguity, and dropping a card is reversible where
   blanking a document isn't.
 - **The binding is dropped on sign-out, but only once `authLoading` is false.**
   `user` is null during every cold load too, and clearing there would take every
   signed-in visitor back to guessing from content. The document itself stays, so
   signed-out editing is unchanged; the accepted trade-off is that sign out → edit
   → sign back in adopts a new row rather than clobbering the old one.
+- **Identity is never inferred from content once there's a binding.**
+  `planSignInScheme`'s content match is only for an unbound document (signed-out
+  work), and its answer there is always a *new* row.
+- The autosave waits for `ready`, and for any conflict to be resolved.
 
-The autosave also waits for `ready`: a save that lands before the row list does
-would push a stale copy over a remote rename. Known and out of scope: two
-`/visualiser` tabs in the *same* browser still ping-pong writes to one row.
+**The backstop: `scheme_revisions`.** The rules above stop the overwrites we
+can describe. For the ones we can't, the `schemes_keep_revision` trigger keeps
+the copy a content change replaced — on every title change (one scheme written
+over another nearly always changes it) and otherwise at most once per ten
+minutes, newest 20 per scheme. No client can read it (RLS on, no policies);
+restoring is a SQL-editor job, and the query is in migration `0006`'s Verify
+block. A restore UI would add a "select own" policy.
+
+`test/scheme-visualiser.test.tsx`'s "across tabs and devices" block drives each
+case end to end, and each of its safeguards has been checked by breaking it and
+watching that test fail. `test/scheme.test.ts` pins the merge table.
 
 ## Mixes and notes
 

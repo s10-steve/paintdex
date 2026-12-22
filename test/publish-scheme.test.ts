@@ -4,7 +4,7 @@
  * "Matched no row" is two different things wearing the same face: the row was
  * deleted on another device, or this session quietly lapsed to the anon key,
  * where `auth.uid()` is null and RLS hides every row we own. The same select
- * that would settle it runs under the same policies (see `schemeExists`), so the
+ * that would settle it runs under the same policies (see `fetchScheme`), so the
  * only evidence available is the session itself — the two-step the autosave
  * already does in `use-scheme-sync`.
  *
