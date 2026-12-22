@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { filterPaints } from "@/lib/paints/filter";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
+import { useSuggestionsOpen } from "@/hooks/use-suggestions-open";
 import type { BrowsePaint } from "@/lib/paints/types";
 import { PaintSuggestions } from "./paint-suggestions";
 
@@ -21,7 +22,7 @@ export function HomeSearch() {
   const { paints, loadError } = useBrowseIndex();
 
   const [query, setQuery] = useState("");
-  const [suggestOpen, setSuggestOpen] = useState(false);
+  const { open: suggestOpen, setOpen: setSuggestOpen, closeSoon } = useSuggestionsOpen();
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
 
   const suggestions = useMemo(() => {
@@ -55,7 +56,7 @@ export function HomeSearch() {
           }}
           onFocus={() => setSuggestOpen(true)}
           // Delay the close so a click (mousedown) on a suggestion registers first.
-          onBlur={() => setTimeout(() => setSuggestOpen(false), 120)}
+          onBlur={closeSoon}
           onKeyDown={(e) => {
             if (!suggestVisible || !suggestions.length) return;
             if (e.key === "ArrowDown") {

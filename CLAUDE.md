@@ -159,6 +159,9 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   header's two drop-downs — they are disclosures, not ARIA menus: they claimed
   `role="menu"` without the menu keyboard model, so what they keep now is
   outside-click, Escape-returns-focus and close-on-focus-out),
+  `use-suggestions-open` (the three search boxes' open state and its *cancellable*
+  close-on-blur timer — a bare `setTimeout` there outlives the component, and
+  failed CI at random with every test green),
   and `use-element-width` (a `ResizeObserver` wrapper; the alternatives plot lays
   out in real pixels, so it needs a measured width), and the visualiser's three
   state layers — `use-local-scheme`
@@ -286,7 +289,8 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   (the `mine` filter on each page: off/loading/ready/failed, and that a
   signed-out visit never heals it out of the URL), `collection-filter.test.ts`,
   `header-disclosure.test.tsx`, `add-paint.test.tsx` (the visualiser's search
-  is a combobox with the `paint-suggestions` invariants) and
+  is a combobox with the `paint-suggestions` invariants),
+  `suggestions-open.test.tsx` (the blur timer, through all three search boxes) and
   `poster-studio.test.tsx` (the shape radios' roving tab stop),
   and `migrations.test.ts` (the migration-bookkeeping drift guard, plus the
   "no RLS-protected table inline in a storage policy" guard — see "Deploying"

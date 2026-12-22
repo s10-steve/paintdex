@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Switching away from a scheme and back no longer reopens an older copy.**
   The designer remembered the scheme as it was when the page loaded, not as
   last saved.
+- **Clicking out of a search box and straight back in keeps its suggestions
+  open.** They used to close a moment after you returned.
 
 ### Added
 
