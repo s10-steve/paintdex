@@ -12,7 +12,7 @@ import type { SchemePaint, SchemeRole } from "@/lib/scheme/types";
  * database. Added paints inherit `defaultRole` from the element's current stack.
  *
  * `LayerRow` reuses this nested inside a paint row to add a mix component, via
- * `compact`; that caller keeps the four colour fields and discards the `role`,
+ * `compact`; that caller keeps the paint's own fields and discards the `role`,
  * which a mix component has no use for.
  *
  * The search is an ARIA combobox with the same invariants as the browse and
@@ -61,7 +61,14 @@ export function AddPaint({
   const listOpen = open && query.trim().length >= 2;
 
   const pick = (p: BrowsePaint) => {
-    onAdd({ name: p.name, brand: p.brand, range: p.range, hex: p.hex, role });
+    onAdd({
+      name: p.name,
+      brand: p.brand,
+      range: p.range,
+      hex: p.hex,
+      ...(p.code ? { code: p.code } : {}),
+      role,
+    });
     setQuery("");
     setOpen(false);
     setActive(-1);

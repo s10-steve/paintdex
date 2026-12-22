@@ -12,6 +12,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { cataloguePaintId } from "@/lib/paints/catalogue-match";
+import { getAllPaints } from "@/lib/paints/load";
 import type { BrowsePaint } from "@/lib/paints/types";
 
 const paint = (
@@ -131,11 +132,98 @@ describe("cataloguePaintId", () => {
     );
   });
 
-  it("ignores hex entirely", () => {
+  it("never rejects a match over its hex", () => {
     // Catalogue hexes are best-effort and do get corrected, so a scheme saved
-    // with the old value must still resolve. Nothing in the query carries one.
-    const stale = { name: "Abaddon Black", brand: "Citadel", range: "Base" };
+    // with the old value must still resolve.
+    const stale = { ...query("Abaddon Black", "Citadel", "Base"), hex: "#FF0000" };
     expect(cataloguePaintId(stale, CATALOGUE)).toBe("citadel-abaddon-black");
+  });
+
+  describe("tells two paints of one name in one range apart by colour", () => {
+    // Real: Vallejo Model Color sells two paints called "Dark Blue Grey", and
+    // wishlisting 70.867 from a scheme put 70.904 on the list.
+    const pale = paint("vallejo-dbg-904", "Dark Blue Grey", "Vallejo", "Model Color", {
+      hex: "#6D8589",
+    });
+    const dark = paint("vallejo-dbg-867", "Dark Blue Grey", "Vallejo", "Model Color", {
+      hex: "#424345",
+    });
+    const pair = [pale, dark];
+    const find = (hex: string | undefined, range = "Model Color") =>
+      cataloguePaintId({ ...query("Dark Blue Grey", "Vallejo", range), hex }, pair);
+
+    it("whichever comes first in the catalogue", () => {
+      expect(find("#424345")).toBe(dark.id);
+      expect(find("#6D8589")).toBe(pale.id);
+    });
+
+    it("after a hex correction, by nearest rather than equal", () => {
+      expect(find("#3E4043")).toBe(dark.id);
+    });
+
+    it("on the brand-and-name fallback too", () => {
+      expect(find("#424345", "Renamed Range")).toBe(dark.id);
+    });
+
+    it("and still answers when there's no usable hex", () => {
+      expect(find(undefined)).toBe(pale.id);
+      expect(find("nonsense")).toBe(pale.id);
+    });
+  });
+
+  describe("by the maker's code", () => {
+    const pale = paint("v-904", "Dark Blue Grey", "Vallejo", "Model Color", {
+      hex: "#6D8589",
+      code: "70.904",
+    });
+    const dark = paint("v-867", "Dark Blue Grey", "Vallejo", "Model Color", {
+      hex: "#424345",
+      code: "70.867",
+    });
+    const all = [pale, dark];
+    const saved = { ...query("Dark Blue Grey", "Vallejo", "Model Color"), code: "70.867" };
+
+    it("beats a colour that points at the other paint of that name", () => {
+      expect(cataloguePaintId({ ...saved, hex: "#6D8589" }, all)).toBe(dark.id);
+    });
+
+    it("survives a rename, even when another paint now has the old name", () => {
+      const renamed = [pale, { ...dark, name: "Anthracite Blue", range: "New Range" }];
+      expect(cataloguePaintId({ ...saved, hex: "#424345" }, renamed)).toBe(dark.id);
+    });
+
+    it("doesn't cross brands", () => {
+      const other = [paint("ak-1", "Something Else", "AK Interactive", "Acrylics", { code: "70.867" })];
+      expect(cataloguePaintId(saved, other)).toBeNull();
+    });
+
+    it("falls back to the name when the code is unknown", () => {
+      expect(cataloguePaintId({ ...saved, code: "99.999", hex: "#424345" }, all)).toBe(dark.id);
+    });
+
+    it("lets the name decide when two paints carry one code", () => {
+      const shared = [
+        paint("ap-brown", "Basilisk Brown", "Army Painter", "Warpaints", { code: "WP1405" }),
+        paint("ap-beige", "Brainmatter Beige", "Army Painter", "Warpaints", { code: "WP1405" }),
+      ];
+      const q = { ...query("Brainmatter Beige", "Army Painter", "Warpaints"), code: "WP1405" };
+      expect(cataloguePaintId(q, shared)).toBe("ap-beige");
+    });
+  });
+
+  it("resolves every real catalogue paint to itself, with and without its code", () => {
+    // The drift guard: two records sharing brand, range, name *and* colour
+    // would be indistinguishable to a scheme, and one could never be wishlisted.
+    const all = getAllPaints() as unknown as BrowsePaint[];
+    const wrong = all
+      .filter((p) => {
+        const { name, brand, range, hex } = p;
+        const saved = { name, brand, range, hex };
+        const coded = { ...saved, ...(p.code ? { code: p.code } : {}) };
+        return cataloguePaintId(saved, all) !== p.id || cataloguePaintId(coded, all) !== p.id;
+      })
+      .map((p) => p.id);
+    expect(wrong).toEqual([]);
   });
 
   it("keeps separate arrays separate", () => {

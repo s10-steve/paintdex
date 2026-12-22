@@ -10,6 +10,7 @@
  * throws when the input plainly isn't a scheme.
  */
 import {
+  MAX_CODE,
   MAX_MIX_COMPONENTS,
   MAX_NOTE,
   MAX_PARTS,
@@ -36,6 +37,7 @@ export interface ExportShape {
       brand: string;
       range: string;
       hex: string;
+      code?: string;
       role: SchemeRole;
       custom?: true;
       parts?: number;
@@ -45,6 +47,7 @@ export interface ExportShape {
         brand: string;
         range: string;
         hex: string;
+        code?: string;
         parts: number;
         medium?: true;
         custom?: true;
@@ -72,6 +75,8 @@ export function toExportShape(scheme: Scheme): ExportShape {
         brand: p.brand,
         range: p.range,
         hex: p.hex,
+        // On presence only, so a scheme saved before codes keeps its exact bytes.
+        ...(p.code ? { code: p.code } : {}),
         role: p.role,
         ...(p.custom ? { custom: true as const } : {}),
         // `parts` and `medium` ride with `mix` and are never emitted without
@@ -86,6 +91,7 @@ export function toExportShape(scheme: Scheme): ExportShape {
                 brand: c.brand,
                 range: c.range,
                 hex: c.hex,
+                ...(c.code ? { code: c.code } : {}),
                 parts: c.parts,
                 ...(c.medium ? { medium: true as const } : {}),
                 ...(c.custom ? { custom: true as const } : {}),
@@ -142,6 +148,13 @@ function parts(v: unknown): number | undefined {
   return Math.min(v, MAX_PARTS);
 }
 
+/** A maker's product code as a spreadable field, or nothing. */
+function code(v: unknown): { code?: string } {
+  if (typeof v !== "string") return {};
+  const t = v.trim().slice(0, MAX_CODE);
+  return t.length ? { code: t } : {};
+}
+
 /** The extra paints of a mix. Capped — `schemes.data` has a size constraint. */
 function mixList(v: unknown): MixComponent[] {
   if (!Array.isArray(v)) return [];
@@ -152,6 +165,7 @@ function mixList(v: unknown): MixComponent[] {
       brand: str(c.brand, "custom"),
       range: str(c.range, "custom"),
       hex: cleanHex(c.hex),
+      ...code(c.code),
       parts: parts(c.parts) ?? 1,
       ...(c.medium === true ? { medium: true as const } : {}),
       ...(c.custom === true ? { custom: true as const } : {}),
@@ -207,6 +221,7 @@ export function importSchemeObject(data: unknown, newId: () => string): Scheme {
         brand: str(p.brand, "custom"),
         range: str(p.range, "custom"),
         hex: cleanHex(p.hex),
+        ...code(p.code),
         role: isRole(p.role) ? p.role : "layer",
         ...(p.custom === true ? { custom: true } : {}),
         ...(mix.length

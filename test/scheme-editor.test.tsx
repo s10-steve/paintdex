@@ -53,6 +53,14 @@ const LAHMIAN: BrowsePaint = {
   l: 97,
 } as BrowsePaint;
 
+const CODED: BrowsePaint = {
+  ...LAHMIAN,
+  id: "vallejo-glaze-medium",
+  name: "Glaze Medium",
+  brand: "Vallejo",
+  code: "70.596",
+};
+
 function handlerSpies() {
   return {
     rename: vi.fn(),
@@ -77,7 +85,7 @@ function renderCard(paints: SchemePaint[], handlers: ElementHandlers) {
       element={element}
       index={0}
       count={1}
-      dbPaints={[LAHMIAN]}
+      dbPaints={[LAHMIAN, CODED]}
       loadError={false}
       hovered={null}
       hover={{ enter: () => {}, move: () => {}, leave: () => {}, mark: () => {}, unmark: () => {} }}
@@ -127,6 +135,21 @@ describe("building a mix", () => {
       range: "Technical",
       hex: "#F9F9F9",
     });
+  });
+
+  it("keeps the maker's code on a component that has one", async () => {
+    const handlers = handlerSpies();
+    renderCard([AGRAX], handlers);
+    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
+    fireEvent.change(screen.getByLabelText("Search paints to mix in"), {
+      target: { value: "glaze medium" },
+    });
+    fireEvent.mouseDown(await screen.findByText("Glaze Medium"));
+    expect(handlers.addMixComponent).toHaveBeenCalledWith(
+      "e1",
+      "p1",
+      expect.objectContaining({ name: "Glaze Medium", code: "70.596" }),
+    );
   });
 
   it("names the mix and shows its ratio once there are two paints", () => {

@@ -191,7 +191,7 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   for display so the visible text and the accessible name can't diverge;
   `active-filters.ts`, which turns either page's param state into the
   removable chip list, `catalogue-match.ts`, which recovers a catalogue id from
-  a paint that only carries its name and maker (the visualiser's problem — see
+  a scheme paint, by its code or its name and maker (the visualiser's problem — see
   "My paints" below), `collection-filter.ts` (the id set "only paints I own"
   narrows to — see `mine` below), and `lab-index.ts`, a module-scope memo
   attaching Lab to the browse index), `scheme/` (bar maths, JSON import/export, types, plus `mix.ts`
@@ -277,7 +277,7 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   write's rollback, and that a token refresh doesn't refetch),
   `paints-manager.test.tsx` (moving between lists, and that a stale id and a
   discontinued paint both still show), `catalogue-match.test.ts` (the
-  name-to-id lookup, and the three ways it must answer `null`) and
+  code- and name-to-id lookup, and the three ways it must answer `null`) and
   `layer-row-collection.test.tsx` (the visualiser's toggle, split out because
   it needs the provider mocked where `scheme-editor.test.tsx` needs no auth at
   all) — see "My paints" below,
@@ -1046,21 +1046,33 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   `actionLabel()` call. The `facetLabel` rule again — built separately they
   drift, and a control that announces something other than what it shows is
   worse than either alone.
-- **The visualiser resolves a catalogue id by name, because a `SchemePaint`
-  hasn't got one.** Its `id` is an ephemeral React key: `toExportShape` strips
-  it, `importSchemeObject` mints a fresh one, `add-paint.tsx` discards
-  `BrowsePaint.id` on the way in, and even `presets.ts` — which stores real
-  catalogue ids — throws them away in `resolvePreset`. So
-  `paints/catalogue-match.ts` matches on `brand|range|name`, falling back to
+- **The visualiser looks a catalogue id up — by the maker's code, then by name —
+  because a `SchemePaint` hasn't got one.** Its `id` is an ephemeral React key:
+  `toExportShape` strips it and `importSchemeObject` mints a fresh one.
+  `paints/catalogue-match.ts` tries `brand|code`, then `brand|range|name`, then
   `brand|name`, with the index memoized at module scope on the array's identity
   (the `lab-index.ts` rule: a `useMemo` would rebuild a 5,000-entry map per row
-  per mount). Hex is deliberately not part of the key — catalogue hexes get
-  corrected, and keying on colour would break every older scheme the day one
-  landed. Don't "fix" this by persisting an id on `SchemePaint`: it would need
-  conditional spreading to keep serialisation byte-identical, it would be absent
-  from every scheme saved before it, and this lookup would still be the
-  fallback. `null` is a normal answer — custom colour, unloaded catalogue,
-  renamed paint — and the caller renders no toggle.
+  per mount). `null` is a normal answer — custom colour, unloaded catalogue, a
+  codeless paint that was renamed — and the caller renders no toggle.
+  - **`code` is persisted; our own id still shouldn't be.** The code is printed
+    on the bottle, so it outlives a rename by the maker, a change to our ids and
+    an exported file. It's written on presence only (`toExportShape`), and
+    **existing schemes are never backfilled**: that would make every document
+    unequal to its `syncedCanon` and autosave it. So the name lookup is
+    permanent, not transitional — five brands, Warhammer included, have no codes
+    at all.
+  - **Every place that copies a paint has to copy `code`**: `add-paint`, the
+    mix picker in `layer-row`, `resolvePreset`, `components()`, and both
+    directions of `io.ts`. Miss one and it silently falls back to the name.
+  - **Codes aren't quite unique** (Army Painter WP1405 and Vallejo 72.483 are
+    each on two records), so among several the name decides, then the colour. An
+    unknown code falls through to the name, because codes get corrected too.
+  - **Hex is never part of a key, only the tie-break.** Catalogue hexes get
+    corrected, and keying on colour would break every older scheme the day one
+    landed. But Vallejo Model Color has two paints called "Dark Blue Grey"
+    (70.904 and 70.867), and first-wins wishlisted the wrong one. Nearest, not
+    equal, for the same correction reason; `catalogue-match.test.ts` checks every
+    catalogue paint resolves to itself, with and without its code.
 - **A plain layer row's toggle sits right, before the ↑↓✕ cluster; a mix puts
   one on each ingredient instead.** The mix case is the interesting one: beside
   the title one toggle shared a row with the paint name and truncated it —

@@ -263,6 +263,7 @@ export function LayerRow({
                   brand: p.brand,
                   range: p.range,
                   hex: p.hex,
+                  ...(p.code ? { code: p.code } : {}),
                   ...(p.custom ? { custom: true as const } : {}),
                 });
                 setMixOpen(false);
