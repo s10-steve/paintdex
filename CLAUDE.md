@@ -520,6 +520,14 @@ Things that hold those together, each of which has been a bug:
 - **A successful save moves the base only if the binding is still the one it
   was based on.** If the user reopened the row from the picker meanwhile, the
   editor's content didn't descend from that save.
+  Compare the binding by *identity*: the reopened one carries the same id and
+  version.
+- **An unanswered save is remembered** (`binding.sentCanon`). A dropped response
+  looks like a dropped request, so the next save fetches first, and `planReload`
+  treats a row holding exactly that content as the base, not a rival's edit.
+- **Edits outlive a switch.** `stashEdits` keeps what the server hasn't
+  confirmed in `draftsRef` and saves it in the background; what can't be saved
+  is announced, and comes back when the scheme is reopened. In memory only.
 - **The picker's cached row is updated with the saved `data` and `version`,
   not just the title.** It used to keep the data from the first list, so
   switching away and back opened the pre-save copy.

@@ -512,11 +512,12 @@ export function SchemeVisualiser() {
           keyboard path to it. `notice` is state, so it reappears on close. */}
       {/* A conflict outranks a notice: it is holding the user's edits back
           until they choose, so it must not be hidden behind something they can
-          dismiss. The notice is state too and shows once this is settled. */}
+          dismiss. A notice raised meanwhile is shown with it, because it may be
+          why a choice didn't work ("Keep both" at the scheme limit). */}
       {conflict && !studioOpen ? (
         <AlertBanner
           tone="error"
-          message={`"${conflict.title}" was also changed in another tab or on another device, in a way that can't be combined with your changes here. Your changes haven't been saved yet. Which do you want to keep?`}
+          message={`${notice ? `${notice} ` : ""}"${conflict.title}" was also changed in another tab or on another device, in a way that can't be combined with your changes here. Your changes haven't been saved yet. Which do you want to keep?`}
           actions={[
             { label: "Keep mine", onClick: () => resolveConflict("mine") },
             { label: "Use the other", onClick: () => resolveConflict("theirs") },

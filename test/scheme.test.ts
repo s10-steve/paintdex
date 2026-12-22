@@ -691,6 +691,29 @@ describe("planReload (three-way merge against the last synced copy)", () => {
     expect(p.scheme.elements.map((e) => e.name)).toEqual(["Rusted armour"]);
   });
 
+  it("doesn't take a blank title for a rename made elsewhere", () => {
+    const blank = make("", "Armour");
+    const p = planReload({
+      rows: [asRow(make("", "Rusted armour"), 2, "Untitled scheme")],
+      binding: { id: "row-1", userId: "u1", syncedCanon: canonicalScheme(blank), version: 1 },
+      local: { ...blank, title: "Named here" },
+      userId: "u1",
+    });
+    expect(p.kind).toBe("merged");
+    if (p.kind === "merged") expect(p.scheme.title).toBe("Named here");
+  });
+
+  it("takes an unanswered save of its own as the base", () => {
+    const sent = make("Death Guard", "Green armour");
+    const p = planReload({
+      rows: [asRow(sent, 2)],
+      binding: { ...bound(1), sentCanon: canonicalScheme(sent) },
+      local: make("Death Guard", "Greener armour"),
+      userId: "u1",
+    });
+    expect(p.kind).toBe("keep-local");
+  });
+
   it("is a conflict when both sides changed the elements differently", () => {
     const p = plan(make("Death Guard", "Green armour"), asRow(make("Death Guard", "Rusted armour"), 2));
     expect(p.kind).toBe("conflict");

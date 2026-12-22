@@ -11,7 +11,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { createScheme, fetchScheme, listSchemes, updateScheme } from "@/lib/data/schemes";
 import { toExportShape } from "@/lib/scheme/io";
 import { SCHEME_STORE_KEY, type SchemeBinding } from "@/lib/scheme/local-store";
-import { canonicalScheme, planReload, rowScheme, type ReloadPlan } from "@/lib/scheme/sync";
+import { canonicalScheme, copyTitle, planReload, rowScheme, type ReloadPlan } from "@/lib/scheme/sync";
 import { hasLiveSession } from "@/lib/supabase/session";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
 import type { SchemeRow } from "@/lib/supabase/types";
@@ -52,6 +52,23 @@ const REFETCH_INTERVAL_MS = 10_000;
  * going, and that is not something to spin on.
  */
 const MAX_REFUSALS = 3;
+
+/** Shown when edits to a scheme the user has left couldn't be saved. */
+const unsavedDraftMessage = (title: string) =>
+  `Your latest changes to "${title || "Untitled scheme"}" haven't been saved. Open it again from My schemes to finish saving them.`;
+
+/** Shown when "Use the other" is picked but the other copy won't parse. */
+const UNREADABLE_NOTICE =
+  "The other version can't be read, so it can't be opened.";
+
+/** A scheme the user switched away from before its edits were saved. */
+type Draft = {
+  scheme: Scheme;
+  /** The binding those edits were made against. */
+  base: SchemeBinding;
+  /** Couldn't be saved in the background; waits for the user to reopen it. */
+  stuck: boolean;
+};
 
 /** Asked before leaving a scheme whose edits are held back by a conflict. */
 const leaveConflictMessage = (title: string) =>
@@ -175,6 +192,9 @@ export type SchemeSync = {
  *   retrying refused ones. Two saves in flight from one tab would both name the
  *   same base version, and the second would be refused by the first: a conflict
  *   with yourself.
+ * - `draftsRef` — edits to schemes the user has switched away from, by row id,
+ *   until they are saved. Switching replaces the editor *and* the stored
+ *   snapshot, so without this an edit still waiting for its turn existed nowhere.
  * - `saveSeqRef` — "the cache is ahead of any fetch that started before now".
  *   Bumped by the autosave *and* by `patchRow`; the invariant is that **any
  *   writer of a `schemes` column reports through `patchRow`**, or the refetch
@@ -259,6 +279,7 @@ export function useSchemeSync({
   const resaveRef = useRef(false);
   /** Consecutive refused saves, for `MAX_REFUSALS`. */
   const refusalsRef = useRef(0);
+  const draftsRef = useRef(new Map<string, Draft>());
 
   /* ---- binding helpers ------------------------------------------------- */
 
@@ -304,6 +325,168 @@ export function useSchemeSync({
     bind(row.id, userId, restored, row.version);
     clearConflict();
     setSyncState("idle");
+  };
+
+  /**
+   * Open a row the user asked for. If they left it with edits that haven't been
+   * saved, those come back with the binding they were made against, and the
+   * autosave carries on from there. The scheme being left is stashed on the way,
+   * but only once this row is known to be readable: if it isn't, this throws and
+   * nothing has moved.
+   */
+  const openRow = (row: SchemeRow, userId: string) => {
+    const draft = draftsRef.current.get(row.id);
+    if (!draft) {
+      rowScheme(row);
+      stashEdits();
+      loadRow(row, userId);
+      return;
+    }
+    draftsRef.current.delete(row.id);
+    stashEdits();
+    skipSaveRef.current = false;
+    setScheme(draft.scheme);
+    setActiveSchemeId(row.id);
+    setBindingNow(draft.base);
+    clearConflict();
+    setSaveTick((t) => t + 1);
+  };
+
+  /**
+   * Call just before the editor moves to another scheme: keep whatever this one
+   * holds that the server hasn't confirmed, and save it in the background.
+   * Edits held back by a conflict are excluded — `mayLeave` asked about those.
+   */
+  const stashEdits = () => {
+    const base = bindingRef.current;
+    if (!base || base.id !== activeIdRef.current || conflictRef.current) return;
+    const local = schemeRef.current;
+    if (base.sentCanon === undefined && canonicalScheme(local) === base.syncedCanon) return;
+    draftsRef.current.set(base.id, { scheme: local, base, stuck: false });
+    void pushDrafts();
+  };
+
+  /** Mark `saved` as sent but unconfirmed. Returns the binding to send it from. */
+  const markSent = (base: SchemeBinding, saved: Scheme): SchemeBinding => ({
+    ...base,
+    sentCanon: canonicalScheme(saved),
+  });
+
+  /**
+   * A save landed. Move the base forward, but only where the content descends
+   * from what was sent: the editor or a draft still holding the very binding it
+   * was sent from. Comparing id and version isn't enough — a row reopened from
+   * the picker while the save was out carries the same ones.
+   */
+  const recordSaved = (sent: SchemeBinding, saved: Scheme, title: string, version: number) => {
+    saveSeqRef.current++;
+    const next: SchemeBinding = {
+      id: sent.id,
+      userId: sent.userId,
+      syncedCanon: canonicalScheme(saved),
+      version,
+    };
+    if (bindingRef.current === sent) setBindingNow(next);
+    const draft = draftsRef.current.get(sent.id);
+    if (draft?.base === sent) {
+      if (canonicalScheme(draft.scheme) === next.syncedCanon) draftsRef.current.delete(sent.id);
+      else draft.base = next;
+    }
+    // Reflect it in the cached row too — `data` and `version` as well as the
+    // title — or reopening this scheme from the picker loads the copy from
+    // before this save. Then keep the picker's most-recently-updated-first
+    // order a reload would show.
+    setSavedSchemes((rows) => {
+      const at = new Date().toISOString();
+      return rows
+        .map((r) =>
+          r.id === sent.id
+            ? { ...r, title, data: toExportShape(saved), version, updated_at: at }
+            : r,
+        )
+        .sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1));
+    });
+  };
+
+  /**
+   * Save the drafts, one request at a time and never alongside the autosave's.
+   * One that can't be settled without the user (a conflict, or no connection) is
+   * kept, and they're told; reopening the scheme brings it back.
+   */
+  const pushDrafts = async () => {
+    if (inflightRef.current > 0) return; // whoever is out calls this when it lands
+    const entry = [...draftsRef.current].find(([, d]) => !d.stuck);
+    if (!entry) return;
+    const [id, draft] = entry;
+    // Reopened or dropped while a request was out: no longer ours to settle.
+    const current = () => draftsRef.current.get(id) === draft;
+    const giveUp = () => {
+      if (!current()) return;
+      draft.stuck = true;
+      setNotice(unsavedDraftMessage(draft.scheme.title));
+    };
+    inflightRef.current++;
+    try {
+      for (let refusals = 0; current(); ) {
+        const { scheme: saved, base } = draft;
+        const title = saved.title || "Untitled scheme";
+        if (base.version !== undefined && base.sentCanon === undefined) {
+          const sent = markSent(base, saved);
+          draft.base = sent;
+          const result = await updateScheme(id, toExportShape(saved), title, base.version);
+          if (result.matched) {
+            recordSaved(sent, saved, title, result.version);
+            break;
+          }
+        }
+        if (!(await hasLiveSession()) || ++refusals > MAX_REFUSALS) {
+          giveUp();
+          break;
+        }
+        const row = await fetchScheme(id);
+        if (!current()) break;
+        if (row === null) {
+          draftsRef.current.delete(id);
+          setSavedSchemes((rows) => rows.filter((r) => r.id !== id));
+          break;
+        }
+        cacheRow(row);
+        const plan = planReload({
+          rows: [row],
+          binding: draft.base,
+          local: draft.scheme,
+          userId: draft.base.userId,
+        });
+        if (plan.kind === "keep-local" || plan.kind === "merged") {
+          if (plan.kind === "merged") draft.scheme = plan.scheme;
+          draft.base = {
+            id,
+            userId: draft.base.userId,
+            syncedCanon: canonicalScheme(rowScheme(row)),
+            version: row.version,
+          };
+        } else if (plan.kind === "in-sync" || plan.kind === "load-row") {
+          draftsRef.current.delete(id);
+        } else {
+          giveUp();
+          break;
+        }
+      }
+    } catch {
+      giveUp();
+    } finally {
+      settleRequest();
+    }
+  };
+
+  /** A request finished: let whatever was waiting for it go next. */
+  const settleRequest = () => {
+    inflightRef.current--;
+    if (resaveRef.current) {
+      resaveRef.current = false;
+      setSaveTick((t) => t + 1);
+    }
+    void pushDrafts();
   };
 
   /** Replace one cached row with a fresher copy of it. */
@@ -422,6 +605,7 @@ export function useSchemeSync({
     /* eslint-disable react-hooks/set-state-in-effect */
     if (!mounted) return;
     if (!user) {
+      draftsRef.current.clear();
       setSavedSchemes([]);
       unbind();
       setSyncState("idle");
@@ -596,45 +780,22 @@ export function useSchemeSync({
       if (!base || base.id !== id) return;
       inflightRef.current++;
       try {
-        // A binding stored before versions existed has none to name until
-        // reconciliation has recorded one — which it does before `ready`, so
-        // this only covers the impossible. Treat it as refused: fetch, merge.
-        const result =
-          base.version === undefined
-            ? ({ matched: false } as const)
-            : await updateScheme(id, toExportShape(saved), title, base.version);
+        // Two cases go straight to fetch-and-merge, as if refused. An earlier
+        // save that was never answered: find out whether it landed before
+        // sending another, or there'd be two to recognise. And a binding stored
+        // before versions existed, which reconciliation settles before `ready`,
+        // so that one only covers the impossible.
+        let result: Awaited<ReturnType<typeof updateScheme>> = { matched: false };
+        if (base.version !== undefined && base.sentCanon === undefined) {
+          const sent = markSent(base, saved);
+          // Persisted with the snapshot, so a reload mid-request knows it too.
+          setBindingNow(sent);
+          result = await updateScheme(id, toExportShape(saved), title, base.version);
+          if (result.matched) recordSaved(sent, saved, title, result.version);
+        }
         if (result.matched) {
           refusalsRef.current = 0;
-          saveSeqRef.current++;
           setSyncState("saved");
-          // The server now holds `saved` at `result.version`: that is the new
-          // base. Recorded only if the binding is still the one this save was
-          // based on. If it has been replaced meanwhile (the user switched to
-          // another row, or reopened this one from the picker), the editor's
-          // content didn't descend from `saved`, and claiming it did would let
-          // the next save push stale content as if it were fresh.
-          const now = bindingRef.current;
-          if (now && now.id === id && now.version === base.version) {
-            setBindingNow({
-              ...now,
-              syncedCanon: canonicalScheme(saved),
-              version: result.version,
-            });
-          }
-          // Reflect it in the cached row too — `data` and `version` as well as
-          // the title — or reopening this scheme from the picker loads the copy
-          // from before this save. Then keep the picker's
-          // most-recently-updated-first order a reload would show.
-          setSavedSchemes((rows) => {
-            const at = new Date().toISOString();
-            return rows
-              .map((r) =>
-                r.id === id
-                  ? { ...r, title, data: toExportShape(saved), version: result.version, updated_at: at }
-                  : r,
-              )
-              .sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1));
-          });
           return;
         }
 
@@ -689,14 +850,12 @@ export function useSchemeSync({
         });
         if ("row" in plan) applyBoundPlan(plan, userId);
         else setSyncState("idle");
+        // An unanswered save that did land, with nothing typed since.
+        if (plan.kind === "in-sync") setSyncState("saved");
       } catch {
         setSyncState("error");
       } finally {
-        inflightRef.current--;
-        if (resaveRef.current) {
-          resaveRef.current = false;
-          setSaveTick((t) => t + 1);
-        }
+        settleRequest();
       }
     }, 1000);
     // Clearing the timer only helps while it's still pending; once the write is
@@ -717,14 +876,14 @@ export function useSchemeSync({
   /**
    * Whether it's all right to move the editor off its current scheme. Only a
    * conflict makes it a question: then the editor holds edits that exist
-   * nowhere else, and switching would drop them.
+   * nowhere else, and switching would drop them. (Edits merely waiting to be
+   * saved go with `stashEdits` instead.) The conflict itself is cleared by
+   * whatever opens next, so a switch that then fails leaves it standing.
    */
   const mayLeave = (): boolean => {
     const row = conflictRef.current;
     if (!row) return true;
-    if (!window.confirm(leaveConflictMessage(row.title || "Untitled scheme"))) return false;
-    clearConflict();
-    return true;
+    return window.confirm(leaveConflictMessage(row.title || "Untitled scheme"));
   };
 
   const selectScheme = (id: string) => {
@@ -733,14 +892,20 @@ export function useSchemeSync({
     if (!row) return;
     if (!mayLeave()) return;
     try {
-      loadRow(row, user.id);
+      openRow(row, user.id);
     } catch {
       setSyncState("error");
     }
   };
 
-  /** Insert `next` as a new row and bind the editor to it. False if it failed. */
-  const createAndBind = async (next: Scheme): Promise<boolean> => {
+  /**
+   * Insert `next` as a new row and bind the editor to it. False if it failed.
+   *
+   * `from` is the editor's own scheme when `next` is a retitled copy of it
+   * ("Keep both"): the user may type while the insert is out, so the editor then
+   * keeps what it holds and the autosave sends the difference.
+   */
+  const createAndBind = async (next: Scheme, from?: Scheme): Promise<boolean> => {
     if (!user) return false;
     // Double-clicking "New" created two rows. `useShareActions` guards with
     // `shareBusy` and `SchemeCard` with `busy`; this was the one that didn't.
@@ -752,9 +917,14 @@ export function useSchemeSync({
         toExportShape(next),
         next.title || "Untitled scheme",
       );
-      skipSaveRef.current = true;
+      if (!from) stashEdits();
+      skipSaveRef.current = !from;
       setSavedSchemes((rows) => [row, ...rows]);
-      setScheme(next);
+      setScheme(
+        from
+          ? (live) => ({ ...live, title: live.title === from.title ? next.title : live.title })
+          : next,
+      );
       bind(row.id, user.id, next, row.version);
       clearConflict();
       setSyncState("idle");
@@ -794,23 +964,36 @@ export function useSchemeSync({
   const resolveConflict = (choice: "mine" | "theirs" | "both") => {
     const row = conflictRef.current;
     if (!row || !user) return;
+    // Shown alongside the question; answering again starts afresh.
+    setNotice(null);
     switch (choice) {
       case "mine":
         // Base this tab's version on the other one, so the save is accepted —
         // unless the row moves again first, in which case it is refused and
         // merged like any other.
-        rebase(row, user.id);
+        try {
+          rebase(row, user.id);
+        } catch {
+          // The other copy won't parse. Replacing it only needs its version.
+          const base = bindingRef.current;
+          if (!base) return;
+          setBindingNow({ ...base, version: row.version, sentCanon: undefined });
+        }
         clearConflict();
         setSaveTick((t) => t + 1);
         break;
       case "theirs":
-        loadRow(row, user.id);
+        try {
+          loadRow(row, user.id);
+        } catch {
+          setNotice(UNREADABLE_NOTICE);
+        }
         break;
       case "both": {
         // The other version is already saved where it is; this tab's becomes a
         // new scheme. Nothing is written to the contested row.
         const local = schemeRef.current;
-        void createAndBind({ ...local, title: `${local.title || "Untitled scheme"} (copy)` });
+        void createAndBind({ ...local, title: copyTitle(local.title) }, local);
         break;
       }
     }
@@ -825,19 +1008,17 @@ export function useSchemeSync({
   // a user with no rows (so `?scheme=` stayed in the URL), and the tab-focus
   // refetch replaces `savedSchemes` often enough to make that matter.
   useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect */
     if (!user || !ready || deepLinkedRef.current) return;
     deepLinkedRef.current = true;
     const wanted = new URLSearchParams(window.location.search).get(SCHEME_PARAM);
     if (!wanted) return;
     const row = savedSchemes.find((r) => r.id === wanted);
-    if (row && row.id !== activeSchemeId && mayLeave()) loadRow(row, user.id);
+    if (row && row.id !== activeSchemeId && mayLeave()) openRow(row, user.id);
     // Drop the param so a later reload doesn't force-reselect over the user's
     // subsequent picks.
     const url = new URL(window.location.href);
     url.searchParams.delete(SCHEME_PARAM);
     window.history.replaceState(null, "", url.pathname + url.search);
-    /* eslint-enable react-hooks/set-state-in-effect */
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, ready, savedSchemes]);
 

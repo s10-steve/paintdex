@@ -57,6 +57,13 @@ export type SchemeBinding = {
    * records one.
    */
   version?: number;
+  /**
+   * `canonicalScheme()` of a save that was sent and never heard back from. The
+   * server may or may not hold it — a dropped response looks the same as a
+   * dropped request — so if the row turns out to contain exactly this, the
+   * change is ours and not somebody else's. See `planReload`.
+   */
+  sentCanon?: string;
 };
 
 export type LocalDoc = {
@@ -73,7 +80,8 @@ const isBinding = (v: unknown): v is SchemeBinding => {
     typeof b.id === "string" &&
     typeof b.userId === "string" &&
     typeof b.syncedCanon === "string" &&
-    (b.version === undefined || (typeof b.version === "number" && Number.isInteger(b.version)))
+    (b.version === undefined || (typeof b.version === "number" && Number.isInteger(b.version))) &&
+    (b.sentCanon === undefined || typeof b.sentCanon === "string")
   );
 };
 

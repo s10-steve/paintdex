@@ -1332,4 +1332,155 @@ describe("SchemeVisualiser across tabs and devices", () => {
     });
     expect(updateScheme.mock.calls.at(-1)?.slice(2)).toEqual(["Again", 2]);
   });
+
+  describe("saves that are still out", () => {
+    type Landed = { matched: true; version: number };
+    const pick = (id: string) =>
+      act(async () => {
+        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: id } });
+      });
+    const rename = (value: string) =>
+      act(async () => {
+        fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value } });
+      });
+    const wait = (ms = 2000) =>
+      act(async () => {
+        vi.advanceTimersByTime(ms);
+      });
+
+    async function renderTwo() {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      seedBound(deathGuard, "row-1", { version: 1 });
+      await renderSignedIn([
+        row("row-1", "Death Guard 30k", deathGuard, "2026-01-04T00:00:00.000Z", 1),
+        row("row-2", "Raptors", raptors, "2026-01-03T00:00:00.000Z", 1),
+      ]);
+      await waitFor(() => expect(editorTitle()).toBe("Death Guard 30k"));
+    }
+
+    it("keeps an edit when its scheme is left and reopened before the save lands", async () => {
+      await renderTwo();
+      let land!: (v: Landed) => void;
+      updateScheme.mockImplementationOnce(() => new Promise((res) => (land = res)));
+      await rename("Edited");
+      await wait();
+      await pick("row-2");
+      await pick("row-1");
+      expect(editorTitle()).toBe("Edited");
+      await act(async () => land({ matched: true, version: 2 }));
+      await wait();
+      expect(editorTitle()).toBe("Edited");
+      // Nothing may put the pre-edit copy back.
+      expect(updateScheme.mock.calls.every((c) => c[2] === "Edited")).toBe(true);
+      expect(storedBinding().syncedCanon).toContain("Edited");
+    });
+
+    it("still saves an edit that was queued behind another when the scheme is left", async () => {
+      await renderTwo();
+      let land!: (v: Landed) => void;
+      updateScheme.mockImplementationOnce(() => new Promise((res) => (land = res)));
+      await rename("First");
+      await wait();
+      await rename("Second");
+      await wait();
+      await pick("row-2");
+      await act(async () => land({ matched: true, version: 2 }));
+      await wait();
+      const saves = updateScheme.mock.calls.filter((c) => c[0] === "row-1");
+      expect(saves.map((c) => [c[2], c[3]])).toEqual([
+        ["First", 1],
+        ["Second", 2],
+      ]);
+      expect(editorTitle()).toBe("Raptors");
+    });
+
+    it("says so, and brings the edit back on reopening, when it can't be saved after leaving", async () => {
+      await renderTwo();
+      updateScheme.mockRejectedValue(new Error("offline"));
+      await rename("Edited");
+      await pick("row-2");
+      await wait();
+      expect(screen.getByRole("status").textContent).toMatch(/Edited.*haven't been saved/);
+      await pick("row-1");
+      expect(editorTitle()).toBe("Edited");
+    });
+
+    it("recognises its own save when the response was lost", async () => {
+      await renderTwo();
+      updateScheme.mockRejectedValueOnce(new Error("dropped"));
+      await rename("First");
+      await wait();
+      // It had landed all the same.
+      fetchScheme.mockResolvedValue(
+        row("row-1", "First", { ...deathGuard, title: "First" }, "2026-01-05T00:00:00.000Z", 2),
+      );
+      await rename("Second");
+      await wait();
+      await wait();
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(updateScheme.mock.calls.at(-1)?.slice(2)).toEqual(["Second", 2]);
+    });
+  });
+
+  describe("answering a conflict when something is in the way", () => {
+    const base = scheme("Death Guard", "Armour");
+    const click = (name: string) =>
+      act(async () => {
+        fireEvent.click(screen.getByRole("button", { name }));
+      });
+    async function conflicted(title = "Death Guard", data?: unknown) {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      seedBound(scheme(title, "Green armour"), "row-1", {
+        synced: { ...base, title },
+        version: 1,
+      });
+      const theirs = row("row-1", title, scheme(title, "Rusted armour"), "2026-01-05T00:00:00.000Z", 2);
+      await renderSignedIn([data ? { ...theirs, data: data as SchemeRow["data"] } : theirs]);
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+    }
+
+    it("keep both: keeps what is typed while the copy is being created", async () => {
+      await conflicted();
+      let created!: (r: SchemeRow) => void;
+      createScheme.mockImplementationOnce(() => new Promise((res) => (created = res)));
+      await click("Keep both");
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value: "Typed since" } });
+      });
+      await act(async () => created(row("new-row", "x", base, "2026-01-06T00:00:00.000Z", 1)));
+      expect(editorTitle()).toBe("Typed since");
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme.mock.calls.map((c) => [c[0], c[2]])).toEqual([["new-row", "Typed since"]]);
+    });
+
+    it("keep both: says why when the account is at its scheme limit", async () => {
+      await conflicted();
+      createScheme.mockRejectedValueOnce({ message: "Scheme limit reached (max 100 per account)." });
+      await click("Keep both");
+      expect(screen.getByRole("alert").textContent).toMatch(/maximum number of saved schemes/i);
+      expect(screen.getByRole("button", { name: "Keep both" })).toBeTruthy();
+    });
+
+    it("keep both: fits the copy's title within the limit", async () => {
+      await conflicted("x".repeat(200));
+      await click("Keep both");
+      const title = createScheme.mock.calls[0][2] as string;
+      expect(title).toHaveLength(200);
+      expect(title.endsWith(" (copy)")).toBe(true);
+    });
+
+    it("can still be answered when the other version is unreadable", async () => {
+      await conflicted("Death Guard", { elements: "nope" });
+      await click("Use the other");
+      expect(screen.getByRole("alert").textContent).toMatch(/can't be read/i);
+      await click("Keep mine");
+      await act(async () => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(updateScheme.mock.calls[0]?.[3]).toBe(2);
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+  });
 });

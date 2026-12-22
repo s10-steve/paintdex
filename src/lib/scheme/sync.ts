@@ -5,7 +5,7 @@
  */
 import { importSchemeObject, toExportShape } from "./io";
 import type { SchemeBinding } from "./local-store";
-import type { Scheme } from "./types";
+import { MAX_SCHEME_TITLE, type Scheme } from "./types";
 import { uid } from "./uid";
 import type { SchemeRow } from "@/lib/supabase/types";
 
@@ -14,9 +14,15 @@ import type { SchemeRow } from "@/lib/supabase/types";
  * shape. Postgres `jsonb` does not preserve key order, so we can't compare raw
  * `JSON.stringify` output; routing both sides through `importSchemeObject` →
  * `toExportShape` normalises structure, key order and runtime ids away.
+ *
+ * A blank title stays blank. The importer names a title-less *file* "Imported
+ * scheme", and letting that through here made every untitled scheme look renamed
+ * next to its row, which stores "Untitled scheme".
  */
 export function canonicalScheme(data: unknown): string {
-  return JSON.stringify(toExportShape(importSchemeObject(data, () => "x")));
+  const scheme = importSchemeObject(data, () => "x");
+  if ((data as { title?: unknown }).title === "") scheme.title = "";
+  return JSON.stringify(toExportShape(scheme));
 }
 
 /** True when a scheme is more than the blank seed (has elements or a title). */
@@ -54,6 +60,19 @@ export function planSignInScheme(
 
 /** The title a row stores for a blank one — `title || "Untitled scheme"`. */
 const UNTITLED = "Untitled scheme";
+
+/**
+ * The title for a copy of a scheme, kept within the column's limit: the suffix
+ * on a title already at the limit would have the insert refused every time.
+ */
+export function copyTitle(title: string): string {
+  const suffix = " (copy)";
+  const base = (title || UNTITLED)
+    .slice(0, MAX_SCHEME_TITLE - suffix.length)
+    // Not half an emoji: Postgres refuses a lone surrogate.
+    .replace(/[\uD800-\uDBFF]$/, "");
+  return base + suffix;
+}
 
 /**
  * The scheme a row holds, as the editor would show it.
@@ -125,6 +144,10 @@ const partsOf = (s: Scheme): Parts => partsOfCanon(canonicalScheme(s));
  * bumps a row's version on every content change, so an equal version means the
  * row is byte-for-byte what we last synced. A binding written before versions
  * existed has none, and falls back to comparing content.
+ *
+ * `binding.sentCanon` is a save whose answer never came. If the row holds
+ * exactly that, the server's change was our own, so it *is* the base — without
+ * this, a dropped response turned the next edit into a conflict with yourself.
  */
 export type ReloadPlan =
   /** Both sides agree. Record the row's version; leave the editor alone. */
@@ -195,6 +218,10 @@ export function planReload({
     mine = partsOf(local);
     server = rowScheme(row, newId);
     theirs = partsOf(server);
+    if (binding.sentCanon !== undefined) {
+      const sent = partsOfCanon(binding.sentCanon);
+      if (FIELDS.every((f) => sent[f] === theirs[f])) base = sent;
+    }
   } catch {
     // An unreadable row or base. Don't guess, and above all don't write: the
     // user gets to choose, with "keep both" as a way out that loses nothing.
