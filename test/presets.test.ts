@@ -82,6 +82,14 @@ describe("resolvePreset", () => {
     expect(first.role).toBe(spec.elements[0].paints[0].role);
   });
 
+  it("copies the maker's code when there is one, and no key when there isn't", () => {
+    const source = getPaintById(spec.elements[0].paints[0].id)!;
+    const first = (code: string | null) =>
+      resolvePreset(spec, () => ({ ...source, code })).elements[0].paints[0];
+    expect(first("70.867").code).toBe("70.867");
+    expect("code" in first(null)).toBe(false);
+  });
+
   it("carries the scheme title and slug through", () => {
     const resolved = resolvePreset(spec, getPaintById);
     expect(resolved.title).toBe(spec.title);

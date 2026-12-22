@@ -20,6 +20,7 @@ export interface MixEntry {
   brand: string;
   range: string;
   hex: string;
+  code?: string;
   parts: number;
   medium?: true;
   custom?: true;
@@ -43,6 +44,7 @@ export function components(p: SchemePaint): MixEntry[] {
     brand: p.brand,
     range: p.range,
     hex: p.hex,
+    ...(p.code ? { code: p.code } : {}),
     parts: partsOf(p),
     ...(p.medium ? { medium: true as const } : {}),
     ...(p.custom ? { custom: true as const } : {}),

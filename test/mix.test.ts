@@ -117,6 +117,14 @@ describe("partsOf", () => {
   });
 });
 
+describe("components", () => {
+  it("carries the maker's code on the primary and on each component", () => {
+    const all = components(paint({ code: "70.867", mix: [comp({ code: "70.596" }), comp()] }));
+    expect(all.map((c) => c.code)).toEqual(["70.867", "70.596", undefined]);
+    expect("code" in components(paint())[0]).toBe(false);
+  });
+});
+
 describe("displayHex", () => {
   it("returns a plain paint's own colour, identically", () => {
     const p = paint();

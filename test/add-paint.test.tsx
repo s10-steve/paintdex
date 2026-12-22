@@ -55,6 +55,19 @@ describe("AddPaint search", () => {
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ name: "Blue Tone", role: "base" }));
   });
 
+  it("copies the maker's code when there is one, and no key when there isn't", () => {
+    const onAdd = vi.fn();
+    const coded = { ...PAINTS[0], code: "70.867" };
+    render(<AddPaint dbPaints={[coded, PAINTS[1]]} loadError={false} defaultRole="base" onAdd={onAdd} />);
+    const input = screen.getByRole("combobox", { name: "Search paints to add" });
+    for (const name of ["Blue Horror", "Blue Tone"]) {
+      fireEvent.change(input, { target: { value: name } });
+      fireEvent.mouseDown(screen.getByRole("option"));
+    }
+    expect(onAdd.mock.calls[0][0].code).toBe("70.867");
+    expect("code" in onAdd.mock.calls[1][0]).toBe(false);
+  });
+
   it("closes on Escape even when nothing matched", () => {
     render(<AddPaint dbPaints={PAINTS} loadError={false} defaultRole="base" onAdd={() => {}} />);
     const input = screen.getByRole("combobox", { name: "Search paints to add" });

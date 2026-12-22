@@ -46,8 +46,8 @@ function focusLeft(e: FocusEvent, ...stay: Array<Node | null>): boolean {
  *
  * Wraps the catalogue lookup so the two call sites below don't each have to
  * handle its `null`: a custom colour, a catalogue that hasn't loaded, and a
- * paint renamed out of the catalogue all mean "no button", never a button
- * wired to nothing.
+ * codeless paint renamed out of the catalogue all mean "no button", never a
+ * button wired to nothing.
  */
 function PaintToggle({
   paint,
@@ -263,6 +263,7 @@ export function LayerRow({
                   brand: p.brand,
                   range: p.range,
                   hex: p.hex,
+                  ...(p.code ? { code: p.code } : {}),
                   ...(p.custom ? { custom: true as const } : {}),
                 });
                 setMixOpen(false);

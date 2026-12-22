@@ -20,6 +20,7 @@ import {
 } from "@/lib/scheme/share";
 import {
   MAX_MIX_COMPONENTS,
+  MAX_CODE,
   MAX_NOTE,
   MAX_SCHEME_TITLE,
   ROLES,
@@ -413,6 +414,23 @@ describe("scheme import/export", () => {
       for (const bad of ['""', '"   "', "42", "null"]) {
         expect("note" in withPaint(`,"note":${bad}`)).toBe(false);
       }
+    });
+
+    it("round-trips product codes, on the entry and in its mix", () => {
+      const p = withPaint(
+        ',"code":" 70.867 ","mix":[{"name":"M","brand":"Vallejo","range":"R","hex":"#F9F9F9","code":"70.540"}]',
+      );
+      const scheme: Scheme = { title: "T", elements: [{ id: "e", name: "E", paints: [p] }] };
+      const after = importScheme(exportSchemeJSON(scheme), newId).elements[0].paints[0];
+      expect(after.code).toBe("70.867");
+      expect(after.mix?.[0].code).toBe("70.540");
+    });
+
+    it("drops an empty or non-string code, and caps a long one", () => {
+      for (const bad of ['""', '"  "', "70.867", "null"]) {
+        expect("code" in withPaint(`,"code":${bad}`)).toBe(false);
+      }
+      expect(withPaint(`,"code":"${"9".repeat(500)}"`).code).toHaveLength(MAX_CODE);
     });
 
     it("round-trips a mix and a note through export → import", () => {

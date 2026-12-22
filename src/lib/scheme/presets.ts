@@ -25,6 +25,7 @@ export interface PresetPaintData {
   brand: string;
   range: string;
   hex: string;
+  code?: string | null;
 }
 
 /** Resolves a catalogue id to its paint, or `undefined` if it's gone. */
@@ -84,6 +85,7 @@ export function resolvePreset(spec: PresetSpec, lookup: PaintLookup): ResolvedPr
         brand: found.brand,
         range: found.range,
         hex: (ref.hexOverride ?? found.hex).toUpperCase(),
+        ...(found.code ? { code: found.code } : {}),
         role: ref.role,
       };
     }),

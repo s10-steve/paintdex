@@ -1,22 +1,23 @@
+import { ciede2000, hexToLab } from "@/lib/color";
 import { canonicalBrand } from "./brand-aliases";
 import type { BrowsePaint } from "./types";
 
 /**
- * Recover a catalogue id for a paint that only carries its name and maker.
+ * Recover a catalogue id for a paint in a scheme: by the maker's code when it
+ * has one, otherwise by name and maker.
  *
  * The visualiser needs this because **a `SchemePaint` has no catalogue id**. Its
  * `id` is an ephemeral React key: `toExportShape` strips it, `importSchemeObject`
  * mints a fresh one, and `add-paint.tsx` discards `BrowsePaint.id` at the moment
  * a paint is added. Even `presets.ts`, which stores real catalogue ids, resolves
- * them to a name/brand/range/hex and throws the id away. So the only route from
- * a saved scheme back to the catalogue is to match on what survived.
+ * them to a name/brand/range/hex/code and throws the id away. So the only route
+ * from a saved scheme back to the catalogue is to match on what survived.
  *
- * Deliberately *not* fixed by persisting an id on `SchemePaint`. That field
- * would have to be conditionally spread to keep a paint's serialisation
- * byte-identical (or every stored `syncedCanon` stops matching and every
- * document looks dirty on its next load — see "Mixes and notes"), it would be
- * absent from every scheme saved before now, and this lookup would still be
- * needed as the fallback. One mechanism is better than one and a half.
+ * What survives includes the maker's product code, for paints picked since it
+ * was added and makers whose codes we have. It is stored where our own id isn't
+ * because it's printed on the bottle: it outlives a rename by the maker, a
+ * change to our ids, and a scheme exported to a file. Everything else — older
+ * schemes, Warhammer, Scale 75 — still goes by name.
  */
 
 /** The fields a scheme paint actually carries. */
@@ -24,6 +25,10 @@ export interface CatalogueQuery {
   name: string;
   brand: string;
   range: string;
+  /** The maker's product code. Tried first. */
+  code?: string;
+  /** Only a tie-break between paints that share a name — see `closest`. */
+  hex?: string;
   custom?: boolean;
 }
 
@@ -45,15 +50,57 @@ const brandKey = (brand: string) => norm(canonicalBrand(brand));
  * Hex is deliberately not part of either key. Paint hexes are best-effort and do
  * get corrected — that's why `presets.test.ts` refuses to assert its fallback
  * hexes match the catalogue — so keying on colour would silently break every
- * older scheme the day a correction landed.
+ * older scheme the day a correction landed. It only breaks ties: see `closest`.
  */
 const wideKey = (brand: string, name: string) => `${brandKey(brand)}|${norm(name)}`;
 const narrowKey = (brand: string, range: string, name: string) =>
   `${brandKey(brand)}|${norm(range)}|${norm(name)}`;
 
+const codeKey = (brand: string, code: string) => `${brandKey(brand)}|${norm(code)}`;
+
 interface Index {
-  narrow: Map<string, string>;
-  wide: Map<string, string>;
+  code: Map<string, BrowsePaint[]>;
+  narrow: Map<string, BrowsePaint[]>;
+  wide: Map<string, BrowsePaint[]>;
+}
+
+/** Append `p` under `key`, once — `ranges` usually repeats the primary range. */
+function add(map: Map<string, BrowsePaint[]>, key: string, p: BrowsePaint) {
+  const list = map.get(key);
+  if (!list) map.set(key, [p]);
+  else if (!list.includes(p)) list.push(p);
+}
+
+/**
+ * Pick between paints the key can't tell apart, by nearest colour.
+ *
+ * A brand, range and name don't always name one paint: Vallejo Model Color has
+ * two called "Dark Blue Grey", 70.904 (pale) and 70.867 (near-black), and about
+ * a dozen other pairs exist. Taking the first put the wrong pot on the wishlist.
+ * A code settles it for paints that carry one; for every scheme saved before
+ * codes, the hex was copied from the exact record picked and does the same job.
+ * Nearest rather than equal, so a corrected hex still
+ * lands on the right one. With no usable hex, or a tie, the first wins.
+ */
+function closest(candidates: BrowsePaint[] | undefined, hex?: string): string | null {
+  if (!candidates) return null;
+  if (candidates.length === 1 || !hex) return candidates[0].id;
+  try {
+    const target = hexToLab(hex);
+    let best = candidates[0];
+    let bestDistance = Infinity;
+    for (const p of candidates) {
+      const distance = ciede2000(target, hexToLab(p.hex));
+      if (distance < bestDistance) {
+        best = p;
+        bestDistance = distance;
+      }
+    }
+    return best.id;
+  } catch {
+    // A malformed hex can't break the tie; that's no reason to lose the match.
+    return candidates[0].id;
+  }
 }
 
 /**
@@ -70,24 +117,17 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
   const hit = cache.get(paints);
   if (hit) return hit;
 
-  const narrow = new Map<string, string>();
-  const wide = new Map<string, string>();
+  const code = new Map<string, BrowsePaint[]>();
+  const narrow = new Map<string, BrowsePaint[]>();
+  const wide = new Map<string, BrowsePaint[]>();
   for (const p of paints) {
-    // First wins on both maps. The narrow key is the disambiguating one, so a
-    // wide-key collision only decides between paints that share a brand and a
-    // name across two ranges — where either answer is the same colour, and
-    // `Paint.id` is itself documented as "optionally range-disambiguated".
-    const nk = narrowKey(p.brand, p.range, p.name);
-    if (!narrow.has(nk)) narrow.set(nk, p.id);
-    for (const range of p.ranges ?? [p.range]) {
-      const rk = narrowKey(p.brand, range, p.name);
-      if (!narrow.has(rk)) narrow.set(rk, p.id);
-    }
-    const wk = wideKey(p.brand, p.name);
-    if (!wide.has(wk)) wide.set(wk, p.id);
+    if (p.code) add(code, codeKey(p.brand, p.code), p);
+    add(narrow, narrowKey(p.brand, p.range, p.name), p);
+    for (const range of p.ranges ?? []) add(narrow, narrowKey(p.brand, range, p.name), p);
+    add(wide, wideKey(p.brand, p.name), p);
   }
 
-  const index = { narrow, wide };
+  const index = { code, narrow, wide };
   cache.set(paints, index);
   return index;
 }
@@ -97,8 +137,8 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
  *
  * `null` is a normal answer, not a failure, and callers render no control for
  * it. Three ways to get it: a hand-entered custom colour (there is no catalogue
- * paint to add), a catalogue that hasn't loaded yet, and a paint whose name or
- * brand has changed since the scheme was saved. All three fail in the safe
+ * paint to add), a catalogue that hasn't loaded yet, and a paint with no code
+ * whose name or brand has changed since the scheme was saved. All three fail in the safe
  * direction — a missing button, never a wrong one.
  */
 export function cataloguePaintId(
@@ -112,10 +152,22 @@ export function cataloguePaintId(
   if (paint.custom && (!paint.brand || paint.brand === "custom")) return null;
   if (!paint.name || !paint.brand) return null;
 
-  const { narrow, wide } = indexOf(paints);
-  return (
+  const { code, narrow, wide } = indexOf(paints);
+  const byName =
     narrow.get(narrowKey(paint.brand, paint.range, paint.name)) ??
-    wide.get(wideKey(paint.brand, paint.name)) ??
-    null
-  );
+    wide.get(wideKey(paint.brand, paint.name));
+
+  // A code isn't quite unique in our data (Army Painter's WP1405 is on two
+  // paints), so among several the name decides, then the colour. A code we no
+  // longer have falls through to the name: codes get corrected too.
+  const coded = paint.code ? code.get(codeKey(paint.brand, paint.code)) : undefined;
+  if (!coded) return closest(byName, paint.hex);
+
+  const agreed = coded.filter((p) => norm(p.name) === norm(paint.name));
+  if (agreed.length) return closest(agreed, paint.hex);
+
+  // The code and the name point at different paints. Either the maker renamed
+  // this one and reused its name, or we corrected a code that was on the wrong
+  // record. The colour tells those apart; the code comes first, so it wins a tie.
+  return closest([...coded, ...(byName ?? [])], paint.hex);
 }

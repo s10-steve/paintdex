@@ -78,6 +78,8 @@ export interface MixComponent {
   range: string;
   /** This component's own colour — not the blend. */
   hex: string;
+  /** The maker's product code — see `SchemePaint.code`. */
+  code?: string;
   /** Share of the mix. Positive and finite; `io.ts` holds that line. */
   parts: number;
   /**
@@ -108,6 +110,15 @@ export interface SchemePaint {
    * this: an entry may be a mix, and only that function knows the blend.
    */
   hex: string;
+  /**
+   * The maker's product code, e.g. "70.867", copied from the catalogue when the
+   * paint is picked. Makers rename paints and reuse names; the code is what
+   * `cataloguePaintId` trusts first. Absent for custom colours, for makers whose
+   * codes we don't have, and on every scheme saved before it existed — never
+   * backfilled, because that would make those documents unequal to their
+   * `syncedCanon` and autosave all of them.
+   */
+  code?: string;
   role: SchemeRole;
   /** True when entered by hand rather than picked from the database. */
   custom?: boolean;
@@ -139,6 +150,8 @@ export interface SchemePaint {
 export const MAX_MIX_COMPONENTS = 5;
 /** Longest per-layer note. Keeps `schemes.data` inside its 100 000-byte check. */
 export const MAX_NOTE = 200;
+/** Longest product code we'll store. The catalogue's longest is far shorter. */
+export const MAX_CODE = 40;
 /** Upper bound on one component's share of a mix. */
 export const MAX_PARTS = 100;
 
