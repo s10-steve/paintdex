@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-22
+
+### Fixed
+
+- **Adding a paint from a scheme now picks the right one when two share a
+  name.** Vallejo Model Color has two paints called Dark Blue Grey: 70.867 is
+  nearly black, 70.904 a pale blue-grey. Adding 70.867 to your wishlist from
+  the scheme designer put 70.904 on it instead, and the shopping list made the
+  same mistake. The designer now uses the colour in your scheme to tell them
+  apart, which also fixes about a dozen other pairs, and works for schemes
+  you've already saved. Paints that were added wrongly stay in *My paints*
+  until you remove them, because we can't tell which ones you meant.
+
+### Added
+
+- **Schemes now remember a paint's product code.** Makers rename paints, but
+  the code on the bottle stays put. When you add Vallejo 70.867 to a scheme we
+  now save that code with it, so your wishlist and shopping list keep finding
+  the right paint even if its name changes later. It covers AK, Liquitex, Mig,
+  Tamiya and Vallejo almost completely, and about a quarter of Army Painter.
+  We don't have codes for the other brands, so those still go by name. Paints
+  already in your schemes do too, until you remove them and add them again.
+
 ## [0.18.0] - 2026-12-22
 
 ### Fixed
