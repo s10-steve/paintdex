@@ -107,3 +107,25 @@ describe("ShoppingListCard", () => {
     expect(screen.queryByRole("button", { name: "Add all to wishlist" })).toBeNull();
   });
 });
+
+describe("product codes", () => {
+  const paint = SCHEME.elements[0].paints[2];
+  const only = (p: typeof paint): Scheme => ({ title: "", elements: [{ id: "e", name: "Armour", paints: [p] }] });
+
+  it("shows the code of a paint to buy", () => {
+    const db = [{ ...CATALOGUE[2], code: "72.021" }];
+    render(<ShoppingListCard scheme={only(paint)} dbPaints={db} loadError={false} />);
+    expect(screen.getByText(/^Vallejo 72\.021 · Game Color/)).toBeTruthy();
+  });
+
+  it("shows the saved code of a paint the catalogue doesn't have", () => {
+    render(
+      <ShoppingListCard
+        scheme={only({ ...paint, name: "Gone Blue", code: "72.999" })}
+        dbPaints={CATALOGUE}
+        loadError={false}
+      />,
+    );
+    expect(screen.getByText(/^Vallejo 72\.999 — not found/)).toBeTruthy();
+  });
+});

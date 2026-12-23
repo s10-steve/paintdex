@@ -190,3 +190,39 @@ describe("mixes", () => {
     expect(toggleFor("Some Discontinued Medium")).toBeNull();
   });
 });
+
+describe("product codes in a layer row", () => {
+  // Codeless in the scheme, as everything saved before v0.19.0 is.
+  const VALLEJO: SchemePaint = {
+    id: "p9",
+    name: "Dark Blue Grey",
+    brand: "Vallejo",
+    range: "Model Color",
+    hex: "#1E2433",
+    role: "base",
+  };
+  const coded = { ...CATALOGUE[0], id: "vallejo-dbg", name: "Dark Blue Grey", brand: "Vallejo", range: "Model Color", hex: "#1E2433", code: "70.867" };
+
+  it("shows the catalogue's code for a scheme saved without one", () => {
+    renderCard([VALLEJO], [...CATALOGUE, coded]);
+    expect(screen.getByText("Vallejo 70.867 · Model Color")).toBeTruthy();
+  });
+
+  it("falls back to the saved code when the catalogue can't help", () => {
+    renderCard([{ ...VALLEJO, code: "70.999" }], null);
+    expect(screen.getByText("Vallejo 70.999 · Model Color")).toBeTruthy();
+  });
+
+  it("shows no code for a maker we have none for", () => {
+    renderCard([AGRAX]);
+    expect(screen.getByText("Citadel · Shade")).toBeTruthy();
+  });
+
+  it("puts a mix's codes on its ingredients, once each", () => {
+    renderCard(
+      [{ ...VALLEJO, parts: 1, mix: [{ name: "Lahmian Medium", brand: "Citadel", range: "Technical", hex: "#F9F9F9", parts: 1 }] }],
+      [...CATALOGUE, coded],
+    );
+    expect(screen.getAllByText(/70\.867/).map((e) => e.textContent)).toEqual(["70.867"]);
+  });
+});

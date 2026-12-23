@@ -121,6 +121,8 @@ export interface UnmatchedItem {
   /** The role of the scheme entry it first appeared in — the only hint at its kind. */
   role: SchemeRole;
   brand: string;
+  /** The saved product code — what you'd search a shop for, since we can't. */
+  code?: string;
   hex: string;
   /** `custom`: a colour entered by hand. `not-found`: named, but not in the catalogue. */
   reason: "custom" | "not-found";
@@ -236,6 +238,7 @@ export function shoppingList(
           name: c.name || "Custom colour",
           role: entry.role,
           brand: custom ? "" : c.brand,
+          ...(c.code ? { code: c.code } : {}),
           hex: c.hex,
           reason: custom ? ("custom" as const) : ("not-found" as const),
           elements: [],

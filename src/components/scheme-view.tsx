@@ -117,7 +117,10 @@ export function SchemeView({
                   <ol className="flex flex-col gap-1.5">
                     {element.paints.map((paint) => {
                       const role = roleOf(paint);
-                      const meta = paintMeta(paint);
+                      const meta = paintMeta(
+                        // A mix lists each code on its ingredient line instead.
+                        paint.mix?.length ? { ...paint, code: undefined } : paint,
+                      );
                       const ratio = ratioLabel(paint);
                       const hex = displayHex(paint);
                       return (
@@ -154,6 +157,7 @@ export function SchemeView({
                                       style={{ background: c.hex }}
                                     />
                                     <span className="min-w-0 truncate">{c.name}</span>
+                                    {c.code && <span className="flex-none opacity-70">{c.code}</span>}
                                     <span className="flex-none font-mono tabular-nums opacity-70">
                                       ×{c.parts}
                                     </span>

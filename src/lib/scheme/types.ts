@@ -11,6 +11,8 @@
  * stays pure and node-testable.
  */
 
+import { makerLabel } from "@/lib/paints/maker-label";
+
 /** How a paint reads in the bar. */
 export type SchemeRole =
   | "base"
@@ -214,8 +216,12 @@ export const isCustomColour = (p: SchemePaint | MixComponent): boolean =>
 export const brandLabel = (p: SchemePaint | MixComponent): string =>
   isCustomColour(p) ? "Custom colour" : p.brand;
 
-/** Maker and range ("Citadel · Layer") — the editor and shared-view meta line. */
+/**
+ * Maker, code and range ("Vallejo 70.867 · Model Color") — the editor and
+ * shared-view meta line. The code is whatever `p` carries; the editor fills it
+ * in from the catalogue first (`paintCode`), for schemes saved without one.
+ */
 export const paintMeta = (p: SchemePaint | MixComponent): string =>
   isCustomColour(p)
     ? "Custom colour"
-    : p.brand + (p.range && p.range !== "custom" ? ` · ${p.range}` : "");
+    : makerLabel(p) + (p.range && p.range !== "custom" ? ` · ${p.range}` : "");

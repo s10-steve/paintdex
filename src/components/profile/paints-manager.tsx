@@ -29,6 +29,7 @@ import { LISTS } from "@/components/collection/collection-toggle";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
 import { PaintFacets } from "@/components/paint-facets";
 import { facetOptions, type FacetKind } from "@/lib/paints/facet-availability";
+import { makerLabel } from "@/lib/paints/maker-label";
 import { filterPaints } from "@/lib/paints/filter";
 import {
   COLLECTION_SORTS,
@@ -739,7 +740,7 @@ function GroupBlock({
                   {paint.name}
                 </Link>
                 <span className="block truncate text-xs text-muted-foreground">
-                  {paint.brand} · {paint.range}
+                  {makerLabel(paint)} · {paint.range}
                   {paint.discontinued ? " · discontinued" : ""}
                 </span>
               </span>

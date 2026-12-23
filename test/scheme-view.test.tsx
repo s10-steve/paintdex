@@ -126,3 +126,29 @@ describe("SchemeView recipe", () => {
     );
   });
 });
+
+describe("product codes in the recipe", () => {
+  it("shows a saved code beside the maker, and on each ingredient of a mix", () => {
+    const base = { name: "Dark Blue Grey", brand: "Vallejo", range: "Model Color", hex: "#1E2433", code: "70.867", role: "base" as const };
+    render(
+      <SchemeView
+        scheme={{
+          title: "Codes",
+          elements: [
+            {
+              id: "e1",
+              name: "Armour",
+              paints: [
+                { ...base, id: "p1" },
+                { ...base, id: "p2", parts: 1, mix: [{ name: "Thinner", brand: "Vallejo", range: "Auxiliary", hex: "#FFFFFF", code: "70.524", parts: 1 }] },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getByText(/Vallejo 70\.867 · Model Color/)).toBeTruthy();
+    expect(screen.getByText("70.867")).toBeTruthy();
+    expect(screen.getByText("70.524")).toBeTruthy();
+  });
+});

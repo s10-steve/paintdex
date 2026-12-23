@@ -22,6 +22,7 @@
  */
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { makerLabel } from "@/lib/paints/maker-label";
 import type { BrowsePaint } from "@/lib/paints/types";
 import type { Scheme } from "@/lib/scheme/types";
 import {
@@ -210,7 +211,7 @@ function PaintRow({
             {paint.name}
           </Link>
           <span className="block truncate text-[11.5px] text-muted-foreground">
-            {paint.brand} · {paint.range}
+            {makerLabel(paint)} · {paint.range}
             {paint.discontinued ? " · Discontinued" : ""} — {item.elements.join(", ")}
           </span>
         </div>
@@ -231,7 +232,7 @@ function UnmatchedRow({ item }: { item: UnmatchedItem }) {
           <span className="block truncate text-[11.5px] text-muted-foreground">
             {item.reason === "custom"
               ? "Custom colour — mix it yourself"
-              : `${item.brand} — not found in the catalogue`}{" "}
+              : `${makerLabel(item)} — not found in the catalogue`}{" "}
             — {item.elements.join(", ")}
           </span>
         </div>
