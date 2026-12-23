@@ -310,8 +310,6 @@ export function SchemeVisualiser() {
             onCopyLink={() => void copyShareLink()}
           />
 
-          <ShoppingListCard scheme={scheme} dbPaints={dbPaints} loadError={loadError} />
-
           {mounted && configured && googleEnabled && !user && (
             <div className="mb-3.5 flex items-start gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
               <span aria-hidden className="text-sm leading-none">💾</span>
@@ -407,15 +405,20 @@ export function SchemeVisualiser() {
           </button>
         </section>
 
-        {/* RIGHT — visualisation */}
-        {/* RIGHT — visualisation. Placed between the guidance and the editor
-            on mobile (order-2) so the result sits near the top; spans the full
-            right column on desktop. */}
-        <section
-          aria-label="Colour visualisation"
-          className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[4.75rem]"
-        >
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        {/* RIGHT — visualisation, then "Your paints for this scheme". Placed
+            between the guidance and the editor on mobile (order-2) so the
+            result sits near the top; spans the full right column on desktop.
+
+            The column is sticky, so it's capped to the window and scrolls
+            itself: opened, the paint list can be taller than the screen, and
+            the end of a too-tall sticky box can't be reached until the whole
+            editor has been scrolled past. The -m-1/p-1 pair leaves room for
+            focus rings and the card's shadow, which the scroller would clip. */}
+        <div className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[4.75rem] lg:-m-1 lg:max-h-[calc(100dvh-5.25rem)] lg:overflow-y-auto lg:p-1">
+          <section
+            aria-label="Colour visualisation"
+            className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+          >
             <div className="flex items-center gap-3.5 border-b border-border bg-muted px-4 py-3.5">
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-semibold">{scheme.title || "Your scheme"}</h2>
@@ -481,8 +484,10 @@ export function SchemeVisualiser() {
                 </span>
               </span>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <ShoppingListCard scheme={scheme} dbPaints={dbPaints} loadError={loadError} />
+        </div>
       </div>
 
       {studioOpen && (

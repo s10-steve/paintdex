@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-23
+
+### Changed
+
+- **"Your paints for this scheme" now sits under the colour bars.** It used to
+  be in the left-hand column of the scheme designer, between the share buttons
+  and your paints, where there was already a lot going on. It still starts
+  closed, with the owned and to-buy counts on its one line. On a phone it comes
+  just after the bars, so it's above the editor rather than inside it. On a
+  computer, a long list scrolls together with the bars, so opening it can push
+  them out of view until you scroll back up.
+
 ## [0.20.0] - 2026-12-23
 
 ### Added
