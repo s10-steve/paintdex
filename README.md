@@ -61,7 +61,8 @@ schemes, sync them across devices, and share them by link.
   on any paint page; the **My paints** page (`/my-paints`) shows both lists, lets
   you move paints between them, groups them by brand, range, type or colour
   family and sorts them round the colour wheel, and can export and re-import
-  the whole collection as JSON.
+  the whole collection as JSON. Product codes show beside the maker where we
+  have them, here and in the designer, for finding a paint in a shop.
   Needs an account — a collection is worth too much to leave in one browser.
   Signed in, both the browse grid and every paint's alternatives can be
   narrowed to **only the paints you own** (or own plus wishlist), so "what do I

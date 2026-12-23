@@ -82,9 +82,9 @@ function add(map: Map<string, BrowsePaint[]>, key: string, p: BrowsePaint) {
  * Nearest rather than equal, so a corrected hex still
  * lands on the right one. With no usable hex, or a tie, the first wins.
  */
-function closest(candidates: BrowsePaint[] | undefined, hex?: string): string | null {
+function closest(candidates: BrowsePaint[] | undefined, hex?: string): BrowsePaint | null {
   if (!candidates) return null;
-  if (candidates.length === 1 || !hex) return candidates[0].id;
+  if (candidates.length === 1 || !hex) return candidates[0];
   try {
     const target = hexToLab(hex);
     let best = candidates[0];
@@ -96,10 +96,10 @@ function closest(candidates: BrowsePaint[] | undefined, hex?: string): string | 
         bestDistance = distance;
       }
     }
-    return best.id;
+    return best;
   } catch {
     // A malformed hex can't break the tie; that's no reason to lose the match.
-    return candidates[0].id;
+    return candidates[0];
   }
 }
 
@@ -133,7 +133,7 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
 }
 
 /**
- * The catalogue id for a scheme paint, or `null` when there isn't one.
+ * The catalogue record for a scheme paint, or `null` when there isn't one.
  *
  * `null` is a normal answer, not a failure, and callers render no control for
  * it. Three ways to get it: a hand-entered custom colour (there is no catalogue
@@ -141,10 +141,10 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
  * whose name or brand has changed since the scheme was saved. All three fail in the safe
  * direction — a missing button, never a wrong one.
  */
-export function cataloguePaintId(
+export function cataloguePaint(
   paint: CatalogueQuery,
   paints: readonly BrowsePaint[] | null,
-): string | null {
+): BrowsePaint | null {
   if (!paints || paints.length === 0) return null;
   // Mirrors `isCustomColour` in `scheme/types.ts` without importing it: this
   // module must stay free of scheme types, so `paints/` doesn't gain a
@@ -171,3 +171,22 @@ export function cataloguePaintId(
   // record. The colour tells those apart; the code comes first, so it wins a tie.
   return closest([...coded, ...(byName ?? [])], paint.hex);
 }
+
+/** Just the id of `cataloguePaint`, for the collection, which stores nothing else. */
+export const cataloguePaintId = (
+  paint: CatalogueQuery,
+  paints: readonly BrowsePaint[] | null,
+): string | null => cataloguePaint(paint, paints)?.id ?? null;
+
+/**
+ * The product code to *show* for a scheme paint. Display only — never write it
+ * back: schemes saved before codes existed are deliberately not backfilled.
+ *
+ * The matched record's code comes first, so what's shown is the paint the
+ * collection toggle beside it adds; the saved one covers a paint that has left
+ * the catalogue, or a catalogue that hasn't loaded.
+ */
+export const paintCode = (
+  paint: CatalogueQuery,
+  paints: readonly BrowsePaint[] | null,
+): string | undefined => cataloguePaint(paint, paints)?.code || paint.code;

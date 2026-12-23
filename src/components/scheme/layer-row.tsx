@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FocusEvent } from "react";
 import type { BrowsePaint } from "@/lib/paints/types";
-import { cataloguePaintId } from "@/lib/paints/catalogue-match";
+import { cataloguePaintId, paintCode } from "@/lib/paints/catalogue-match";
 import { components, displayHex, hasMix, mixName, ratioLabel } from "@/lib/scheme/mix";
 import {
   MAX_MIX_COMPONENTS,
@@ -112,8 +112,9 @@ export function LayerRow({
   const mixBoxRef = useRef<HTMLDivElement>(null);
 
   const role = roleOf(paint);
-  const meta = paintMeta(paint);
   const mixed = hasMix(paint);
+  // A mix shows each code on its ingredient line instead, like the toggles.
+  const meta = paintMeta({ ...paint, code: mixed ? undefined : paintCode(paint, dbPaints) });
   const ratio = ratioLabel(paint);
   const hex = displayHex(paint);
   const showCustom = paint.custom && paint.brand && paint.brand !== "custom";
@@ -147,57 +148,67 @@ export function LayerRow({
 
         {mixed && (
           <ul className="mt-1 space-y-1 border-l border-border pl-2">
-            {components(paint).map((c, slot) => (
-              <li key={slot} className="flex items-center gap-1.5 text-[11.5px]">
-                <span
-                  className={`h-3.5 w-3.5 flex-none rounded-sm ring-1 ring-inset ring-black/15 ${c.medium ? "opacity-40" : ""}`}
-                  style={{ background: c.hex }}
-                />
-                <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                <input
-                  type="number"
-                  min={0.5}
-                  step={0.5}
-                  inputMode="decimal"
-                  value={c.parts}
-                  onChange={(e) => {
-                    const next = parseFloat(e.target.value);
-                    // An emptied number input reads as "", so `parseFloat` gives
-                    // NaN — writing that would divide the blend by zero.
-                    if (Number.isFinite(next)) onSetParts(slot, next);
-                  }}
-                  aria-label={`Parts of ${c.name}`}
-                  className="w-12 flex-none rounded-md border border-input bg-background px-1 py-0.5 text-[11px] tabular-nums"
-                />
-                <label className="flex flex-none items-center gap-1 text-[10.5px] text-muted-foreground">
-                  <input
-                    type="checkbox"
-                    checked={Boolean(c.medium)}
-                    onChange={(e) => onSetMedium(slot, e.target.checked)}
-                    aria-label={`${c.name} is a medium or thinner — thins without tinting`}
+            {components(paint).map((c, slot) => {
+              const code = paintCode(c, dbPaints);
+              return (
+                <li key={slot} className="flex items-center gap-1.5 text-[11.5px]">
+                  <span
+                    className={`h-3.5 w-3.5 flex-none rounded-sm ring-1 ring-inset ring-black/15 ${c.medium ? "opacity-40" : ""}`}
+                    style={{ background: c.hex }}
                   />
-                  thins
-                </label>
-                {/* Each ingredient is a real paint you can own, and this is
-                    where a mix's toggles live — up beside the title they pushed
-                    "Nuln Oil + Lahmian …" into truncating. A medium gets one
-                    too: you still have to buy Lahmian Medium. */}
-                <PaintToggle paint={c} dbPaints={dbPaints} />
-                {slot > 0 ? (
-                  <IconBtn
-                    label={`Remove ${c.name} from the mix`}
-                    danger
-                    onClick={() => onRemoveMix(slot - 1)}
-                  >
-                    ✕
-                  </IconBtn>
-                ) : (
-                  // Keeps the parts inputs in one column; the primary is removed
-                  // with the row's own "Remove paint".
-                  <span className="h-6 w-6 flex-none" />
-                )}
-              </li>
-            ))}
+                  {/* The code goes under the name: beside it, the parts input and
+                      toggles leave no room for both. */}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{c.name}</span>
+                    {code && (
+                      <span className="block truncate text-[10.5px] text-muted-foreground">{code}</span>
+                    )}
+                  </span>
+                  <input
+                    type="number"
+                    min={0.5}
+                    step={0.5}
+                    inputMode="decimal"
+                    value={c.parts}
+                    onChange={(e) => {
+                      const next = parseFloat(e.target.value);
+                      // An emptied number input reads as "", so `parseFloat` gives
+                      // NaN — writing that would divide the blend by zero.
+                      if (Number.isFinite(next)) onSetParts(slot, next);
+                    }}
+                    aria-label={`Parts of ${c.name}`}
+                    className="w-12 flex-none rounded-md border border-input bg-background px-1 py-0.5 text-[11px] tabular-nums"
+                  />
+                  <label className="flex flex-none items-center gap-1 text-[10.5px] text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(c.medium)}
+                      onChange={(e) => onSetMedium(slot, e.target.checked)}
+                      aria-label={`${c.name} is a medium or thinner — thins without tinting`}
+                    />
+                    thins
+                  </label>
+                  {/* Each ingredient is a real paint you can own, and this is
+                      where a mix's toggles live — up beside the title they pushed
+                      "Nuln Oil + Lahmian …" into truncating. A medium gets one
+                      too: you still have to buy Lahmian Medium. */}
+                  <PaintToggle paint={c} dbPaints={dbPaints} />
+                  {slot > 0 ? (
+                    <IconBtn
+                      label={`Remove ${c.name} from the mix`}
+                      danger
+                      onClick={() => onRemoveMix(slot - 1)}
+                    >
+                      ✕
+                    </IconBtn>
+                  ) : (
+                    // Keeps the parts inputs in one column; the primary is removed
+                    // with the row's own "Remove paint".
+                    <span className="h-6 w-6 flex-none" />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
 

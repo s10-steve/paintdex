@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { useSuggestionsOpen } from "@/hooks/use-suggestions-open";
 import { filterPaints } from "@/lib/paints/filter";
+import { makerLabel } from "@/lib/paints/maker-label";
 import type { BrowsePaint } from "@/lib/paints/types";
 import type { SchemePaint, SchemeRole } from "@/lib/scheme/types";
 
@@ -179,7 +180,7 @@ export function AddPaint({
                 <span className="min-w-0">
                   <span className="block truncate text-[13px] font-medium">{p.name}</span>
                   <span className="block truncate text-[11.5px] text-muted-foreground">
-                    {p.brand} · {p.range}
+                    {makerLabel(p)} · {p.range}
                   </span>
                 </span>
                 <span className="ml-auto flex-none font-mono text-[11px] text-muted-foreground">

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-23
+
+### Added
+
+- **Product codes now show in the scheme designer and *My paints*.** Makers
+  rename paints, but the code on the bottle stays the same, so it's the thing
+  to search for when you're buying online. You'll see it next to the maker,
+  as in "Vallejo 70.867 · Model Color": on each paint in a scheme and each
+  ingredient of a mix, in the designer's paint search, in *Your paints for
+  this scheme*, and on both lists in *My paints*. Schemes you saved before we
+  stored codes show them too. Shared scheme pages only show codes saved with
+  the scheme, so older ones won't have them until a paint is removed and added
+  again. We have codes for AK, Liquitex, Mig, Tamiya and Vallejo, and some of
+  Army Painter; other brands look as they did.
+
 ## [0.19.0] - 2026-12-22
 
 ### Fixed

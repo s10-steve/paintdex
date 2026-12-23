@@ -1064,6 +1064,11 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   - **Every place that copies a paint has to copy `code`**: `add-paint`, the
     mix picker in `layer-row`, `resolvePreset`, `components()`, and both
     directions of `io.ts`. Miss one and it silently falls back to the name.
+  - **Showing a code is `makerLabel` ("Vallejo 70.867"), straight after the
+    maker**, because these lines truncate and the range is the part to lose. The
+    editor shows `paintCode()`, the matched record's code, so old schemes get
+    one without being backfilled; never write that value back. The share page
+    has no catalogue loaded, so it shows only saved codes.
   - **Codes aren't quite unique** (Army Painter WP1405 and Vallejo 72.483 are
     each on two records), so among several the name decides, then the colour. An
     unknown code falls through to the name, because codes get corrected too. A

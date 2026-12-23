@@ -433,3 +433,17 @@ describe("import", () => {
     expect(removePaints).not.toHaveBeenCalled();
   });
 });
+
+describe("product codes", () => {
+  it("shows the code beside the maker, and nothing when there isn't one", () => {
+    CATALOGUE.push(paint("vallejo-dbg", "Dark Blue Grey", "Vallejo", { code: "70.867" }));
+    entries = new Map([["vallejo-dbg", "wishlist"], ["vallejo-white", "owned"]]);
+    try {
+      render(<PaintsManager />);
+      expect(within(wishlistSection()).getByText("Vallejo 70.867 · Base")).toBeTruthy();
+      expect(within(ownedSection()).getByText("Vallejo · Base")).toBeTruthy();
+    } finally {
+      CATALOGUE.pop();
+    }
+  });
+});
