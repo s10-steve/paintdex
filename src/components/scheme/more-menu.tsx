@@ -6,7 +6,7 @@ import { ExportIcon, ImportIcon, MoreIcon, PlusIcon } from "./icons";
 import { BAR_ICON_BUTTON, MENU_ITEM, MENU_PANEL } from "./menu";
 
 /**
- * The scheme bar's overflow: a scheme as a file, in and out.
+ * The scheme bar's overflow, and `/my-paints`': the thing as a file, in and out.
  *
  * "New scheme" is here only without an account, where there is no switcher to
  * hold it, and it is the same act as the old "Reset": the browser keeps one
@@ -17,8 +17,9 @@ export function MoreMenu({
   onExport,
   onNew,
 }: {
-  onImportFile: (file: File) => void;
-  onExport: () => void;
+  /** Left out when there's nothing to do it with, like exporting an empty list. */
+  onImportFile?: (file: File) => void;
+  onExport?: () => void;
   onNew?: () => void;
 }) {
   const { open, dismiss, rootRef, buttonProps, panelProps } = useDisclosure();
@@ -49,28 +50,32 @@ export function MoreMenu({
               New scheme
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => {
-              dismiss();
-              fileRef.current?.click();
-            }}
-            className={MENU_ITEM}
-          >
-            <ImportIcon />
-            Import file
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              dismiss();
-              onExport();
-            }}
-            className={MENU_ITEM}
-          >
-            <ExportIcon />
-            Export file
-          </button>
+          {onImportFile && (
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                fileRef.current?.click();
+              }}
+              className={MENU_ITEM}
+            >
+              <ImportIcon />
+              Import file
+            </button>
+          )}
+          {onExport && (
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                onExport();
+              }}
+              className={MENU_ITEM}
+            >
+              <ExportIcon />
+              Export file
+            </button>
+          )}
         </div>
       )}
       <input
@@ -80,7 +85,7 @@ export function MoreMenu({
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
-          if (file) onImportFile(file);
+          if (file) onImportFile?.(file);
           e.target.value = "";
         }}
       />

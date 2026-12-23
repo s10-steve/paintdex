@@ -110,8 +110,15 @@ vi.mock("@/lib/data/paint-collection", () => ({
 
 const { PaintsManager } = await import("@/components/profile/paints-manager");
 
-const ownedSection = () => screen.getByRole("region", { name: "Paints you own" });
+const ownedSection = () => screen.getByRole("region", { name: "Owned" });
 const wishlistSection = () => screen.getByRole("region", { name: "Wishlist" });
+/** The page shows one list at a time. */
+const listButton = (name: "Owned" | "Wishlist") =>
+  within(screen.getByRole("group", { name: "List" })).getByRole("button", {
+    name: new RegExp(name),
+  });
+const showList = (name: "Owned" | "Wishlist") => fireEvent.click(listButton(name));
+const openGroupMenu = () => fireEvent.click(screen.getByRole("button", { name: /^Group:/ }));
 
 beforeEach(() => {
   currentUser = { id: "user-1" };
@@ -150,8 +157,22 @@ describe("the two lists", () => {
   it("puts each paint under its own list", () => {
     render(<PaintsManager />);
     expect(within(ownedSection()).getByText("Abaddon Black")).toBeTruthy();
-    expect(within(wishlistSection()).getByText("Vallejo White")).toBeTruthy();
     expect(within(ownedSection()).queryByText("Vallejo White")).toBeNull();
+    showList("Wishlist");
+    expect(within(wishlistSection()).getByText("Vallejo White")).toBeTruthy();
+    expect(screen.queryByText("Abaddon Black")).toBeNull();
+  });
+
+  it("says how many are in each, whichever is showing", () => {
+    render(<PaintsManager />);
+    expect(listButton("Owned").textContent).toContain("1");
+    expect(listButton("Wishlist").textContent).toContain("1");
+  });
+
+  it("opens on the wishlist when that's all there is", () => {
+    entries = new Map([["vallejo-white", "wishlist"]]);
+    render(<PaintsManager />);
+    expect(within(wishlistSection()).getByText("Vallejo White")).toBeTruthy();
   });
 
   it("moves an owned paint to the wishlist", async () => {
@@ -164,6 +185,7 @@ describe("the two lists", () => {
 
   it("moves a wishlisted paint to owned", async () => {
     render(<PaintsManager />);
+    showList("Wishlist");
     await act(async () => screen.getByLabelText("Move to owned: Vallejo White").click());
     expect(setStatus).toHaveBeenCalledWith("vallejo-white", "owned");
   });
@@ -191,15 +213,13 @@ describe("paints the catalogue no longer has", () => {
     expect(remove).toHaveBeenCalledWith("some-brand-gone-2011");
   });
 
-  it("counts it, so the heading matches what's on screen", () => {
+  it("counts it, so the total matches what's on screen", () => {
     entries = new Map([
       ["citadel-abaddon-black", "owned"],
       ["some-brand-gone-2011", "owned"],
     ]);
     render(<PaintsManager />);
-    // The section heading — the count that has to add up. The page also groups
-    // by brand out of the box, so there are brand headings below this one.
-    expect(within(ownedSection()).getByRole("heading", { level: 2 }).textContent).toContain("(2)");
+    expect(listButton("Owned").textContent).toContain("2");
   });
 });
 
@@ -222,9 +242,9 @@ describe("filtering", () => {
     ]);
   });
 
-  it("narrows both lists by search text", () => {
+  it("narrows the list by search text", () => {
     render(<PaintsManager />);
-    fireEvent.change(screen.getByPlaceholderText("Search your paints"), {
+    fireEvent.change(screen.getByLabelText("Search your paints"), {
       target: { value: "abaddon" },
     });
 
@@ -245,15 +265,15 @@ describe("filtering", () => {
 
   it("says a list is empty because of the filters, not because it's empty", () => {
     render(<PaintsManager />);
-    fireEvent.change(screen.getByPlaceholderText("Search your paints"), {
+    fireEvent.change(screen.getByLabelText("Search your paints"), {
       target: { value: "nothing matches this" },
     });
-    expect(within(ownedSection()).getByText("Nothing here matches these filters.")).toBeTruthy();
+    expect(within(ownedSection()).getByText("No matches")).toBeTruthy();
   });
 
   it("clears every filter at once", () => {
     render(<PaintsManager />);
-    fireEvent.change(screen.getByPlaceholderText("Search your paints"), {
+    fireEvent.change(screen.getByLabelText("Search your paints"), {
       target: { value: "abaddon" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
@@ -281,15 +301,13 @@ describe("display options", () => {
     // groups running round the spectrum are what makes the page read like a
     // paint rack.
     render(<PaintsManager />);
+    openGroupMenu();
     expect((screen.getByLabelText("Brand") as HTMLInputElement).checked).toBe(true);
 
     const headings = within(ownedSection())
       .getAllByRole("heading")
       .map((h) => h.textContent);
-    expect(headings[1]).toContain("Citadel");
-    expect(headings[1]).toContain("(2)");
-    expect(headings[2]).toContain("Vallejo");
-    expect(headings[2]).toContain("(1)");
+    expect(headings).toEqual(["Citadel 2", "Vallejo 1"]);
 
     // Within Citadel: the red first, then the near-neutral black — hue order,
     // where A–Z would have put Abaddon Black first.
@@ -298,26 +316,28 @@ describe("display options", () => {
 
   it("drops the brand headings when the box is unticked", () => {
     render(<PaintsManager />);
+    openGroupMenu();
     fireEvent.click(screen.getByLabelText("Brand"));
 
-    expect(within(ownedSection()).getAllByRole("heading")).toHaveLength(1);
-    expect(within(ownedSection()).queryByRole("heading", { name: /Citadel/ })).toBeNull();
+    expect(within(ownedSection()).queryAllByRole("heading")).toHaveLength(0);
   });
 
   it("nests two axes, outermost first ticked", () => {
     // Brand is ticked by default, so Range is the second axis and nests inside.
     render(<PaintsManager />);
+    openGroupMenu();
     fireEvent.click(screen.getByLabelText("Range"));
 
     const owned = ownedSection();
-    expect(within(owned).getByRole("heading", { level: 3, name: /Citadel/ })).toBeTruthy();
+    expect(within(owned).getByRole("heading", { level: 2, name: /Citadel/ })).toBeTruthy();
     // Every fixture paint is in the "Base" range, so the inner headings are the
     // ranges within each brand.
-    expect(within(owned).getAllByRole("heading", { level: 4 }).length).toBe(2);
+    expect(within(owned).getAllByRole("heading", { level: 3 }).length).toBe(2);
   });
 
   it("stops at two axes rather than becoming a tree", () => {
     render(<PaintsManager />);
+    openGroupMenu();
     fireEvent.click(screen.getByLabelText("Range"));
 
     expect((screen.getByLabelText("Type") as HTMLInputElement).disabled).toBe(true);
@@ -330,7 +350,7 @@ describe("display options", () => {
 
   it("reorders the list when the sort is changed", () => {
     render(<PaintsManager />);
-    fireEvent.change(screen.getByLabelText("Sort paints by"), { target: { value: "name" } });
+    fireEvent.change(screen.getByLabelText("Sort"), { target: { value: "name" } });
     // Back to A–Z within each brand group: Abaddon Black ahead of Mephiston Red,
     // the reverse of the hue order the page opens on.
     expect(listedNames()).toEqual(["Abaddon Black", "Mephiston Red", "Vallejo White"]);
@@ -340,14 +360,15 @@ describe("display options", () => {
     // They say how to present the page, not which paints you want — the same
     // split browse makes between its facets and its sort.
     render(<PaintsManager />);
+    openGroupMenu();
     fireEvent.click(screen.getByLabelText("Range"));
-    fireEvent.change(screen.getByPlaceholderText("Search your paints"), {
+    fireEvent.change(screen.getByLabelText("Search your paints"), {
       target: { value: "abaddon" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
 
     expect((screen.getByLabelText("Range") as HTMLInputElement).checked).toBe(true);
-    expect(within(ownedSection()).getAllByRole("heading", { level: 4 }).length).toBeGreaterThan(0);
+    expect(within(ownedSection()).getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(0);
   });
 });
 
@@ -355,7 +376,15 @@ describe("export", () => {
   it("offers a download of the whole collection", () => {
     entries = new Map([["citadel-abaddon-black", "owned"]]);
     render(<PaintsManager />);
-    expect(screen.getByRole("button", { name: "Export" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    expect(screen.getByRole("button", { name: "Export file" })).toBeTruthy();
+  });
+
+  it("isn't offered with nothing to export, though importing still is", () => {
+    render(<PaintsManager />);
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    expect(screen.queryByRole("button", { name: "Export file" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Import file" })).toBeTruthy();
   });
 });
 
@@ -435,12 +464,19 @@ describe("import", () => {
 });
 
 describe("product codes", () => {
-  it("shows the code beside the maker, and nothing when there isn't one", () => {
+  it("shows the code, with the maker unless the headings already say it", () => {
     CATALOGUE.push(paint("vallejo-dbg", "Dark Blue Grey", "Vallejo", { code: "70.867" }));
     entries = new Map([["vallejo-dbg", "wishlist"], ["vallejo-white", "owned"]]);
     try {
       render(<PaintsManager />);
+      expect(within(ownedSection()).getByText("Base")).toBeTruthy();
+      showList("Wishlist");
+      expect(within(wishlistSection()).getByText("70.867 · Base")).toBeTruthy();
+
+      openGroupMenu();
+      fireEvent.click(screen.getByLabelText("Brand"));
       expect(within(wishlistSection()).getByText("Vallejo 70.867 · Base")).toBeTruthy();
+      showList("Owned");
       expect(within(ownedSection()).getByText("Vallejo · Base")).toBeTruthy();
     } finally {
       CATALOGUE.pop();

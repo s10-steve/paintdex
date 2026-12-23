@@ -1,6 +1,5 @@
 "use client";
 
-import { useId } from "react";
 import type { FacetKind, FacetOption } from "@/lib/paints/facet-availability";
 import {
   COLLECTION_FILTER_OPTIONS,
@@ -8,7 +7,9 @@ import {
   type MetallicFilter,
   type SharedFacets,
 } from "@/lib/paints/filter-params";
+import { FAMILY_COLOURS } from "@/lib/paints/family-colours";
 import { FacetGroup } from "./facet-group";
+import { Segmented } from "./scheme/segmented";
 
 export interface PaintFacetsProps {
   options: {
@@ -32,12 +33,24 @@ export interface PaintFacetsProps {
    */
   show?: { family?: boolean; discontinued?: boolean };
   /**
-   * The "Your paints" radio — passed only when the collection is enabled, so
+   * The "Your paints" choice — passed only when the collection is enabled, so
    * a signed-out visitor never sees it (nor sees it flash in and out while auth
    * resolves). The value is the *effective* one, so it matches the chip.
    */
   collection?: { value: CollectionFilter; onChange: (value: CollectionFilter) => void };
 }
+
+const COLLECTION_CHOICES = COLLECTION_FILTER_OPTIONS.map(({ value, label, short }) => ({
+  value,
+  label: short ?? label,
+  name: label,
+}));
+
+const FINISHES = [
+  { value: "", label: "All" },
+  { value: "only", label: "Metallic", name: "Metallic only" },
+  { value: "exclude", label: "Non-metallic" },
+] as const;
 
 /**
  * The filter facets shared by the browse grid and a paint page's alternatives
@@ -46,9 +59,9 @@ export interface PaintFacetsProps {
  * One component so the two sidebars can't drift again — they previously disagreed
  * on the heading, on the wording of the metallic option, and on which groups
  * existed at all. Purely presentational: no URL, no `window`, no availability
- * maths. Each page keeps its own heading, Clear-all button, active count and
- * page-specific controls (browse's search and sort; the panel's Minimum match and
- * List/Plot toggle) outside this block.
+ * maths. Each page keeps its own chips, Clear-all button, active count and
+ * page-specific controls (browse's search and sort; the panel's Match and
+ * List/Plot switch) outside this block.
  */
 export function PaintFacets({
   options,
@@ -59,13 +72,6 @@ export function PaintFacets({
   show,
   collection,
 }: PaintFacetsProps) {
-  // Both sidebars are in the DOM at once — the desktop copy is `hidden md:block`,
-  // not unmounted — so a hardcoded radio `name` made the two copies a single
-  // group, and clicking in the drawer moved the hidden one instead. Same reason
-  // the "Minimum match" select needs a generated id.
-  const finishName = useId();
-  const collectionName = useId();
-
   const showFamily = show?.family !== false;
   const showDiscontinued = show?.discontinued !== false;
 
@@ -75,27 +81,19 @@ export function PaintFacets({
         // First, because it's the coarsest cut and the one a signed-in painter
         // reaches for — "what do I already have that's close?" — before
         // narrowing by brand inside it.
-        <div className="border-b border-border py-3">
-          <span className="text-sm font-semibold">Your paints</span>
-          <div className="mt-2 flex flex-col gap-1">
-            {COLLECTION_FILTER_OPTIONS.map((o) => (
-              <label
-                key={o.value}
-                className="flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-sm hover:bg-muted"
-              >
-                <input
-                  type="radio"
-                  name={collectionName}
-                  className="accent-[var(--primary)]"
-                  checked={collection.value === o.value}
-                  onChange={() => collection.onChange(o.value)}
-                />
-                {o.label}
-              </label>
-            ))}
-          </div>
+        <div className="border-b border-border pb-3.5 pt-3 first:pt-0">
+          <h3 className="mb-2 text-[13.5px] font-semibold">Your paints</h3>
+          <Segmented
+            full
+            label="Your paints"
+            value={collection.value}
+            options={COLLECTION_CHOICES}
+            onChange={collection.onChange}
+          />
         </div>
       ) : null}
+      {/* Brand and colour are what people filter by, so they start open; the
+          rest start closed, and a closed group still shows how many are ticked. */}
       <FacetGroup
         title="Brand"
         options={options.brands}
@@ -104,10 +102,11 @@ export function PaintFacets({
       />
       {showFamily ? (
         <FacetGroup
-          title="Colour family"
+          title="Colour"
           options={options.families}
           selected={selected.families}
           onToggle={(v) => onToggle("families", v)}
+          dots={FAMILY_COLOURS}
         />
       ) : null}
       <FacetGroup
@@ -115,49 +114,8 @@ export function PaintFacets({
         options={options.types}
         selected={selected.types}
         onToggle={(v) => onToggle("types", v)}
-      />
-      <FacetGroup
-        title="Format"
-        options={options.formats}
-        selected={selected.formats}
-        onToggle={(v) => onToggle("formats", v)}
-      />
-      {/* Collapsed: few painters filter on chemistry, but the few who do (an
-          enamel wash over acrylic) really need it. The count badge still shows
-          when something is ticked. */}
-      <FacetGroup
-        title="Binder"
-        options={options.binders}
-        selected={selected.binders}
-        onToggle={(v) => onToggle("binders", v)}
         defaultOpen={false}
       />
-      <div className="border-b border-border py-3">
-        <span className="text-sm font-semibold">Finish</span>
-        <div className="mt-2 flex flex-col gap-1">
-          {(
-            [
-              { value: "", label: "All" },
-              { value: "only", label: "Metallic only" },
-              { value: "exclude", label: "Non-metallic" },
-            ] as const
-          ).map((o) => (
-            <label
-              key={o.value}
-              className="flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-sm hover:bg-muted"
-            >
-              <input
-                type="radio"
-                name={finishName}
-                className="accent-[var(--primary)]"
-                checked={selected.metallic === o.value}
-                onChange={() => onMetallic(o.value)}
-              />
-              {o.label}
-            </label>
-          ))}
-        </div>
-      </div>
       <FacetGroup
         title="Range"
         options={options.ranges}
@@ -165,8 +123,32 @@ export function PaintFacets({
         onToggle={(v) => onToggle("ranges", v)}
         defaultOpen={false}
       />
+      <FacetGroup
+        title="Format"
+        options={options.formats}
+        selected={selected.formats}
+        onToggle={(v) => onToggle("formats", v)}
+        defaultOpen={false}
+      />
+      <FacetGroup
+        title="Binder"
+        options={options.binders}
+        selected={selected.binders}
+        onToggle={(v) => onToggle("binders", v)}
+        defaultOpen={false}
+      />
+      <div className="border-b border-border pb-3.5 pt-3">
+        <h3 className="mb-2 text-[13.5px] font-semibold">Finish</h3>
+        <Segmented
+          full
+          label="Finish"
+          value={selected.metallic}
+          options={FINISHES}
+          onChange={onMetallic}
+        />
+      </div>
       {showDiscontinued ? (
-        <label className="flex cursor-pointer items-center gap-2 py-3 text-sm">
+        <label className="flex min-h-[26px] cursor-pointer items-center gap-2 px-1 pt-3 text-[13.5px]">
           <input
             type="checkbox"
             className="accent-[var(--primary)]"

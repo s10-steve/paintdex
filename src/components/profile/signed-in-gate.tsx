@@ -1,51 +1,62 @@
 "use client";
 
 /**
- * Shared auth gate for the profile pages (`/my-schemes`, `/my-paints`). Renders
- * the appropriate prompt when accounts are unavailable, still loading, or the
- * user is signed out — and its children only once signed in. Keeps the two
- * profile pages gating identically.
+ * Shared auth gate for the profile pages (`/my-schemes`, `/my-paints`). Shows a
+ * sign-in card when signed out and its children once signed in, so the two
+ * pages gate identically.
+ *
+ * It draws the page's heading in every state but the last: signed in, the
+ * heading shares its row with that page's own controls, so the page draws it.
  */
 import type { ReactNode } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
+import { GoogleButton } from "@/components/auth/google-button";
 
-function Panel({ children }: { children: ReactNode }) {
-  return <div className="rounded-xl border border-border bg-card p-4 shadow-sm">{children}</div>;
+export function PageTitle({ children }: { children: ReactNode }) {
+  return <h1 className="text-2xl font-bold tracking-tight">{children}</h1>;
 }
 
-export function SignedInGate({ children }: { children: ReactNode }) {
+/** A card for a page with nothing to list: one line, and what to do about it. */
+export function EmptyCard({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <section className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card px-5 py-10 text-center shadow-sm">
+      <h2 className="text-[17px] font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export function SignedInGate({
+  title,
+  prompt,
+  signedOut,
+  children,
+}: {
+  title: string;
+  /** What signing in gets you here: "Sign in to save your schemes". */
+  prompt: string;
+  /** Anything worth offering below the card without an account. */
+  signedOut?: ReactNode;
+  children: ReactNode;
+}) {
   const { configured, user, loading } = useAuth();
+  if (configured && !loading && user) return <>{children}</>;
 
-  if (!configured) {
-    return (
-      <Panel>
-        <p className="text-sm text-muted-foreground">
-          Accounts aren&apos;t enabled on this deployment. Your schemes save in this
-          browser only — use the Visualiser&apos;s Export button to back them up.
-        </p>
-      </Panel>
-    );
-  }
-
-  if (loading) {
-    return (
-      <Panel>
+  return (
+    <>
+      <div className="mb-4">
+        <PageTitle>{title}</PageTitle>
+      </div>
+      {configured && loading ? (
         <p className="text-sm text-muted-foreground">Loading…</p>
-      </Panel>
-    );
-  }
-
-  if (!user) {
-    return (
-      <Panel>
-        <h2 className="text-lg font-semibold">Sign in to see this page</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Use the sign-in button at the top right. Once signed in, your saved
-          work appears here.
-        </p>
-      </Panel>
-    );
-  }
-
-  return <>{children}</>;
+      ) : (
+        <>
+          <EmptyCard title={configured ? prompt : "Accounts aren\u2019t switched on here"}>
+            {configured ? <GoogleButton /> : null}
+          </EmptyCard>
+          {signedOut}
+        </>
+      )}
+    </>
+  );
 }

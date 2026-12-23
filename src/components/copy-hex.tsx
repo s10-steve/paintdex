@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon, CopyIcon } from "./scheme/icons";
 
 export function CopyHex({ hex }: { hex: string }) {
   const [copied, setCopied] = useState(false);
@@ -16,12 +17,15 @@ export function CopyHex({ hex }: { hex: string }) {
           // Clipboard unavailable (e.g. insecure context) — ignore.
         }
       }}
-      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      title="Copy hex"
+      // It sits on the paint's own colour, so it brings its own backing.
+      className="inline-flex h-8 items-center gap-2 rounded-lg bg-black/60 px-2.5 text-[13px] text-white transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      aria-label={`Copy hex ${hex}`}
+      title={`Copy hex ${hex}`}
     >
-      {hex}
-      <span className="text-xs text-muted-foreground">
-        {copied ? "copied!" : "copy"}
+      <span className="font-mono">{hex}</span>
+      {copied ? <CheckIcon /> : <CopyIcon />}
+      <span role="status" className="sr-only">
+        {copied ? "Copied" : ""}
       </span>
     </button>
   );

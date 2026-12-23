@@ -126,7 +126,7 @@ describe("?mine= on browse", () => {
     expect(shownIds()).toEqual(["owned-a", "owned-old"]);
   });
 
-  it("adds the wishlist for 'Owned or on wishlist'", () => {
+  it("adds the wishlist for 'Owned + Wishlist'", () => {
     renderAt("mine=collection");
     expect(shownIds()).toEqual(["owned-a", "owned-old", "wished-b"]);
   });
@@ -134,18 +134,18 @@ describe("?mine= on browse", () => {
   it("gives the chip, the badge and Clear all the same story", () => {
     renderAt("mine=owned&brand=Warhammer");
     const chips = screen.getAllByRole("button", { name: /^Remove filter:/ });
-    // Desktop sidebar + mobile row, two chips each.
-    expect(chips.map((c) => c.getAttribute("aria-label"))).toContain(
-      "Remove filter: Paints I own",
-    );
-    expect(screen.getByRole("button", { name: "Filters (2)" })).toBeTruthy();
+    expect(chips.map((c) => c.getAttribute("aria-label"))).toEqual([
+      "Remove filter: Owned",
+      "Remove filter: Warhammer",
+    ]);
+    expect(screen.getByRole("button", { name: "Filters 2" })).toBeTruthy();
     fireEvent.click(screen.getAllByRole("button", { name: "Clear all" })[0]);
     expect(new URLSearchParams(writtenQuery()).get("mine")).toBeNull();
   });
 
-  it("writes the param from the radio", () => {
+  it("writes the param from the control", () => {
     renderAt("");
-    fireEvent.click(screen.getAllByLabelText("Paints I own")[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Owned" }));
     expect(writtenQuery()).toBe("mine=owned");
   });
 
@@ -173,10 +173,10 @@ describe("?mine= on browse", () => {
   it("is carried but not applied when signed out — and not healed out of the URL", () => {
     phase = "off";
     renderAt("mine=owned");
-    // Every live paint, no chip, no radio.
+    // Every live paint, no chip, no control.
     expect(shownIds()).toEqual(["other-c", "owned-a", "wished-b"]);
-    expect(screen.queryByRole("button", { name: "Remove filter: Paints I own" })).toBeNull();
-    expect(screen.queryByLabelText("Paints I own")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Remove filter: Owned" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Your paints" })).toBeNull();
     // A heal write that stripped it would lose the filter on sign-in.
     for (const call of replaceState.mock.calls) {
       expect(String(call[2])).toContain("mine=owned");

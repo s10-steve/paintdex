@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * `/my-paints` — the paints you own and the ones you want to buy.
+ * `/my-paints` — the paints you own, and your wishlist.
  *
  * Structured like `schemes-manager`: an auth gate around a list that may assume
  * a user, a loading panel, an empty state that points somewhere useful, and one
@@ -19,9 +19,18 @@
  * because those views are shareable; this one is `noindex`, per-user, and a link
  * to it means nothing to anyone else, so there is nothing for the URL to buy.
  */
-import { useCallback, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useId, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { SignedInGate } from "@/components/profile/signed-in-gate";
+import { EmptyCard, PageTitle, SignedInGate } from "@/components/profile/signed-in-gate";
+import { ActiveFilters } from "@/components/active-filters";
+import { BAR_BUTTON, BAR_SELECT, PRIMARY_BUTTON } from "@/components/controls";
+import { REVEAL } from "@/components/reveal";
+import { ChevronIcon } from "@/components/scheme/icons";
+import { MENU_PANEL } from "@/components/scheme/menu";
+import { MoreMenu } from "@/components/scheme/more-menu";
+import { Segmented } from "@/components/scheme/segmented";
+import { useDisclosure } from "@/hooks/use-disclosure";
+import { describeBrowseFilters, type ActiveFilterChip } from "@/lib/paints/active-filters";
 import { AlertBanner } from "@/components/alert-banner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useCollection } from "@/components/collection/collection-provider";
@@ -61,14 +70,10 @@ import { downloadJSON } from "@/lib/download";
 
 export function PaintsManager() {
   return (
-    <SignedInGate>
+    <SignedInGate title="My paints" prompt="Sign in to track your paints">
       <CollectionManager />
     </SignedInGate>
   );
-}
-
-function Panel({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-xl border border-border bg-card p-4 shadow-sm">{children}</div>;
 }
 
 /**
@@ -84,47 +89,35 @@ interface Bucket {
 
 const EMPTY_BUCKET: Bucket = { groups: [], count: 0, stale: [] };
 
-const BUTTON =
-  "rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50";
-
 /** An action on a card: 24px, the WCAG 2.5.8 floor the rest of the app sizes to. */
 const ICON_BUTTON =
-  "flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border text-[11px] font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "flex h-6 w-6 flex-none items-center justify-center rounded-md text-[12px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const AXIS_LABELS: Record<GroupAxis, string> = {
   brand: "Brand",
   range: "Range",
   type: "Type",
-  family: "Colour family",
+  family: "Colour",
 };
 
 const SORT_LABELS: Record<CollectionSort, string> = {
-  name: "Sort: name (A–Z)",
+  name: "Sort: name",
   hue: "Sort: hue",
   chroma: "Sort: saturation",
   lightness: "Sort: lightness",
 };
 
-const SELECT =
-  "rounded-md border border-border bg-card px-2 py-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const CARD_GRID = "grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3";
 
 /**
- * Two columns, never three. Three fitted, but a name long enough to wrap makes
- * its card taller than its neighbours, and at three columns that happens in
- * most rows — the grid looked ragged rather than dense.
+ * A paint's row. `group/card` is what its actions wait for; they overlay the end
+ * of the name rather than taking width from every name on the page, except where
+ * nothing can hover and they're always there.
  */
-const CARD_GRID = "mt-3 grid gap-2 sm:grid-cols-2";
-
-/**
- * The name/meta column, with the second line of the name reserved whether or not
- * it's used (`min-h-10` = two `text-sm` lines).
- *
- * That's what actually makes the cards a uniform height: grid rows stretch to
- * their tallest card, so one wrapped name sets the height for its whole row and
- * the rows differ from each other. Reserving the line costs ~16px on a
- * short-named card and leaves every card identical.
- */
-const CARD_TEXT = "min-h-10 min-w-0 flex-1";
+const CARD =
+  "group/card relative flex h-full items-center gap-3 rounded-xl border border-border bg-card p-2.5";
+const CARD_NAME = "[overflow-wrap:anywhere] line-clamp-2 [@media(hover:none)]:pr-12";
+const CARD_ACTIONS = `absolute right-1.5 top-1.5 flex rounded-lg bg-card p-0.5 ${REVEAL}`;
 
 function CollectionManager() {
   const { user } = useAuth();
@@ -154,10 +147,10 @@ function CollectionManager() {
   const [sort, setSort] = useState<CollectionSort>("hue");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
-  // `useId` rather than a literal: `PaintFacets` renders its own controls on the
-  // same page, and hardcoded ids are what let two copies of a control collide.
-  const sortId = useId();
+  /** Null until a list is picked: then it's whichever one has something in it. */
+  const [picked, setPicked] = useState<PaintStatus | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersId = useId();
 
   /**
    * The collection joined against the catalogue, split by list.
@@ -277,15 +270,21 @@ function CollectionManager() {
     setMetallic("");
   }, []);
 
-  const filterCount =
-    brands.size +
-    ranges.size +
-    types.size +
-    formats.size +
-    binders.size +
-    families.size +
-    (metallic ? 1 : 0) +
-    (search ? 1 : 0);
+  const facets = { brands, ranges, types, formats, binders, families, metallic };
+  // The same chips browse shows, from the same function. `sort` is only there to
+  // complete the shape: it's never a chip.
+  const chips = describeBrowseFilters({
+    ...facets,
+    search: search.trim(),
+    includeDiscontinued: false,
+    mine: "",
+    sort: "name",
+  });
+  const removeChip = (c: ActiveFilterChip) => {
+    if (c.kind === "search") setSearch("");
+    else if (c.kind === "metallic") setMetallic("");
+    else if (c.value) toggleFacet(c.kind as FacetKind, c.value);
+  };
 
   const doExport = useCallback(() => {
     downloadJSON(
@@ -347,250 +346,244 @@ function CollectionManager() {
 
   if (!user) return null; // Guard keeps TypeScript happy; the gate handles it.
 
+  const page = (body: ReactNode, controls?: ReactNode) => (
+    <>
+      <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <PageTitle>My paints</PageTitle>
+        {controls}
+      </div>
+      {body}
+      {error ? <AlertBanner message={error} onDismiss={() => setError(null)} /> : null}
+    </>
+  );
+
   // Before the `!ready` branch, which a failed load would otherwise sit in for
   // good: `ready` never turns true after a failure, so this page used to say
   // "Loading your paints…" indefinitely with nothing to retry.
   if (phase === "failed") {
-    return (
-      <Panel>
-        <p className="text-sm text-muted-foreground">
-          Couldn&apos;t load your paints. Check your connection and try again.
-        </p>
-        <button
-          type="button"
-          onClick={() => void reload()}
-          className="mt-3 rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
-        >
+    return page(
+      <EmptyCard title="Couldn&#8217;t load your paints">
+        <button type="button" onClick={() => void reload()} className={BAR_BUTTON}>
           Try again
         </button>
-      </Panel>
+      </EmptyCard>,
     );
   }
 
   if (!ready || indexLoading) {
-    return (
-      <Panel>
-        <p className="text-sm text-muted-foreground">Loading your paints…</p>
-      </Panel>
-    );
+    return page(<p className="text-sm text-muted-foreground">Loading your paints…</p>);
   }
 
   if (loadError) {
-    return (
-      <Panel>
-        <p className="text-sm text-muted-foreground">
-          Couldn&apos;t load the paint database, so your collection can&apos;t be
-          shown. Check your connection and try refreshing the page.
-        </p>
-      </Panel>
+    return page(
+      <EmptyCard title="Couldn&#8217;t load the paint database">
+        <button type="button" onClick={() => window.location.reload()} className={BAR_BUTTON}>
+          Try again
+        </button>
+      </EmptyCard>,
     );
   }
+
+  const more = (
+    <div className="ml-auto flex items-center gap-3">
+      <span role="status" className="text-[13px] text-muted-foreground">
+        {busy ? "Importing…" : ""}
+      </span>
+      <MoreMenu
+        onImportFile={busy ? undefined : (file) => void doImport(file)}
+        onExport={total > 0 ? doExport : undefined}
+      />
+    </div>
+  );
 
   if (total === 0) {
-    return (
-      <>
-        <Panel>
-          <h2 className="text-lg font-semibold">No paints yet</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Add paints from the browse grid or any paint&apos;s page — the ✓ and ☆
-            buttons put one in the paints you own or on your wishlist.
-          </p>
-          <Link
-            href="/paints"
-            className="mt-3 inline-block rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            Browse paints
-          </Link>
-        </Panel>
-        <div className="mt-4">
-          <ImportControl busy={busy} inputRef={fileInput} onFile={doImport} />
-        </div>
-        {error ? <AlertBanner message={error} onDismiss={() => setError(null)} /> : null}
-      </>
+    return page(
+      <EmptyCard title="No paints yet">
+        <Link href="/paints" className={PRIMARY_BUTTON}>
+          Browse paints
+        </Link>
+      </EmptyCard>,
+      more,
     );
   }
 
-  return (
-    <div className="grid gap-6 md:grid-cols-[224px_minmax(0,1fr)]">
-      <aside className="md:sticky md:top-4 md:self-start">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Filters{filterCount ? ` (${filterCount})` : ""}</h2>
-          {filterCount > 0 ? (
-            <button type="button" onClick={clearFilters} className="text-xs text-primary hover:underline">
-              Clear all
-            </button>
-          ) : null}
-        </div>
-        <label className="mt-3 block">
-          <span className="sr-only">Search your paints</span>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search your paints"
-            className="w-full rounded-md border border-border bg-card px-2.5 py-1.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </label>
-        <div className="mt-2">
-          <PaintFacets
-            options={options}
-            selected={{
-              brands,
-              ranges,
-              types,
-              formats,
-              binders,
-              families,
-              metallic,
-              // Never applied here — see the `includeDiscontinued` note above —
-              // and the control is hidden, so this value is inert.
-              includeDiscontinued: true,
-              // The page *is* the collection, and never passes the control.
-              mine: "",
-            }}
-            onToggle={toggleFacet}
-            onMetallic={setMetallic}
-            onDiscontinued={() => {}}
-            show={{ discontinued: false }}
-          />
-        </div>
+  const hasOwned = [...entries.values()].includes("owned");
+  const list: PaintStatus = picked ?? (hasOwned ? "owned" : "wishlist");
+  const bucket = list === "owned" ? owned : wishlist;
+  const count = (b: Bucket) => b.count + b.stale.length;
+
+  return page(
+    <div className="grid gap-x-8 gap-y-5 md:grid-cols-[216px_minmax(0,1fr)]">
+      <aside
+        id={filtersId}
+        aria-label="Filters"
+        // Under the search on a phone, where its button is.
+        className={`order-2 md:order-none md:row-span-2 ${filtersOpen ? "" : "hidden md:block"}`}
+      >
+        <PaintFacets
+          options={options}
+          selected={{
+            ...facets,
+            // Never applied here — see the `includeDiscontinued` note above —
+            // and the control is hidden, so this value is inert.
+            includeDiscontinued: true,
+            // The page *is* the collection, and never passes the control.
+            mine: "",
+          }}
+          onToggle={toggleFacet}
+          onMetallic={setMetallic}
+          onDiscontinued={() => {}}
+          show={{ discontinued: false }}
+        />
       </aside>
 
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm text-muted-foreground">
-            {total.toLocaleString()} paint{total === 1 ? "" : "s"} in your collection
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {/* One set of controls for both lists. Per-section copies would
-                double the decisions to make and mean two ids per control. */}
-            <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {/* The legend is what a screen reader announces for the group, so
-                  it carries the cap in words; the visible hint says the same
-                  thing and is hidden from the accessibility tree to avoid
-                  announcing it twice. */}
-              <legend className="sr-only">Group paints by (up to {MAX_GROUP_AXES})</legend>
-              <span aria-hidden className="text-xs text-muted-foreground">
-                Group by <span className="text-[10px]">(up to {MAX_GROUP_AXES})</span>
-              </span>
-              {GROUP_AXES.map((axis) => {
-                const checked = groupAxes.includes(axis);
-                return (
-                  <label
-                    key={axis}
-                    className={`flex items-center gap-1.5 text-xs ${
-                      // Disabled rather than silently dropping the oldest pick:
-                      // nothing rearranges behind the user's back, and the hint
-                      // above says why before they reach the cap.
-                      !checked && groupAxes.length >= MAX_GROUP_AXES
-                        ? "cursor-not-allowed opacity-50"
-                        : "cursor-pointer"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      className="accent-[var(--primary)]"
-                      checked={checked}
-                      disabled={!checked && groupAxes.length >= MAX_GROUP_AXES}
-                      onChange={() => toggleAxis(axis)}
-                    />
-                    {AXIS_LABELS[axis]}
-                  </label>
-                );
-              })}
-            </fieldset>
-            <label htmlFor={sortId} className="sr-only">
-              Sort paints by
-            </label>
-            <select
-              id={sortId}
-              value={sort}
-              onChange={(e) => setSort(e.target.value as CollectionSort)}
-              className={SELECT}
-            >
-              {COLLECTION_SORTS.map((key) => (
-                <option key={key} value={key}>
-                  {SORT_LABELS[key]}
-                </option>
-              ))}
-            </select>
-            <button type="button" onClick={doExport} className={BUTTON}>
-              Export
-            </button>
-            <ImportControl busy={busy} inputRef={fileInput} onFile={doImport} />
-          </div>
-        </div>
+      <div className="flex min-w-0 flex-wrap gap-2">
+        <input
+          type="search"
+          aria-label="Search your paints"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search"
+          className="h-9 min-w-0 flex-[1_0_100%] rounded-lg border border-border bg-card px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-1 sm:text-sm"
+        />
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((o) => !o)}
+          aria-expanded={filtersOpen}
+          aria-controls={filtersId}
+          className={`${BAR_BUTTON} md:hidden`}
+        >
+          Filters{" "}
+          {chips.length > 0 ? <span className="text-primary">{chips.length}</span> : null}
+        </button>
+        <GroupMenu axes={groupAxes} onToggle={toggleAxis} />
+        <select
+          aria-label="Sort"
+          value={sort}
+          onChange={(e) => setSort(e.target.value as CollectionSort)}
+          className={BAR_SELECT}
+        >
+          {COLLECTION_SORTS.map((key) => (
+            <option key={key} value={key}>
+              {SORT_LABELS[key]}
+            </option>
+          ))}
+        </select>
+      </div>
 
-        <PaintSection
-          title="Paints you own"
-          list="owned"
-          bucket={owned}
-          filtered={filterCount > 0}
-          onMove={(id) => void setStatus(id, "wishlist")}
-          onRemove={(id) => void remove(id)}
+      <div className="order-3 min-w-0 md:order-none">
+        <ActiveFilters
+          chips={chips}
+          onRemove={removeChip}
+          onClear={clearFilters}
+          className="mb-4"
         />
         <PaintSection
-          title="Wishlist"
-          list="wishlist"
-          bucket={wishlist}
-          filtered={filterCount > 0}
-          onMove={(id) => void setStatus(id, "owned")}
+          list={list}
+          bucket={bucket}
+          filtered={chips.length > 0}
+          showBrand={!groupAxes.includes("brand")}
+          onMove={(id) => void setStatus(id, list === "owned" ? "wishlist" : "owned")}
           onRemove={(id) => void remove(id)}
         />
       </div>
+    </div>,
+    <>
+      <div className="order-last w-full sm:order-none sm:w-auto">
+        <Segmented<PaintStatus>
+          full
+          label="List"
+          value={list}
+          onChange={setPicked}
+          options={[
+            { value: "owned", label: <ListLabel list="owned" count={count(owned)} /> },
+            { value: "wishlist", label: <ListLabel list="wishlist" count={count(wishlist)} /> },
+          ]}
+        />
+      </div>
+      {more}
+    </>,
+  );
+}
 
-      {error ? <AlertBanner message={error} onDismiss={() => setError(null)} /> : null}
+const LIST_NAMES: Record<PaintStatus, string> = { owned: "Owned", wishlist: "Wishlist" };
+
+function ListLabel({ list, count }: { list: PaintStatus; count: number }) {
+  return (
+    <span className="px-1.5">
+      <span aria-hidden>{LISTS[list].icon} </span>
+      {LIST_NAMES[list]} <span className="opacity-70">{count.toLocaleString()}</span>
+    </span>
+  );
+}
+
+/**
+ * What the list is grouped by: up to two, nested in the order they were ticked.
+ *
+ * Past two the rest disable, rather than the oldest pick silently dropping out:
+ * nothing rearranges behind the user's back.
+ */
+function GroupMenu({
+  axes,
+  onToggle,
+}: {
+  axes: GroupAxis[];
+  onToggle: (axis: GroupAxis) => void;
+}) {
+  const { open, rootRef, buttonProps, panelProps } = useDisclosure();
+  const full = axes.length >= MAX_GROUP_AXES;
+  return (
+    <div ref={rootRef} className="relative flex-none">
+      <button {...buttonProps} className={BAR_BUTTON}>
+        Group: {axes.map((a) => AXIS_LABELS[a].toLowerCase()).join(", ") || "none"}
+        <ChevronIcon className="h-3.5 w-3.5" />
+      </button>
+      {open && (
+        <fieldset {...panelProps} className={`${MENU_PANEL} left-0 w-[170px] sm:left-auto sm:right-0`}>
+          <legend className="sr-only">Group by (up to {MAX_GROUP_AXES})</legend>
+          {GROUP_AXES.map((axis) => {
+            const checked = axes.includes(axis);
+            const disabled = !checked && full;
+            return (
+              <label
+                key={axis}
+                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] ${
+                  disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-muted"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="accent-[var(--primary)]"
+                  checked={checked}
+                  disabled={disabled}
+                  onChange={() => onToggle(axis)}
+                />
+                {AXIS_LABELS[axis]}
+              </label>
+            );
+          })}
+        </fieldset>
+      )}
     </div>
   );
 }
 
-/** The file picker, as a label wrapping a visually hidden input. */
-function ImportControl({
-  busy,
-  inputRef,
-  onFile,
-}: {
-  busy: boolean;
-  inputRef: React.RefObject<HTMLInputElement | null>;
-  onFile: (file: File) => void | Promise<void>;
-}) {
-  return (
-    <label className={`${BUTTON} cursor-pointer ${busy ? "opacity-50" : ""}`}>
-      {busy ? "Importing…" : "Import"}
-      <input
-        ref={inputRef}
-        type="file"
-        accept="application/json,.json"
-        disabled={busy}
-        className="sr-only"
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          // Cleared so picking the same file twice fires `change` again — the
-          // second attempt after a failed import is the case that needs it.
-          e.target.value = "";
-          if (file) void onFile(file);
-        }}
-      />
-    </label>
-  );
-}
-
 function PaintSection({
-  title,
   list,
   bucket,
   filtered,
+  showBrand,
   onMove,
   onRemove,
 }: {
-  title: string;
   list: PaintStatus;
   bucket: Bucket;
   filtered: boolean;
+  /** Off while the headings already say it. */
+  showBrand: boolean;
   onMove: (paintId: string) => void;
   onRemove: (paintId: string) => void;
 }) {
-  const count = bucket.count + bucket.stale.length;
   const moveLabel = list === "owned" ? "Move to wishlist" : "Move to owned";
   // The icon of the list the button moves the paint *to*, from the one place
   // each list is named — so this page and the ✓/☆ toggles everywhere else can't
@@ -598,22 +591,19 @@ function PaintSection({
   const moveIcon = list === "owned" ? LISTS.wishlist.icon : LISTS.owned.icon;
 
   return (
-    <section aria-label={title} className="mt-6">
-      <h2 className="text-lg font-semibold">
-        {title} <span className="text-sm font-normal text-muted-foreground">({count})</span>
-      </h2>
-
-      {count === 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">
-          {filtered ? "Nothing here matches these filters." : "Nothing here yet."}
+    <section aria-label={LIST_NAMES[list]}>
+      {bucket.count + bucket.stale.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">
+          {filtered ? "No matches" : "Nothing here yet"}
         </p>
       ) : (
-        <>
+        <div className="space-y-6">
           {bucket.groups.map((group) => (
             <GroupBlock
               key={group.key || "all"}
               group={group}
               depth={0}
+              showBrand={showBrand}
               moveLabel={moveLabel}
               moveIcon={moveIcon}
               onMove={onMove}
@@ -629,40 +619,39 @@ function PaintSection({
           {bucket.stale.length > 0 ? (
             <ul className={CARD_GRID}>
               {bucket.stale.map((paintId) => (
-                // Same single-row shape as a real paint's card, so the two sit
-                // level in the grid rather than one being visibly shorter.
-                <li
-                  key={paintId}
-                  className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-card p-2.5"
-                >
-                  <span
-                    className="h-10 w-10 shrink-0 rounded-md border border-dashed border-border"
-                    aria-hidden="true"
-                  />
-                  <span className={CARD_TEXT}>
-                    <span className="block font-mono text-xs [overflow-wrap:anywhere] line-clamp-2">
-                      {paintId}
+                <li key={paintId}>
+                  <div className={`${CARD} border-dashed`}>
+                    <span
+                      className="h-10 w-10 flex-none rounded-lg border border-dashed border-border"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className={`font-mono text-xs ${CARD_NAME}`}>{paintId}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        No longer in the catalogue
+                      </span>
                     </span>
-                    <span className="block text-xs text-muted-foreground">
-                      No longer in the catalogue
+                    <span className={CARD_ACTIONS}>
+                      <RemoveButton name={paintId} onClick={() => onRemove(paintId)} />
                     </span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onRemove(paintId)}
-                    aria-label={`Remove ${paintId} from your collection`}
-                    title={`Remove ${paintId} from your collection`}
-                    className={`${ICON_BUTTON} text-red-600 dark:text-red-400`}
-                  >
-                    <span aria-hidden>✕</span>
-                  </button>
+                  </div>
                 </li>
               ))}
             </ul>
           ) : null}
-        </>
+        </div>
       )}
     </section>
+  );
+}
+
+/** `title` and `aria-label` are the same string, as on every icon button here. */
+function RemoveButton({ name, onClick }: { name: string; onClick: () => void }) {
+  const label = `Remove ${name} from your collection`;
+  return (
+    <button type="button" onClick={onClick} aria-label={label} title={label} className={ICON_BUTTON}>
+      <span aria-hidden>✕</span>
+    </button>
   );
 }
 
@@ -677,6 +666,7 @@ function PaintSection({
 function GroupBlock({
   group,
   depth,
+  showBrand,
   moveLabel,
   moveIcon,
   onMove,
@@ -684,89 +674,80 @@ function GroupBlock({
 }: {
   group: PaintGroup;
   depth: number;
+  showBrand: boolean;
   moveLabel: string;
   moveIcon: string;
   onMove: (paintId: string) => void;
   onRemove: (paintId: string) => void;
 }) {
-  // Heading level tracks depth, so the page's outline stays h2 → h3 → h4 rather
+  // Heading level tracks depth, so the page's outline stays h1 → h2 → h3 rather
   // than repeating one level for two different things.
-  const Heading = depth === 0 ? "h3" : "h4";
+  const Heading = depth === 0 ? "h2" : "h3";
 
   return (
-    <div className={depth > 0 ? "border-l border-border pl-3" : undefined}>
+    <div>
       {group.key ? (
-        <Heading
-          className={`${depth === 0 ? "mt-4 text-sm" : "mt-3 text-xs"} font-semibold text-muted-foreground`}
-        >
-          {group.label} <span className="font-normal">({group.paints.length})</span>
+        <Heading className={`mb-2 font-semibold ${depth === 0 ? "text-sm" : "text-[13px]"}`}>
+          {group.label}{" "}
+          <span className="font-normal text-muted-foreground">{group.paints.length}</span>
         </Heading>
       ) : null}
 
       {group.groups.length > 0 ? (
-        group.groups.map((child) => (
-          <GroupBlock
-            key={child.key}
-            group={child}
-            depth={depth + 1}
-            moveLabel={moveLabel}
-            moveIcon={moveIcon}
-            onMove={onMove}
-            onRemove={onRemove}
-          />
-        ))
+        <div className="space-y-4">
+          {group.groups.map((child) => (
+            <GroupBlock
+              key={child.key}
+              group={child}
+              depth={depth + 1}
+              showBrand={showBrand}
+              moveLabel={moveLabel}
+              moveIcon={moveIcon}
+              onMove={onMove}
+              onRemove={onRemove}
+            />
+          ))}
+        </div>
       ) : (
         <ul className={CARD_GRID}>
           {group.paints.map((paint) => (
-            // One row. The two actions used to be full-text buttons on a second
-            // line, because side by side with the name they took about 250px of
-            // a ~370px card and truncated most of them — "Abaddon Bl…", "Agrax
-            // Earth…". As 24px icons they cost ~56px instead, which the name can
-            // spare, and the card gets a whole line of height back.
-            <li
-              key={paint.id}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5 shadow-sm"
-            >
-              <span
-                className="h-10 w-10 shrink-0 rounded-md border border-border"
-                style={{ backgroundColor: paint.hex }}
-                aria-hidden="true"
-              />
-              <span className={CARD_TEXT}>
-                <Link
-                  href={`/paints/${paint.id}`}
-                  className="block text-sm font-medium [overflow-wrap:anywhere] line-clamp-2 hover:text-primary"
-                >
-                  {paint.name}
-                </Link>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {makerLabel(paint)} · {paint.range}
-                  {paint.discontinued ? " · discontinued" : ""}
+            <li key={paint.id}>
+              <div className={`${CARD} shadow-sm`}>
+                <span
+                  className="h-10 w-10 flex-none rounded-lg ring-1 ring-inset ring-foreground/15"
+                  style={{ backgroundColor: paint.hex }}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1">
+                  <Link
+                    href={`/paints/${paint.id}`}
+                    className={`text-sm font-medium leading-snug hover:underline ${CARD_NAME}`}
+                  >
+                    {paint.name}
+                  </Link>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {[
+                      showBrand ? makerLabel(paint) : paint.code,
+                      paint.range,
+                      paint.discontinued && "discontinued",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
                 </span>
-              </span>
-              <span className="flex shrink-0 gap-1">
-                {/* `title` and `aria-label` are the same string: an icon button
-                    that announces something other than what its tooltip says is
-                    worse than either alone. */}
-                <button
-                  type="button"
-                  onClick={() => onMove(paint.id)}
-                  aria-label={`${moveLabel}: ${paint.name}`}
-                  title={`${moveLabel}: ${paint.name}`}
-                  className={`${ICON_BUTTON} text-muted-foreground hover:text-foreground`}
-                >
-                  <span aria-hidden>{moveIcon}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onRemove(paint.id)}
-                  aria-label={`Remove ${paint.name} from your collection`}
-                  title={`Remove ${paint.name} from your collection`}
-                  className={`${ICON_BUTTON} text-red-600 dark:text-red-400`}
-                >
-                  <span aria-hidden>✕</span>
-                </button>
-              </span>
+                <span className={CARD_ACTIONS}>
+                  <button
+                    type="button"
+                    onClick={() => onMove(paint.id)}
+                    aria-label={`${moveLabel}: ${paint.name}`}
+                    title={`${moveLabel}: ${paint.name}`}
+                    className={ICON_BUTTON}
+                  >
+                    <span aria-hidden>{moveIcon}</span>
+                  </button>
+                  <RemoveButton name={paint.name} onClick={() => onRemove(paint.id)} />
+                </span>
+              </div>
             </li>
           ))}
         </ul>

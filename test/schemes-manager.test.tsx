@@ -36,6 +36,8 @@ vi.mock("@/components/auth/auth-provider", () => ({
 // The gate would otherwise want the real provider's sign-in machinery.
 vi.mock("@/components/profile/signed-in-gate", () => ({
   SignedInGate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  PageTitle: ({ children }: { children: React.ReactNode }) => <h1>{children}</h1>,
+  EmptyCard: ({ title }: { title: string }) => <h2>{title}</h2>,
 }));
 
 const listSchemes = vi.fn<(userId: string) => Promise<SchemeRow[]>>();
@@ -95,7 +97,14 @@ async function renderManager(rows: SchemeRow[]) {
   await waitFor(() => expect(screen.getByText(rows[0].title)).toBeTruthy());
 }
 
-const deleteButton = () => screen.getAllByRole("button", { name: "Delete" })[0];
+/** Everything but opening a scheme is in its row's ⋯ menu. */
+const menuItem = (name: string) => {
+  if (!screen.queryByRole("button", { name })) {
+    fireEvent.click(screen.getAllByRole("button", { name: /^More actions for/ })[0]);
+  }
+  return screen.getByRole("button", { name });
+};
+const deleteButton = () => menuItem("Delete");
 
 beforeEach(() => {
   localStorage.clear();
@@ -120,8 +129,9 @@ describe("deleting a scheme", () => {
     bindLocal(doc, "row-1");
     await renderManager([row("row-1", "Open in the visualiser")]);
 
+    const item = deleteButton();
     await act(async () => {
-      fireEvent.click(deleteButton());
+      fireEvent.click(item);
     });
 
     await waitFor(() => expect(deleteScheme).toHaveBeenCalledWith("row-1"));
@@ -136,8 +146,9 @@ describe("deleting a scheme", () => {
     bindLocal(doc, "row-1");
     await renderManager([row("row-2", "Some other scheme")]);
 
+    const item = deleteButton();
     await act(async () => {
-      fireEvent.click(deleteButton());
+      fireEvent.click(item);
     });
 
     await waitFor(() => expect(deleteScheme).toHaveBeenCalledWith("row-2"));
@@ -149,8 +160,9 @@ describe("deleting a scheme", () => {
     deleteScheme.mockResolvedValue({ matched: false });
     await renderManager([row("row-1", "Deleted on the phone")]);
 
+    const item = deleteButton();
     await act(async () => {
-      fireEvent.click(deleteButton());
+      fireEvent.click(item);
     });
 
     await waitFor(() => expect(screen.queryByText("Deleted on the phone")).toBeNull());
@@ -163,8 +175,9 @@ describe("renaming a scheme", () => {
     // Unmounting a focused input can fire its blur, and blur commits — so
     // Escape used to save the draft it was meant to throw away.
     await renderManager([row("row-1", "Kept")]);
+    const item = menuItem("Rename");
     await act(async () => {
-      fireEvent.click(screen.getAllByRole("button", { name: "Rename" })[0]);
+      fireEvent.click(item);
     });
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
     await act(async () => {
@@ -177,8 +190,9 @@ describe("renaming a scheme", () => {
 
   it("saves once on Enter, not again on the blur that follows", async () => {
     await renderManager([row("row-1", "Old")]);
+    const item = menuItem("Rename");
     await act(async () => {
-      fireEvent.click(screen.getAllByRole("button", { name: "Rename" })[0]);
+      fireEvent.click(item);
     });
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
     await act(async () => {
@@ -198,8 +212,9 @@ describe("renaming a scheme", () => {
     bindLocal(doc, "row-1");
     await renderManager([row("row-1", "Open in the visualiser")]);
 
+    const item = menuItem("Rename");
     await act(async () => {
-      fireEvent.click(screen.getAllByRole("button", { name: "Rename" })[0]);
+      fireEvent.click(item);
     });
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
     await act(async () => {
@@ -216,8 +231,9 @@ describe("renaming a scheme", () => {
     renameScheme.mockResolvedValue({ matched: false });
     await renderManager([row("row-1", "Deleted on the phone")]);
 
+    const item = menuItem("Rename");
     await act(async () => {
-      fireEvent.click(screen.getAllByRole("button", { name: "Rename" })[0]);
+      fireEvent.click(item);
     });
     const input = screen.getByLabelText("Scheme name") as HTMLInputElement;
     await act(async () => {
@@ -227,5 +243,28 @@ describe("renaming a scheme", () => {
 
     await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/no longer exists/i));
     expect(screen.queryByText("Deleted on the phone")).toBeNull();
+  });
+});
+
+describe("sharing a scheme", () => {
+  it("links to the shared page only once it's public", async () => {
+    await renderManager([
+      row("row-1", "Private"),
+      { ...row("row-2", "Public"), is_public: true, share_slug: "public-abc" },
+    ]);
+    const links = screen.getAllByRole("link", { name: "Shared" });
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/scheme/public-abc"]);
+  });
+
+  it("offers to copy only when there's a link to copy", async () => {
+    await renderManager([row("row-1", "Private")]);
+    expect(menuItem("Create public link")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Copy link" })).toBeNull();
+    cleanup();
+
+    await renderManager([{ ...row("row-2", "Public"), is_public: true, share_slug: "public-abc" }]);
+    expect(menuItem("Copy link")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Stop sharing" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Create public link" })).toBeNull();
   });
 });

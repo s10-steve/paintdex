@@ -138,7 +138,7 @@ describe("PaintFacets", () => {
 
   it("shows every group by default", () => {
     renderFacets();
-    for (const t of ["Brand", "Colour family", "Type", "Format", "Binder", "Finish", "Range"]) {
+    for (const t of ["Brand", "Colour", "Type", "Range", "Format", "Binder", "Finish"]) {
       expect(screen.getByText(t)).toBeTruthy();
     }
     expect(screen.getByLabelText("Include discontinued")).toBeTruthy();
@@ -146,70 +146,10 @@ describe("PaintFacets", () => {
 
   it("omits colour family when the page has no such control", () => {
     renderFacets({ family: false });
-    expect(screen.queryByText("Colour family")).toBeNull();
+    expect(screen.queryByText("Colour")).toBeNull();
     // ...without disturbing the groups around it.
     expect(screen.getByText("Brand")).toBeTruthy();
     expect(screen.getByText("Type")).toBeTruthy();
-  });
-
-  it("gives two copies distinct radio group names", () => {
-    // The bug this pins: one shared name made the hidden desktop sidebar and the
-    // mobile drawer a single radio group.
-    const { container } = render(
-      <>
-        <PaintFacets
-          options={options}
-          selected={selected}
-          onToggle={noop}
-          onMetallic={noop}
-          onDiscontinued={noop}
-        />
-        <PaintFacets
-          options={options}
-          selected={selected}
-          onToggle={noop}
-          onMetallic={noop}
-          onDiscontinued={noop}
-        />
-      </>,
-    );
-    const names = new Set(
-      [...container.querySelectorAll<HTMLInputElement>('input[type="radio"]')].map(
-        (el) => el.name,
-      ),
-    );
-    expect(names.size).toBe(2);
-  });
-
-  it("gives two copies' collection radios distinct group names too", () => {
-    const collection = { value: "" as const, onChange: noop };
-    const { container } = render(
-      <>
-        <PaintFacets
-          options={options}
-          selected={selected}
-          onToggle={noop}
-          onMetallic={noop}
-          onDiscontinued={noop}
-          collection={collection}
-        />
-        <PaintFacets
-          options={options}
-          selected={selected}
-          onToggle={noop}
-          onMetallic={noop}
-          onDiscontinued={noop}
-          collection={collection}
-        />
-      </>,
-    );
-    const names = new Set(
-      [...container.querySelectorAll<HTMLInputElement>('input[type="radio"]')].map(
-        (el) => el.name,
-      ),
-    );
-    // Finish + collection, per copy.
-    expect(names.size).toBe(4);
   });
 
   it("reports the finish the user picked, in the shared vocabulary", () => {

@@ -81,8 +81,8 @@ const valueChip = (kind: FacetKind, value: string): ActiveFilterChip =>
 
 /**
  * Every chip, in the sidebar's group order, so scanning the chips and scanning
- * the controls give the same picture: your paints → brand → family → type →
- * format → binder → finish → range → discontinued, then the page-specific
+ * the controls give the same picture: your paints → brand → colour → type →
+ * range → format → binder → finish → discontinued, then the page-specific
  * control.
  *
  * Callers pass the **effective** state (`effectiveFacets`), so a `?mine=` that
@@ -103,6 +103,7 @@ function describeFilters(
   for (const b of s.brands) out.push(valueChip("brands", b));
   for (const f of extras.families ?? []) out.push(valueChip("families", f));
   for (const t of s.types) out.push(valueChip("types", t));
+  for (const r of s.ranges) out.push(valueChip("ranges", r));
   for (const f of s.formats) out.push(valueChip("formats", f));
   for (const b of s.binders) out.push(valueChip("binders", b));
   if (s.metallic) {
@@ -114,7 +115,6 @@ function describeFilters(
       ),
     );
   }
-  for (const r of s.ranges) out.push(valueChip("ranges", r));
   // Only ever a chip when true: `includeDiscontinued: false` is the default, and
   // a chip for a default would put "Excluding discontinued" on an unfiltered
   // page. `hasSharedFacet` counts it the same way, for the same reason.

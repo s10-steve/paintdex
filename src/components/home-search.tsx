@@ -42,7 +42,7 @@ export function HomeSearch() {
     <form
       action="/paints"
       method="get"
-      className="mx-auto mt-8 flex max-w-xl gap-2"
+      className="mx-auto mt-7 flex max-w-[600px] gap-2"
     >
       <div className="relative flex-1">
         <input
@@ -75,7 +75,7 @@ export function HomeSearch() {
               setActiveSuggestion(-1);
             }
           }}
-          placeholder="Search paints — e.g. Mephiston Red, black, teal…"
+          placeholder="Mephiston Red, black, teal…"
           aria-label="Search paints"
           role="combobox"
           aria-expanded={Boolean(suggestVisible && (paints?.length || loadError))}
@@ -84,7 +84,7 @@ export function HomeSearch() {
           aria-activedescendant={
             activeSuggestion >= 0 ? `home-suggestion-${activeSuggestion}` : undefined
           }
-          className="w-full rounded-lg border border-input bg-card px-4 py-3 text-base shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+          className="w-full rounded-lg border border-input bg-card h-[46px] px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         />
 
         {suggestVisible && (paints?.length || loadError) ? (
@@ -101,7 +101,7 @@ export function HomeSearch() {
       </div>
       <button
         type="submit"
-        className="rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+        className="rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
       >
         Search
       </button>

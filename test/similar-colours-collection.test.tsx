@@ -117,7 +117,7 @@ describe("SimilarColours with ?mine=", () => {
     at("?mine=owned");
     await renderPanel();
     expect(listed()).toEqual(["near-not-mine"]);
-    expect(screen.queryByRole("button", { name: "Remove filter: Paints I own" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Remove filter: Owned" })).toBeNull();
   });
 
   it("waits for the collection rather than showing everything first", async () => {
@@ -135,13 +135,13 @@ describe("SimilarColours with ?mine=", () => {
     expect(screen.getByText(/Couldn’t load your paints to filter by them/)).toBeTruthy();
   });
 
-  it("shows the radio only when the collection is enabled", async () => {
+  it("shows the control only when the collection is enabled", async () => {
     await renderPanel();
-    expect(screen.getAllByLabelText("Paints I own").length).toBeGreaterThan(0);
+    expect(screen.getByRole("group", { name: "Your paints" })).toBeTruthy();
     cleanup();
     phase = "off";
     await renderPanel();
-    expect(screen.queryByLabelText("Paints I own")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Your paints" })).toBeNull();
   });
 });
 

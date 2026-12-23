@@ -54,7 +54,7 @@ export function PaintSearchBox({
   };
 
   return (
-    <div className="relative flex-1">
+    <div className="relative min-w-0 flex-[1_0_100%] sm:flex-1">
       <input
         type="search"
         value={value}
@@ -85,7 +85,7 @@ export function PaintSearchBox({
             setActive(-1);
           }
         }}
-        placeholder="Search by name, brand, range or code…"
+        placeholder="Name, brand, range or code"
         aria-label="Search paints"
         role="combobox"
         // Matches when the listbox is actually in the DOM, including the "No
@@ -95,7 +95,7 @@ export function PaintSearchBox({
         aria-controls="paint-search-suggestions"
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `paint-suggestion-${active}` : undefined}
-        className="w-full rounded-lg border border-input bg-card px-4 py-2.5 pl-10 text-base shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+        className="h-9 w-full rounded-lg border border-input bg-card px-3 pl-9 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
       />
       <svg
         className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"

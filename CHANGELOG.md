@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-23
+
+A tidy-up of every page except the scheme designer, which had its own last time.
+Mostly it's less to read, and the thing you came for nearer the top.
+
+### Added
+
+- **Scheme thumbnails.** *My schemes* shows each scheme as a strip of its real
+  colours, so you can spot the one you want without reading the names. The first
+  three elements get most of the space and it stops at five, so a small accent
+  further down a long scheme won't show.
+- **Examples when you're signed out.** *My schemes* offers three example schemes
+  to open if you don't have an account.
+- **A colour wheel on the homepage**, beside the example schemes.
+
+### Changed
+
+- **Browsing starts with the paints.** The heading and introduction are gone,
+  the filters sit beside the results, and brand and colour are the two that start
+  open. What you've filtered by is listed once, above the paints, with **Clear
+  all** next to it. Cards no longer print the hex code; it's on the paint's page.
+- **A paint's page fits its details in one card**, and its colour code copies
+  with a click. Each alternative says how close it is in words, with the
+  colour-difference number beside it.
+- **The alternatives plot has less around it.** Switch between hue and saturation
+  directly underneath. The paint you last pointed at now stays put below the
+  plot, so you can add it to a list; before, it changed as you moved the mouse
+  towards it.
+- **My schemes is a compact list.** Rename, duplicate, share and delete are in
+  each scheme's **⋯** menu, one click further away than they were.
+- **My paints shows one list at a time.** Switch between **Owned** and
+  **Wishlist** at the top, with the count of each. Import and export moved into
+  the **⋯** menu.
+- **Add, move and remove buttons on paint cards appear when you point at a
+  card**, and always show on a touch screen. A paint you already own or have
+  wishlisted is always marked.
+- **Shared schemes lead with the colours.** The recipe cards pack together with
+  no gaps, and no longer list hex codes.
+- **"Wishlist" is the word everywhere**, where some buttons said "Want".
+- **A shorter homepage.** Search, an example scheme, sharing and your collection.
+  The Tone Pro announcement has gone, as has most of the description of what each
+  feature does, so search engines have less to go on there too.
+- **The menu marks the page you're on.** The GitHub link moved from the top of
+  the page to the bottom.
+
 ## [0.22.0] - 2026-12-23
 
 ### Added

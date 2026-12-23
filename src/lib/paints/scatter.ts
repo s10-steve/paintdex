@@ -560,12 +560,11 @@ export function layoutScatter(
  * Worded ends for the saturation axis. Index 0 is the low (left) end.
  *
  * There is deliberately no equivalent for the hue axis: "cooler / warmer" is false
- * in general — from red, +hue heads to yellow; from blue, to purple — so the plot
- * shows swatches of the extreme candidates instead, which is honest and instantly
- * read. The renderer only shows these words when a candidate really sits at that
+ * in general — from red, +hue heads to yellow; from blue, to purple — and the
+ * marks, drawn in their own colours, already show which way it goes. The renderer only shows these words when a candidate really sits at that
  * end, because the domain may have been padded to its floor.
  */
-export const CHROMA_ENDS: [string, string] = ["more muted", "more saturated"];
+export const CHROMA_ENDS: [string, string] = ["Muted", "Saturated"];
 
 /**
  * Worded ends for the lightness axis. Index 0 is the low (bottom) end.
@@ -575,7 +574,7 @@ export const CHROMA_ENDS: [string, string] = ["more muted", "more saturated"];
  * or lighter than the reference, because `fitAroundZero` pads both ends to the
  * floor and a padded bound can describe a range containing nothing.
  */
-export const LIGHTNESS_ENDS: [string, string] = ["darker", "lighter"];
+export const LIGHTNESS_ENDS: [string, string] = ["Darker", "Lighter"];
 
 /** Unit suffix for a tick value on the x axis. */
 export const axisUnit = (axis: ScatterAxis) => (axis === "hue" ? "°" : "");

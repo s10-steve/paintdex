@@ -115,10 +115,10 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   Insights.
 - `src/components/` — client components (`paints-browser`, `similar-colours`
   (the shell: filters + the List/Plot toggle), `similar-list` (the ΔE-ranked
-  cards), `similar-plot` (the hue/lightness plot — see "The alternatives plot"
+  cards; `match-card` is one of them, and the plot's detail panel), `similar-plot` (the hue/lightness plot — see "The alternatives plot"
   below), `paint-facets` (the facet sidebar both paint pages render),
-  `active-filters` (the removable chips summarising what's applied, rendered above
-  the facet groups on both pages — see "The applied-filter chips" below),
+  `active-filters` (the removable chips summarising what's applied, rendered once
+  above the results on both pages — see "The applied-filter chips" below),
   `alert-banner` (the app's one notice format — see "Notices" below),
   `paint-search-box` + `paint-suggestions` (the browse combobox and the
   autocomplete listbox the homepage search shares — they were two copies of the
@@ -126,11 +126,14 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `back-to-browse` (the paint page's "back" link, which carries the live filters),
   `scheme-visualiser`, `scheme-bars` (the shared bar visualisation + hover/
   tooltip, used by the editor and the read-only `scheme-view`), `site-header`,
-  `mobile-nav`, `profile-nav` (signed-in-only header links),
+  `mobile-nav`, `site-nav` (the header's links, and the one list both navs read),
+  `controls` and `reveal` (shared class strings: the control row above a list,
+  and actions that wait for hover or focus),
   `home-scheme-carousel` (the homepage's auto-rotating example schemes — renders
   the real `Bar`, not a mock), etc.), plus `auth/`
   (`auth-provider` with the `useAuth` hook + Google Identity Services init;
-  `sign-in-button`), `profile/` (`schemes-manager` for `/my-schemes`,
+  `sign-in-button`; `google-button`, Google's own button, which the signed-out
+  profile pages show too), `profile/` (`schemes-manager` for `/my-schemes`,
   `paints-manager` for `/my-paints`, and the shared `signed-in-gate`),
   `collection/` (`collection-provider`, the app-wide owned/wishlist state, and
   `collection-toggle`, the two add controls — see "My paints" below), and
@@ -358,13 +361,13 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
       put it into effect, not have lost it. So this carried-but-not-applied
       case depends on the session, where `q`/`family` depend on the page.
     - **Reads use the effective state; writes use the raw one.** Chips,
-      `Filters (N)`, Clear all, availability and the predicate all read
+      `Filters N`, Clear all, availability and the predicate all read
       `applied`; `commit`, the heal effect and `similarLinkQuery` read
       `filters`. Mixing them either strips `mine` from a signed-out URL or
       applies a filter nobody can see.
     - **Applied vs. shown are different gates.** Applied when `phase !== "off"`
       (so `loading` counts, and a signed-in arrival never flashes every paint);
-      the radio is rendered only when `enabled`. While `loading` the page shows
+      the control is rendered only when `enabled`. While `loading` the page shows
       its skeleton, never "No paints found"; on `failed` it says so with a
       retry.
     - **It takes `disc` out of effect**: your own discontinued paints are shown
@@ -377,7 +380,7 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
     - `matchesFacets` never learns what a collection is: it takes
       `inCollection`, a set from `paints/collection-filter.ts`, memoized on the
       provider map's identity (the `lab-index.ts` rule).
-    - Both pages' `Filters (N)` badge and Clear-all gate are now
+    - Both pages' `Filters N` badge and Clear-all gate are now
       `chips.length`, so the three can't disagree by construction.
   - **`family` is carried but not applied on `/paints/[id]`, deliberately.** Matches
     all cluster around the reference colour, so applying it would be a no-op most of
@@ -401,11 +404,12 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
     un-filtered client-side. That's why `hasSharedFacet` counts
     `includeDiscontinued` — but only when `true`, or every paint page would lose its
     instant first render.
-  - Both sidebar copies are in the DOM at once (the desktop one is `hidden
+  - Two sidebar copies can be in the DOM at once (the desktop one is `hidden
     md:block`, not unmounted), so anything with an `id` or a radio-group `name`
-    needs to differ per copy. `PaintFacets` is a component, so its own `useId`
-    handles the radios; the panel's "Minimum match" select is one JSX value
-    rendered twice, so it takes an explicit per-copy suffix instead.
+    needs to differ per copy. That's browse only, whose phone drawer mounts a
+    second one; the panel and `/my-paints` have one copy that their Filters
+    button shows in place. `PaintFacets` has no radios any more: its two
+    either/or choices are `Segmented` buttons.
   - Comma-joining is only safe because no brand or range name contains a comma —
     `test/filter-params.test.ts` has a drift guard that fails if one ever does.
   - Closed vocabularies are validated on read (`type` against `PAINT_TYPES`,
@@ -627,10 +631,11 @@ instruction ("airbrush over the upper 75%").
   mix-aware there needs `types.ts` to import `mix.ts`, which imports `types.ts`
   — and that cycle drags `@/lib/color` into `bars.ts`, `io.ts` and `presets.ts`,
   the last of which is under a standing "must not import" rule.
-- `schemes-manager`'s `deriveSwatches` is **deliberately not** mix-aware: it
-  reads raw `jsonb` for a six-swatch card strip, and the alternatives are
-  re-running `importSchemeObject` per row or duplicating the blend against an
-  untyped shape. The primary's hex is a fair stand-in at that size.
+- `/my-schemes`' thumbnails **are** mix-aware: `scheme/thumbnail.ts` draws from
+  the parsed document (`importSchemeObject` per row, memoized on the row's
+  data), through the same `barModel`/`rampGradient` as every bar. It shows the
+  first five painted elements and gives three-quarters of the width to the first
+  three, which are what people know a scheme by; every element made a barcode.
 - `MixComponent` has no id, so the list keys on the array index. Fine while it
   is append/remove only; if reordering is ever offered, give them ids **and**
   strip them in `toExportShape`, the way `SchemePaint.id` is stripped.
@@ -833,8 +838,8 @@ on at the origin. `src/lib/paints/scatter.ts` is the pure layout maths;
   `fitAroundZero` pads *both* ends to the floor when candidates are tightly
   clustered, so a padded bound can describe a range containing no candidates at
   all: three slightly-more-saturated paints give `x.min = -2.5` with nothing muted
-  anywhere. Hence the axis-end words gate on `lowEnd.ax < 0` / `highEnd.ax > 0`,
-  and the "all within N" caption uses `max(|ax|)`.
+  anywhere. Hence `ends` in `similar-plot`, which asks the points whether any is
+  darker, lighter, more muted or more saturated before naming that end.
 - **SVG for the chrome, HTML anchors for the marks.** An `<a>` inside `<svg>` is
   an `SVGAElement`, which gives up real focus rings, `border-radius` and Tailwind
   classes for nothing. `prefetch={false}` on those links is load-bearing: App
@@ -876,7 +881,7 @@ on at the origin. `src/lib/paints/scatter.ts` is the pure layout maths;
 
 `src/lib/paints/active-filters.ts` turns either page's param state into a flat
 list of removable chips, rendered by `components/active-filters.tsx` above the
-facet groups on both sidebars. They exist because filters persist and travel:
+results on both pages, with "Clear all" as the last item. They exist because filters persist and travel:
 you can arrive with four applied and no way to see them — several groups down a
 scrolling sidebar, or behind a closed drawer on a phone.
 
@@ -885,7 +890,7 @@ scrolling sidebar, or behind a closed drawer on a phone.
   already owns, so the URL stays the single source of truth and there's one write
   path to audit.
 - **What counts as a chip is what counts as a filter**, so the chips, the
-  `Filters (N)` badge and "Clear all" can't disagree: `sort` and `view` never
+  `Filters N` badge and "Clear all" can't disagree: `sort` and `view` never
   chip (presentation, and absent from the `*_CLEARABLE` lists), and neither does a
   default — `includeDiscontinued: false` or `minMatch === DEFAULT_MATCH` — or the
   summary would announce filters on an unfiltered page.
@@ -905,13 +910,10 @@ scrolling sidebar, or behind a closed drawer on a phone.
 - **One ordered pass, not a splice.** `families` is gated by a flag rather than
   spliced in at `brands.size`, which was correct only while brands happened to be
   emitted first.
-- **The mobile copy is suppressed while that page's drawer is open.** Both
-  drawers render a second copy of the sidebar. The panel's drawer is a plain
-  overlay (no `aria-modal`, no focus trap), so leaving the mobile row mounted
-  put two identical "Remove filter: X" buttons per chip in the tree and the Tab
-  order. Browse's drawer has since become a real modal (`useModalDialog`), but
-  keep its guard too: `aria-modal` isn't honoured by every screen reader.
-  Browse shipped without the guard once.
+- **There is one copy, above the results.** They used to be in the sidebar and
+  again above the grid on a phone, with a guard so the drawer didn't add a third
+  set of identical "Remove filter: X" buttons to the Tab order. Drawing them once
+  is what makes the guard unnecessary; don't put a copy back in the sidebar.
 
 ## Notices
 
@@ -1046,18 +1048,20 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   in this stack whose grid behaviour is an alias rather than the plain keyword —
   so they are the first thing to probe, via `[justify-self:end]
   [align-self:start]`.
-- **`similar-list` overlays too, but pads the name rather than the card.** It
-  first shipped with the toggle as a flex *sibling* of the anchor, which took its
-  ~64px plus the gap out of the card's own width — enough to wrap "Blood For The
-  Blood God" onto two lines and truncate its brand to "Cit…". Overlaid, only the
-  name pays: the toggle spans roughly y=8–40px inside a `p-3` card, so it covers
-  both lines of the `line-clamp-2` name and clears the `brand · range` row below
-  it. Hence `pr-16` on the name alone, and hence `similar-list` reading
-  `useCollection().enabled` — the padding has to be conditional or every
-  signed-out visitor pays for a control they can't see.
+- **`match-card` overlays too, and pads only the name.** As a flex *sibling* of
+  the anchor the toggle took ~64px out of the card's own width, enough to wrap
+  "Blood For The Blood God" and truncate its brand to "Cit…". The padding is only
+  for what's on screen at rest: one button when the paint is in a list, both
+  where nothing can hover, none when signed out.
+- **On cards the toggle waits for hover or focus (`reveal`), but state never
+  does.** A paint that's in a list always shows which one; only the offer to add
+  is hidden. Same rule as the visualiser's rows, and always shown on touch.
 - **The plot's marks get nothing; its detail panel gets the toggle.** Marks are
   24px and WCAG 2.5.8 spacing already caps how many fit. The panel is driven by
   hover, focus and touch alike, so it's reachable by every route the marks are.
+  Pointing at a mark makes it the active one, so the panel stays on it when the
+  pointer leaves the plot. Without that it reverted on the way to the toggle, and
+  a mouse could never add the paint it had just been looking at.
 - **In the search suggestions the toggle is pointer-only, and that is not an
   oversight.** Those rows are `role="option"` inside a combobox listbox: ARIA
   forbids focusable descendants *and* makes an option's children presentational,
@@ -1159,6 +1163,9 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   a wash. **Format is deliberately not matched** — owning the airbrush Macragge
   Blue means owning the colour — while "do I own this paint" still means this
   exact record, which is why pot and air versions are separate records.
+- **`/my-paints` shows one list at a time**, opening on Owned unless only the
+  wishlist has anything in it. Both counts are always on the switch, and include
+  the stranded ids below.
 - **`/my-paints` filters in local state, not the URL.** The URL-as-truth rule
   exists for shareability, and this page is `noindex` and per-user — a link to
   it means nothing to anyone else. It also hard-wires `includeDiscontinued: true`

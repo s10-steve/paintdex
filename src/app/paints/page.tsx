@@ -23,9 +23,7 @@ export const metadata: Metadata = {
 
 export default function PaintsPage() {
   const catalogue = getAllPaints();
-  const total = catalogue.length;
   const brands = getBrands();
-  const brandCount = brands.length;
 
   // The facet universe, computed at build time and handed to the client. Browse
   // used to derive these from the fetched index, which left the sidebar empty
@@ -47,13 +45,8 @@ export default function PaintsPage() {
           or the browser keeps two cache entries — and a credentialled request is
           the one that works behind Vercel's Deployment Protection. */}
       <link rel="preload" href={BROWSE_INDEX_URL} as="fetch" />
-      <div className="mx-auto max-w-6xl px-4 pt-6">
-        <h1 className="text-2xl font-bold tracking-tight">Compare paints</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {total.toLocaleString()} paints across {brandCount} brands — filter to
-          compare colours and find alternatives.
-        </p>
-      </div>
+      {/* The nav already says which page this is. */}
+      <h1 className="sr-only">Compare paints</h1>
       <Suspense>
         <PaintsBrowser
           brands={brands}

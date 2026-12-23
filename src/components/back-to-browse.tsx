@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { ChevronIcon } from "./scheme/icons";
 import { travelQuery } from "@/lib/paints/filter-params";
 
 /**
- * "← Back to all paints", carrying the paint page's current filters so the round
+ * The "‹ Paints" link back, carrying the paint page's current filters so the round
  * trip loses nothing.
  *
  * It needs no plumbing from the alternatives panel, because of an invariant the
@@ -59,9 +60,10 @@ export function BackToBrowse() {
           router.push(live);
         }
       }}
-      className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      className="mb-3 inline-flex min-h-6 items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground"
     >
-      ← Back to all paints
+      <ChevronIcon className="h-3.5 w-3.5 rotate-90" />
+      Paints
     </Link>
   );
 }

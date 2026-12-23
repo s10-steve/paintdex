@@ -9,6 +9,7 @@
  */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { PRIMARY_BUTTON } from "./controls";
 import { SchemeBars } from "./scheme-bars";
 import { RoleTag } from "./scheme/role-tag";
 import { useAuth } from "./auth/auth-provider";
@@ -29,19 +30,12 @@ export function SchemeView({
    */
   photoUrl?: string | null;
 }) {
-  const paintCount = scheme.elements.reduce((n, e) => n + e.paints.length, 0);
-
   return (
-    <div className="mx-auto max-w-[1420px] px-4 pb-16">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="truncate text-3xl font-bold tracking-tight sm:text-4xl">
-            {scheme.title || "Untitled scheme"}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {scheme.elements.length} elements · {paintCount} paints · shared from Paintdex
-          </p>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 pb-10">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="min-w-0 text-[28px] font-bold leading-tight tracking-tight [overflow-wrap:anywhere]">
+          {scheme.title || "Untitled scheme"}
+        </h1>
         <SaveCopyButton scheme={scheme} />
       </div>
 
@@ -86,35 +80,26 @@ export function SchemeView({
         </div>
       </div>
 
-      {/* Full recipe — the point of a shareable link. */}
+      {/* Full recipe — the point of a shareable link. Columns rather than a
+          grid: the cards run from one paint to a dozen, and grid rows would
+          leave each short one with a hole under it. */}
       {scheme.elements.length > 0 && (
-        <section className="mt-8" aria-label="Recipe">
-          <h2 className="mb-3 text-[15px] font-semibold tracking-tight">Recipe</h2>
-          <div className="grid gap-3.5 sm:grid-cols-2">
+        <section
+          aria-label="Recipe"
+          className="mt-4 gap-3.5 sm:columns-2 lg:columns-3"
+        >
             {scheme.elements.map((element) => (
               <div
                 key={element.id}
-                className="rounded-xl border border-border bg-card p-3 shadow-sm"
+                className="mb-3.5 break-inside-avoid rounded-xl border border-border bg-card p-3.5 shadow-sm"
               >
-                <div className="mb-2 flex items-center gap-2.5 border-b border-border pb-2">
-                  <span className="flex h-[22px] w-10 flex-none overflow-hidden rounded-md ring-1 ring-inset ring-black/10">
-                    {(element.paints.length ? element.paints.map(displayHex) : ["var(--muted)"]).map(
-                      (hex, i) => (
-                        <i key={i} className="flex-1" style={{ background: hex }} />
-                      ),
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight">
-                    {element.name}
-                  </span>
-                  <span className="flex-none text-xs tabular-nums text-muted-foreground">
-                    {element.paints.length}
-                  </span>
-                </div>
+                <h2 className="mb-2.5 text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
+                  {element.name}
+                </h2>
                 {element.paints.length === 0 ? (
-                  <p className="px-1 py-2 text-xs text-muted-foreground">No paints.</p>
+                  <p className="text-xs text-muted-foreground">No paints</p>
                 ) : (
-                  <ol className="flex flex-col gap-1.5">
+                  <ol className="flex flex-col gap-2.5">
                     {element.paints.map((paint) => {
                       const role = roleOf(paint);
                       const meta = paintMeta(
@@ -124,12 +109,12 @@ export function SchemeView({
                       const ratio = ratioLabel(paint);
                       const hex = displayHex(paint);
                       return (
-                        <li key={paint.id} className="flex items-start gap-2.5 px-1">
+                        <li key={paint.id} className="flex items-start gap-2.5">
                           <span
-                            className="mt-0.5 h-[26px] w-[26px] flex-none rounded-md ring-1 ring-inset ring-black/15"
+                            className="mt-0.5 h-7 w-7 flex-none rounded-[7px] ring-1 ring-inset ring-black/15"
                             style={{ background: hex }}
                           />
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[13.5px] font-medium">
                               <span className="min-w-0">{mixName(paint)}</span>
                               {ratio && (
@@ -137,14 +122,8 @@ export function SchemeView({
                                   {ratio}
                                 </span>
                               )}
-                              <RoleTag role={role} />
                             </div>
-                            <div className="text-[11.5px] text-muted-foreground">
-                              {meta}{" "}
-                              <span className="font-mono tabular-nums text-muted-foreground/80">
-                                {hex.toUpperCase()}
-                              </span>
-                            </div>
+                            <div className="text-xs text-muted-foreground">{meta}</div>
                             {paint.mix?.length ? (
                               <ul className="mt-1 space-y-0.5 border-l border-border pl-2">
                                 {components(paint).map((c, i) => (
@@ -172,6 +151,7 @@ export function SchemeView({
                               </p>
                             )}
                           </div>
+                          <RoleTag role={role} />
                         </li>
                       );
                     })}
@@ -179,7 +159,6 @@ export function SchemeView({
                 )}
               </div>
             ))}
-          </div>
         </section>
       )}
     </div>
@@ -200,8 +179,8 @@ function SaveCopyButton({ scheme }: { scheme: Scheme }) {
 
   if (!user) {
     return (
-      <span className="text-xs text-muted-foreground">
-        Sign in (top right) to save a copy to your account.
+      <span className="text-[13px] text-muted-foreground">
+        Sign in to save a copy
       </span>
     );
   }
@@ -227,7 +206,7 @@ function SaveCopyButton({ scheme }: { scheme: Scheme }) {
         type="button"
         onClick={() => void save()}
         disabled={state === "saving"}
-        className="flex-none rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+        className={PRIMARY_BUTTON}
       >
         {state === "saving" ? "Saving…" : "Save a copy"}
       </button>
