@@ -11,6 +11,7 @@ import {
 } from "@/lib/scheme/local-store";
 import { uid } from "@/lib/scheme/uid";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
+import type { WheelMode } from "@/lib/scheme/wheel";
 
 export { SCHEME_STORE_KEY };
 
@@ -25,6 +26,9 @@ export type LocalScheme = {
    */
   blend: boolean;
   setBlend: Dispatch<SetStateAction<boolean>>;
+  /** Which dots the colour wheel shows: a view preference, stored like `blend`. */
+  wheel: WheelMode;
+  setWheel: Dispatch<SetStateAction<WheelMode>>;
   /**
    * Which saved row this tab's document belongs to — **this tab's**, held in
    * memory. Owned by `useSchemeSync`, which is the only thing that sets it; it
@@ -46,7 +50,7 @@ export type LocalScheme = {
  *
  * The stored document is a **snapshot of this tab** for the next page load: it
  * is read once, at mount, and from then on this tab's own state is the truth.
- * The scheme, the view preference and the binding are written together, in one
+ * The scheme, the view preferences and the binding are written together, in one
  * effect, so the snapshot always describes one tab at one moment. Other tabs
  * write the same key; whichever wrote last is what a reload restores, which is
  * coherent either way — what can't happen is a scheme from one tab paired with
@@ -55,6 +59,7 @@ export type LocalScheme = {
 export function useLocalScheme(): LocalScheme {
   const [scheme, setScheme] = useState<Scheme>(() => emptyScheme());
   const [blend, setBlend] = useState(false);
+  const [wheel, setWheel] = useState<WheelMode>("elements");
   const [binding, setBinding] = useState<SchemeBinding | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -74,6 +79,7 @@ export function useLocalScheme(): LocalScheme {
         setScheme(restored);
       }
       if (typeof stored.blend === "boolean") setBlend(stored.blend);
+      if (stored.wheel) setWheel(stored.wheel);
       // Only alongside the scheme it describes: a binding without its document
       // would claim the blank seed was that row's content.
       if (stored.scheme) setBinding(stored.binding);
@@ -90,8 +96,8 @@ export function useLocalScheme(): LocalScheme {
   // whole snapshot — never a patch merged into whatever another tab left there.
   useEffect(() => {
     if (!mounted) return;
-    writeLocalDoc({ scheme, blend, binding });
-  }, [scheme, blend, binding, mounted]);
+    writeLocalDoc({ scheme, blend, wheel, binding });
+  }, [scheme, blend, wheel, binding, mounted]);
 
-  return { scheme, setScheme, blend, setBlend, binding, setBinding, mounted };
+  return { scheme, setScheme, blend, setBlend, wheel, setWheel, binding, setBinding, mounted };
 }

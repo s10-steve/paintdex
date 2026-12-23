@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * "Your paints for this scheme": which of the scheme's paints you own, which
- * are on your wishlist, which you'd need to buy — with "add all to wishlist" and,
- * for each one you haven't got, the closest paint you own.
+ * "Your paints": which of the scheme's paints you own, which are on your
+ * wishlist, which you'd need to buy — with "add to wishlist" and, for each one
+ * you haven't got, the closest paint you own.
  *
  * The rules live in `lib/scheme/shopping-list.ts`; this is presentation.
  *
@@ -13,15 +13,16 @@
  * - **It waits for both the collection and the catalogue.** With the catalogue
  *   still loading every paint would resolve to no id and land in "not in the
  *   catalogue", which is a wrong answer shown confidently.
- * - **Under the visualisation, collapsed by default** (a native `<details>`), so
- *   it costs one line and stays out of the editor, which is dense enough; the summary carries the counts, so the answer
- *   to "have I got everything?" is visible without opening it.
- * - **"Add all to wishlist" never demotes an owned paint**: it acts on the
+ * - **Under the visualisation, collapsed by default**, so it costs one line and
+ *   stays out of the editor, which is dense enough; the line carries the counts
+ *   and the bulk add, so "have I got everything?" and acting on the answer need
+ *   no opening. Not a `<details>`: a button can't go inside a `<summary>`.
+ * - **"Add n to wishlist" never demotes an owned paint**: it acts on the
  *   `needed` group, which by construction holds only paints in neither list,
  *   and the provider skips anything already at that status.
  */
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { makerLabel } from "@/lib/paints/maker-label";
 import type { BrowsePaint } from "@/lib/paints/types";
 import type { Scheme } from "@/lib/scheme/types";
@@ -35,6 +36,7 @@ import {
 import { useCollection } from "@/components/collection/collection-provider";
 import { CollectionToggle } from "@/components/collection/collection-toggle";
 import { MatchBadge } from "@/components/match-badge";
+import { ChevronIcon } from "./icons";
 
 export function ShoppingListCard({
   scheme,
@@ -47,6 +49,8 @@ export function ShoppingListCard({
 }) {
   const { enabled, phase, entries, setStatusMany } = useCollection();
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
 
   const hasPaints = scheme.elements.some((e) => e.paints.length > 0);
   const list = useMemo(
@@ -61,7 +65,7 @@ export function ShoppingListCard({
 
   if (!list) {
     return (
-      <div className="mt-4 rounded-md border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground">
+      <div className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-xs text-muted-foreground shadow-sm">
         {loadError
           ? "Couldn’t load the paint database, so this scheme can’t be checked against your paints."
           : phase === "failed"
@@ -95,33 +99,41 @@ export function ShoppingListCard({
     .join(" · ");
 
   return (
-    <details className="group mt-4 rounded-md border border-border bg-card">
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
-        <span
-          aria-hidden
-          className="text-xs text-muted-foreground transition-transform group-open:rotate-90"
+    <section
+      aria-label="Your paints for this scheme"
+      className="mt-4 rounded-xl border border-border bg-card shadow-sm"
+    >
+      <div className="flex items-center gap-3 px-4 py-3">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+          className="flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-md text-left text-[13.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          ▶
-        </span>
-        <span className="font-medium">Your paints for this scheme</span>
-        <span className="ml-auto text-xs text-muted-foreground">{summary}</span>
-      </summary>
-
-      <div className="space-y-4 border-t border-border px-3 pb-3 pt-3">
-        {needed.length > 0 ? (
-          <Group
-            title="To buy"
-            action={
-              <button
-                type="button"
-                onClick={() => void addAll()}
-                disabled={busy}
-                className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted disabled:opacity-50"
-              >
-                {busy ? "Adding…" : "Add all to wishlist"}
-              </button>
-            }
+          <span className={`text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}>
+            <ChevronIcon />
+          </span>
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
+            <span className="font-semibold">Your paints</span>
+            <span className="text-[13px] text-muted-foreground">{summary}</span>
+          </span>
+        </button>
+        {needed.length > 0 && (
+          <button
+            type="button"
+            onClick={() => void addAll()}
+            disabled={busy}
+            className="h-8 flex-none rounded-lg border border-border px-3 text-[13px] font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
+            {busy ? "Adding…" : `Add ${needed.length} to wishlist`}
+          </button>
+        )}
+      </div>
+
+      <div id={panelId} hidden={!open} className="space-y-4 border-t border-border p-4">
+        {needed.length > 0 ? (
+          <Group title="To buy">
             {needed.map((item) => (
               <PaintRow key={item.paintId} item={item} closest={item.closestOwned} />
             ))}
@@ -156,27 +168,14 @@ export function ShoppingListCard({
           <p className="text-xs text-muted-foreground">You own every paint in this scheme.</p>
         ) : null}
       </div>
-    </details>
+    </section>
   );
 }
 
-function Group({
-  title,
-  action,
-  children,
-}: {
-  title: string;
-  action?: React.ReactNode;
-  children: React.ReactNode;
-}) {
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title}>
-      <div className="mb-1.5 flex items-center gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          {title}
-        </h3>
-        {action ? <div className="ml-auto">{action}</div> : null}
-      </div>
+      <h3 className="mb-1.5 text-xs font-semibold text-muted-foreground">{title}</h3>
       <ul className="space-y-1.5">{children}</ul>
     </section>
   );

@@ -40,7 +40,8 @@ schemes, sync them across devices, and share them by link.
   preview every element's colours as aligned, optionally-blended vertical bars.
   Paints carry a role (base, layer, highlight, drybrush, wash, glaze,
   weathering), and the role sizes its band; each element's bar is sized by its
-  order — largest-area element first. A layer can be a **mix** ("1:1 Agrax
+  order — largest-area element first. Below them, a **colour wheel** shows where
+  the scheme's colours fall, by element or by individual paint. A layer can be a **mix** ("1:1 Agrax
   Earthshade + Lahmian Medium"), previewed as the blended colour, and can carry
   a short **note** ("airbrush over the upper 75%"). Search the database to add a
   paint or enter a custom name + hex. Schemes autosave in your browser and export/import as JSON
@@ -67,7 +68,7 @@ schemes, sync them across devices, and share them by link.
   Signed in, both the browse grid and every paint's alternatives can be
   narrowed to **only the paints you own** (or own plus wishlist), so "what do I
   already have that's close to this?" is one click. In the designer, **Your
-  paints for this scheme** checks a scheme against your collection: what you
+  paints** checks a scheme against your collection: what you
   own, what you'd need to buy (add them all to your wishlist in one go), and
   the closest colour you already own for each paint you haven't got.
 - **Shareable scheme links.** Publish any saved scheme to an unguessable
@@ -228,12 +229,14 @@ Still open:
       current "one static file, no backend" simplicity, so it wants measuring
       first. Per-page derived work is already memoized at module scope
       (`src/lib/paints/browse-index.ts`, `lab-index.ts`) — that part is done.
+- [x] See a scheme on a colour wheel — shipped in the visualiser, by element or
+      by paint.
 - [ ] Interactive colour wheel (à la
       [Canva's colour wheel](https://www.canva.com/colors/color-wheel/)) that
       suggests matching paints based on colours you pick. Would be useful if
       you're looking to design custom schemes with colours that work well
-      together. Could also be a different way to visualise colour schemes in
-      `/visualise`. The LCh helpers in `src/lib/color` (`labToLch`, `hueDelta`)
+      together. The visualiser's wheel (`src/lib/scheme/wheel.ts`) already has
+      the placement and the rim; what's missing is picking and suggesting. The LCh helpers in `src/lib/color` (`labToLch`, `hueDelta`)
       are the reusable part of the alternatives plot for this — but note the wheel
       wants *absolute* polar hue/chroma over the whole catalogue, not one paint's
       ΔE neighbourhood, so it needs its own scales rather than `scatter.ts`'s.
@@ -252,7 +255,7 @@ Still open:
       this?" is one click. Paint schemes suggesting from your collection is the
       next step (see below).
 - [x] Paint schemes can suggest paints from your collection — the designer's
-      **Your paints for this scheme** lists what you own, what's on your
+      **Your paints** card lists what you own, what's on your
       wishlist and what you'd need to buy, adds the lot to your wishlist in one
       go, and shows the closest colour you already own for each missing paint.
 - [ ] Swap a scheme paint for the closest one you own in one click, rather

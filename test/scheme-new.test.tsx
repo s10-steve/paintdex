@@ -17,7 +17,7 @@
  *   on one document rather than fighting over it.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, act, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import type { SchemeRow } from "@/lib/supabase/types";
 import type { Scheme } from "@/lib/scheme/types";
 import { toExportShape } from "@/lib/scheme/io";
@@ -189,7 +189,8 @@ describe("?new=1 while signed in", () => {
     await waitFor(() => expect(editorTitle()).toBe(""));
     expect(confirmSpy).not.toHaveBeenCalled();
     // …and the scheme they were on is still in the picker.
-    expect(screen.getByRole("option", { name: "Saved work" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Switch scheme" }));
+    expect(screen.getByRole("button", { name: "Saved work" })).toBeTruthy();
   });
 });
 

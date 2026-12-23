@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { ElementHandlers } from "@/components/scheme/element-card";
-import { moveItem } from "@/lib/scheme/bars";
+import { moveTo } from "@/lib/scheme/reorder";
 import { uid } from "@/lib/scheme/uid";
 import {
   MAX_MIX_COMPONENTS,
@@ -17,7 +17,8 @@ import {
 
 export type SchemeEditor = {
   setTitle: (title: string) => void;
-  addElement: () => void;
+  /** Returns the new element's id, so the caller can put focus in it. */
+  addElement: (name?: string) => string;
   /** The per-element callbacks, as the one object `ElementCard` takes. */
   elementHandlers: ElementHandlers;
 };
@@ -47,20 +48,20 @@ export function useSchemeEditor(
   const renameElement = (eid: string, name: string) => mutateElement(eid, (e) => ({ ...e, name }));
   const removeElement = (eid: string) =>
     setScheme((s) => ({ ...s, elements: s.elements.filter((e) => e.id !== eid) }));
-  const moveElement = (eid: string, dir: -1 | 1) =>
-    setScheme((s) => ({ ...s, elements: moveItem(s.elements, eid, dir) }));
-  const addElement = () =>
-    setScheme((s) => ({
-      ...s,
-      elements: [...s.elements, { id: uid(), name: "New element", paints: [] }],
-    }));
+  const moveElement = (eid: string, index: number) =>
+    setScheme((s) => ({ ...s, elements: moveTo(s.elements, eid, index) }));
+  const addElement = (name = "New element") => {
+    const id = uid();
+    setScheme((s) => ({ ...s, elements: [...s.elements, { id, name, paints: [] }] }));
+    return id;
+  };
 
   const addPaint = (eid: string, paint: Omit<SchemePaint, "id">) =>
     mutatePaints(eid, (paints) => [...paints, { ...paint, id: uid() }]);
   const removePaint = (eid: string, pid: string) =>
     mutatePaints(eid, (paints) => paints.filter((p) => p.id !== pid));
-  const movePaint = (eid: string, pid: string, dir: -1 | 1) =>
-    mutatePaints(eid, (paints) => moveItem(paints, pid, dir));
+  const movePaint = (eid: string, pid: string, index: number) =>
+    mutatePaints(eid, (paints) => moveTo(paints, pid, index));
   const setRole = (eid: string, pid: string, role: SchemeRole) =>
     mutatePaints(eid, (paints) => paints.map((p) => (p.id === pid ? { ...p, role } : p)));
 

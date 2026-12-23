@@ -2,8 +2,10 @@
  * The visualiser's `localStorage` document — one owner for the key, the shape,
  * and every read/write of it.
  *
- * The stored payload is `{ scheme, blend, binding }`. The **binding** is what
- * makes multi-device editing safe: it records which saved row the document came
+ * The stored payload is `{ scheme, blend, wheel, binding }`. `blend` and `wheel`
+ * are view preferences, kept here because they are never part of a scheme. The
+ * **binding** is what makes multi-device editing safe: it records which saved
+ * row the document came
  * from, so the app never has to *guess* that from the content.
  *
  * Guessing is what the three My-schemes bugs were. `planSignInScheme` matches by
@@ -37,6 +39,7 @@
  * degrades to "no document" / "no binding" rather than throwing into a render.
  */
 import { emptyScheme, type Scheme } from "./types";
+import type { WheelMode } from "./wheel";
 
 /** localStorage key holding the visualiser's working scheme. */
 export const SCHEME_STORE_KEY = "paintdex-scheme-v1";
@@ -70,6 +73,8 @@ export type LocalDoc = {
   /** Absent when nothing has been stored yet, or the payload was unreadable. */
   scheme?: Scheme;
   blend?: boolean;
+  /** Which dots the colour wheel shows. */
+  wheel?: WheelMode;
   binding: SchemeBinding | null;
 };
 
@@ -100,6 +105,8 @@ export function readLocalDoc(): LocalDoc {
     return {
       scheme: (parsed?.scheme as Scheme | undefined) ?? undefined,
       blend: typeof parsed?.blend === "boolean" ? parsed.blend : undefined,
+      wheel:
+        parsed?.wheel === "elements" || parsed?.wheel === "paints" ? parsed.wheel : undefined,
       binding: isBinding(parsed?.binding) ? parsed.binding : null,
     };
   } catch {
@@ -113,7 +120,12 @@ export function writeLocalDoc(doc: LocalDoc): void {
   try {
     localStorage.setItem(
       SCHEME_STORE_KEY,
-      JSON.stringify({ scheme: doc.scheme, blend: doc.blend, binding: doc.binding }),
+      JSON.stringify({
+        scheme: doc.scheme,
+        blend: doc.blend,
+        wheel: doc.wheel,
+        binding: doc.binding,
+      }),
     );
   } catch {
     /* quota / private mode — non-fatal */
@@ -132,12 +144,12 @@ export function writeLocalDoc(doc: LocalDoc): void {
 export function clearBoundScheme(id: string): void {
   const doc = readLocalDoc();
   if (doc.binding?.id !== id) return;
-  writeLocalDoc({ scheme: emptyScheme(), blend: doc.blend, binding: null });
+  writeLocalDoc({ ...doc, scheme: emptyScheme(), binding: null });
 }
 
 /**
  * Blank an unreadable document: drop the scheme **and** the binding, keeping
- * only the view preference.
+ * only the view preferences.
  *
  * The unconditional sibling of `clearBoundScheme`, for the case where the stored
  * scheme won't parse so there is no way to know which row it claimed to be. The
@@ -146,5 +158,5 @@ export function clearBoundScheme(id: string): void {
  * present that blank as row X's latest content and flush it over the real one.
  */
 export function clearStoredScheme(): void {
-  writeLocalDoc({ scheme: emptyScheme(), blend: readLocalDoc().blend, binding: null });
+  writeLocalDoc({ ...readLocalDoc(), scheme: emptyScheme(), binding: null });
 }

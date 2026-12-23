@@ -14,7 +14,7 @@
  * - signing out drops the server state and leaves the localStorage path intact.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, act, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import type { SchemeRow } from "@/lib/supabase/types";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
 import { toExportShape } from "@/lib/scheme/io";
@@ -178,6 +178,31 @@ function otherTabWrites(value: string) {
   window.dispatchEvent(new StorageEvent("storage", { key: STORE, newValue: value }));
 }
 
+const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+
+/** Pick a saved scheme (by row title) from the switcher beside the name. */
+async function pickScheme(title: string | RegExp) {
+  await act(async () => press("Switch scheme"));
+  await act(async () => {
+    fireEvent.click(within(screen.getByRole("list", { name: "My schemes" })).getByText(title));
+  });
+}
+
+/** Open Share and use one of its items. */
+async function share(item: string) {
+  await act(async () => press("Share"));
+  await act(async () => press(item));
+}
+
+/** "New scheme": in the switcher with an account, in "More actions" without. */
+async function newScheme() {
+  const menu = screen.queryByRole("button", { name: "Switch scheme" })
+    ? "Switch scheme"
+    : "More actions";
+  await act(async () => press(menu));
+  await act(async () => press("New scheme"));
+}
+
 const storedBinding = () => JSON.parse(localStorage.getItem(STORE) ?? "{}").binding ?? null;
 
 beforeEach(() => {
@@ -310,17 +335,15 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
    * screen with no keyboard route to it.
    */
   it("hides the notice while the share-image studio is open, and brings it back", async () => {
-    // A survivor, so the editor holds a scheme with elements — "Create shareable
-    // image" is disabled for an empty one.
+    // A survivor, so the editor holds a scheme with elements — "Share" is
+    // disabled for an empty one.
     seedBound(scheme("Deleted on the phone"), "row-1");
     await renderSignedIn([
       row("row-2", "Still here", scheme("Still here"), "2026-01-04T00:00:00.000Z"),
     ]);
     await waitFor(() => expect(screen.getByRole("status")).toBeTruthy());
 
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Create shareable image" }));
-    });
+    await share("Create image");
     expect(screen.getByRole("dialog")).toBeTruthy();
     expect(screen.queryByRole("status")).toBeNull();
 
@@ -338,15 +361,13 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
    * overwrites with "Saving…". It goes to `notice` now, which stays until read.
    */
   describe("a publish that finds no row of ours", () => {
-    /** Seed a saved, unpublished scheme and click "Create shareable link". */
+    /** Seed a saved, unpublished scheme and click "Create public link". */
     async function tryPublish() {
       const doc = scheme("Shared");
       seedBound(doc, "row-1");
       await renderSignedIn([row("row-1", "Shared", doc, "2026-01-04T00:00:00.000Z")]);
       await waitFor(() => expect(editorTitle()).toBe("Shared"));
-      await act(async () => {
-        fireEvent.click(screen.getByRole("button", { name: "Create shareable link" }));
-      });
+      await share("Create public link");
     }
 
     it("says it may have been deleted elsewhere", async () => {
@@ -562,9 +583,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     });
 
     // Switch schemes while that write is still out.
-    await act(async () => {
-      fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
-    });
+    await pickScheme("Second");
     await waitFor(() => expect(editorTitle()).toBe("Second"));
 
     await act(async () => {
@@ -634,9 +653,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     });
 
     publishScheme.mockResolvedValue("shared-a1b2c3d4e5");
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Create shareable link" }));
-    });
+    await share("Create public link");
     await waitFor(() => expect(screen.getByRole("button", { name: "Copy link" })).toBeTruthy());
 
     // The refetch comes back holding the row as it was before the publish.
@@ -645,14 +662,10 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
     });
 
     // Still published, so the link the user just copied is still the live one,
-    // and the publish control stays disabled — which is what stops a second
+    // and there is no publish control on screen — which is what stops a second
     // click minting a second slug over the top of it.
     expect(screen.getByRole("button", { name: "Copy link" })).toBeTruthy();
-    const publishButton = screen.getByRole("button", { name: "Create shareable link" });
-    expect((publishButton as HTMLButtonElement).disabled).toBe(true);
-    await act(async () => {
-      fireEvent.click(publishButton);
-    });
+    expect(screen.queryByRole("button", { name: "Create public link" })).toBeNull();
     expect(publishScheme).toHaveBeenCalledTimes(1);
   });
 
@@ -852,9 +865,7 @@ describe("SchemeVisualiser whole-document replacement", () => {
     await renderSignedIn([activeRow()]);
     await waitFor(() => expect(editorTitle()).toBe("Saved work"));
 
-    await act(async () => {
-      fireEvent.click(screen.getByText("Reset"));
-    });
+    await newScheme();
 
     await waitFor(() => expect(createScheme).toHaveBeenCalledTimes(1));
     await act(async () => {
@@ -870,9 +881,7 @@ describe("SchemeVisualiser whole-document replacement", () => {
     await renderSignedIn([activeRow()]);
     await waitFor(() => expect(editorTitle()).toBe("Saved work"));
 
-    await act(async () => {
-      fireEvent.click(screen.getByText("Reset"));
-    });
+    await newScheme();
 
     expect(confirmSpy).not.toHaveBeenCalled();
     confirmSpy.mockRestore();
@@ -884,9 +893,7 @@ describe("SchemeVisualiser whole-document replacement", () => {
     render(<SchemeVisualiser />);
     await waitFor(() => expect(editorTitle()).toBe("Only copy"));
 
-    await act(async () => {
-      fireEvent.click(screen.getByText("Reset"));
-    });
+    await newScheme();
 
     expect(confirmSpy).toHaveBeenCalled();
     // Declined, so nothing was destroyed.
@@ -959,9 +966,7 @@ describe("SchemeVisualiser binding after a stale save", () => {
       vi.advanceTimersByTime(2000);
     });
 
-    await act(async () => {
-      fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
-    });
+    await pickScheme("Second");
     await waitFor(() => expect(editorTitle()).toBe("Second"));
 
     await act(async () => {
@@ -998,9 +1003,7 @@ describe("SchemeVisualiser scheme limit", () => {
       row("row-1", "Existing", scheme("Existing"), "2026-01-04T00:00:00.000Z"),
     ]);
 
-    await act(async () => {
-      fireEvent.click(screen.getByText("New"));
-    });
+    await newScheme();
 
     await waitFor(() => expect(screen.getByRole("status")).toBeTruthy());
     expect(screen.getByRole("status").textContent).toMatch(/maximum number of saved schemes/i);
@@ -1013,7 +1016,8 @@ describe("SchemeVisualiser scheme limit", () => {
       row("row-1", "Existing", scheme("Existing"), "2026-01-04T00:00:00.000Z"),
     ]);
 
-    const button = screen.getByText("New");
+    await act(async () => press("Switch scheme"));
+    const button = screen.getByRole("button", { name: "New scheme" });
     await act(async () => {
       fireEvent.click(button);
       fireEvent.click(button);
@@ -1227,17 +1231,13 @@ describe("SchemeVisualiser across tabs and devices", () => {
     it("asks before switching away, and stays put if told no", async () => {
       await renderConflicted();
       const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
-      await act(async () => {
-        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
-      });
+      await pickScheme("Raptors");
       expect(confirm).toHaveBeenCalledTimes(1);
       expect(editorTitle()).toBe("Death Guard");
       expect(screen.getByRole("alert")).toBeTruthy();
 
       confirm.mockReturnValue(true);
-      await act(async () => {
-        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: "row-2" } });
-      });
+      await pickScheme("Raptors");
       await waitFor(() => expect(editorTitle()).toBe("Raptors"));
       expect(screen.queryByRole("alert")).toBeNull();
       expect(updateScheme).not.toHaveBeenCalled();
@@ -1312,14 +1312,9 @@ describe("SchemeVisualiser across tabs and devices", () => {
     });
     expect(updateScheme).toHaveBeenCalledTimes(1);
 
-    const picker = screen.getByLabelText("My schemes");
-    await act(async () => {
-      fireEvent.change(picker, { target: { value: "row-2" } });
-    });
+    await pickScheme("Raptors");
     await waitFor(() => expect(editorTitle()).toBe("Raptors"));
-    await act(async () => {
-      fireEvent.change(picker, { target: { value: "row-1" } });
-    });
+    await pickScheme("Death Guard (saved)");
     await waitFor(() => expect(editorTitle()).toBe("Death Guard (saved)"));
 
     // And it is reopened *as* version 2, so the next save is based on it rather
@@ -1335,10 +1330,9 @@ describe("SchemeVisualiser across tabs and devices", () => {
 
   describe("saves that are still out", () => {
     type Landed = { matched: true; version: number };
-    const pick = (id: string) =>
-      act(async () => {
-        fireEvent.change(screen.getByLabelText("My schemes"), { target: { value: id } });
-      });
+    // Row 1 is renamed as these go, so it's found as the one that isn't row 2.
+    const pick = (id: "row-1" | "row-2") =>
+      pickScheme(id === "row-2" ? "Raptors" : /^(Death Guard 30k|Edited)$/);
     const rename = (value: string) =>
       act(async () => {
         fireEvent.change(screen.getByLabelText("Scheme name"), { target: { value } });
@@ -1482,5 +1476,69 @@ describe("SchemeVisualiser across tabs and devices", () => {
       expect(updateScheme.mock.calls[0]?.[3]).toBe(2);
       expect(screen.queryByRole("alert")).toBeNull();
     });
+  });
+});
+
+/** An empty scheme: name a first element, or open an example. */
+describe("SchemeVisualiser starter", () => {
+  const example = () => screen.findByRole("button", { name: "Ultramarines" });
+
+  it("adds the first element by name and goes straight to its paints", async () => {
+    render(<SchemeVisualiser />);
+    fireEvent.change(await screen.findByLabelText("First element"), { target: { value: "Robes" } });
+    press("Add");
+    expect(screen.getByLabelText("Element name")).toHaveProperty("value", "Robes");
+    expect(document.activeElement).toBe(
+      screen.getByRole("combobox", { name: "Search paints to add" }),
+    );
+    expect(screen.queryByLabelText("First element")).toBeNull();
+  });
+
+  it("opens an example without asking when there is nothing to lose", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(<SchemeVisualiser />);
+    fireEvent.click(await example());
+    expect(editorTitle()).toBe("Ultramarines");
+    expect(confirmSpy).not.toHaveBeenCalled();
+    confirmSpy.mockRestore();
+  });
+
+  it("asks a signed-out user before an example replaces a scheme they named", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    seedLocal({ title: "Just a name so far", elements: [] });
+    render(<SchemeVisualiser />);
+    fireEvent.click(await example());
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(editorTitle()).toBe("Just a name so far");
+    confirmSpy.mockRestore();
+  });
+
+  it("saves an example as a new row when the saved scheme it's opened from has a name", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const named = { title: "Mine", elements: [] };
+    seedBound(named, "row-1");
+    await renderSignedIn([row("row-1", "Mine", named, "2026-01-04T00:00:00.000Z")]);
+    await act(async () => {
+      fireEvent.click(await example());
+    });
+    await waitFor(() => expect(createScheme).toHaveBeenCalledTimes(1));
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    for (const call of updateScheme.mock.calls) expect(call[0]).not.toBe("row-1");
+  });
+});
+
+describe("SchemeVisualiser element order", () => {
+  it("reorders elements from their handles", async () => {
+    const one = scheme("Two parts", "Armour").elements[0];
+    seedLocal({ title: "Two parts", elements: [one, { ...one, id: "e2", name: "Robes" }] });
+    render(<SchemeVisualiser />);
+    fireEvent.keyDown(await screen.findByRole("button", { name: "Reorder Robes, 2 of 2" }), {
+      key: "ArrowUp",
+    });
+    const names = screen.getAllByLabelText("Element name").map((e) => (e as HTMLInputElement).value);
+    expect(names).toEqual(["Robes", "Armour"]);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Reorder Robes, 1 of 2" }));
   });
 });

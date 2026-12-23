@@ -15,7 +15,7 @@
  *   edits made since.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, act, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import type { SchemeRow } from "@/lib/supabase/types";
 import type { Scheme } from "@/lib/scheme/types";
 import { toExportShape } from "@/lib/scheme/io";
@@ -254,7 +254,8 @@ describe("?preset= while signed in", () => {
     await waitFor(() => expect(editorTitle()).toBe(PRESET.title));
     expect(confirmSpy).not.toHaveBeenCalled();
     // The scheme they were on is still there, still selectable.
-    expect(screen.getByRole("option", { name: "Mine" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Switch scheme" }));
+    expect(screen.getByRole("button", { name: "Mine" })).toBeTruthy();
   });
 
   it("saves the example as a new scheme and never overwrites a saved one", async () => {

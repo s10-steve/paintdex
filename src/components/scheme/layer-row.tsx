@@ -1,14 +1,17 @@
 "use client";
 
-import { useRef, useState, type FocusEvent } from "react";
+import { useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import type { DragHandleProps } from "@/hooks/use-drag-reorder";
 import type { BrowsePaint } from "@/lib/paints/types";
 import { cataloguePaintId, paintCode } from "@/lib/paints/catalogue-match";
+import { makerLabel } from "@/lib/paints/maker-label";
 import { components, displayHex, hasMix, mixName, ratioLabel } from "@/lib/scheme/mix";
 import {
   MAX_MIX_COMPONENTS,
   MAX_NOTE,
   ROLES,
   ROLE_KEYS,
+  isCustomColour,
   paintMeta,
   roleOf,
   type MixComponent,
@@ -18,7 +21,7 @@ import {
 import type { HoverHandlers } from "../scheme-bars";
 import { AddPaint } from "./add-paint";
 import { IconBtn } from "./icon-btn";
-import { RoleTag } from "./role-tag";
+import { ChevronIcon, GripIcon } from "./icons";
 import { CollectionToggle } from "../collection/collection-toggle";
 
 /**
@@ -60,15 +63,21 @@ function PaintToggle({
   if (!id) return null;
   // `sm` throughout the visualiser: rows are dense, and a mixed entry carries
   // one of these per ingredient. 24px is the WCAG 2.5.8 floor, not a preference.
-  return <CollectionToggle paintId={id} paintName={paint.name} size="sm" />;
+  return <CollectionToggle paintId={id} paintName={paint.name} size="sm" plain />;
 }
 
 /**
- * One paint within an element: swatch, name/meta, role, row actions — and, when
- * the entry is a mix, the ingredient list with its parts ratio.
+ * One paint within an element, on two lines: name, owned/wanted and role, then
+ * maker and row actions. A mix adds its ingredient list with the parts ratio.
+ *
+ * The role is one control: the pill *is* the select. It used to be a tag beside
+ * the name and a select under it, saying the same word twice on every row.
+ *
+ * The actions stay hidden until the row is hovered or has focus, and are always
+ * there where nothing can hover. They keep their space, so nothing moves.
  *
  * The swatch shows `displayHex`, the blended colour, rather than being sliced
- * into per-component slivers: 26px across three paints is unreadable, and it
+ * into per-component slivers: 28px across three paints is unreadable, and it
  * would contradict the single colour the bar shows for the same entry.
  */
 export function LayerRow({
@@ -79,7 +88,9 @@ export function LayerRow({
   hover,
   dbPaints,
   loadError,
-  onMove,
+  handle,
+  dragging,
+  style,
   onRemove,
   onSetRole,
   onSetParts,
@@ -95,7 +106,11 @@ export function LayerRow({
   hover: HoverHandlers;
   dbPaints: BrowsePaint[] | null;
   loadError: boolean;
-  onMove: (dir: -1 | 1) => void;
+  /** Makes the swatch the handle the row is dragged by. */
+  handle: DragHandleProps;
+  dragging: boolean;
+  /** Where a drag in progress has put this row. */
+  style?: CSSProperties;
   onRemove: () => void;
   onSetRole: (role: SchemeRole) => void;
   /** Slot 0 is the primary paint; slot `i + 1` is its `mix[i]`. */
@@ -106,6 +121,8 @@ export function LayerRow({
   onSetNote: (note: string) => void;
 }) {
   const [mixOpen, setMixOpen] = useState(false);
+  /** The ingredient list, which starts closed: the row names the mix already. */
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
   const noteBtnRef = useRef<HTMLButtonElement>(null);
   const mixBtnRef = useRef<HTMLButtonElement>(null);
@@ -113,8 +130,7 @@ export function LayerRow({
 
   const role = roleOf(paint);
   const mixed = hasMix(paint);
-  // A mix shows each code on its ingredient line instead, like the toggles.
-  const meta = paintMeta({ ...paint, code: mixed ? undefined : paintCode(paint, dbPaints) });
+  const meta = paintMeta({ ...paint, code: paintCode(paint, dbPaints) });
   const ratio = ratioLabel(paint);
   const hex = displayHex(paint);
   const showCustom = paint.custom && paint.brand && paint.brand !== "custom";
@@ -122,47 +138,142 @@ export function LayerRow({
   const showNote = noteOpen || Boolean(paint.note);
   return (
     <li
-      className={`group grid grid-cols-[auto_1fr_auto] items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors ${hot ? "bg-muted" : "hover:bg-muted"}`}
+      className={`group grid grid-cols-[42px_minmax(0,1fr)_auto] gap-x-2.5 rounded-lg py-1.5 pl-0.5 pr-2 transition-colors ${
+        dragging ? "relative z-10 bg-muted shadow-lg" : hot ? "bg-muted" : "hover:bg-muted"
+      }`}
+      style={style}
       onPointerEnter={() => hover.mark(paint.id)}
       onPointerLeave={hover.unmark}
     >
-      <span
-        className="mt-0.5 h-[26px] w-[26px] flex-none rounded-md ring-1 ring-inset ring-black/15"
-        style={{ background: hex }}
-      />
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-medium">
-          <span className="min-w-0 truncate">{mixName(paint)}</span>
-          {ratio && (
-            <span className="flex-none rounded bg-muted-foreground/15 px-1 font-mono text-[10px] tabular-nums text-muted-foreground">
-              {ratio}
-            </span>
-          )}
-          <RoleTag role={role} />
-        </div>
-        <div className="truncate text-[11.5px] text-muted-foreground">
-          {meta}
-          {mixed && <span className="text-muted-foreground/70"> · blend</span>}
-          {showCustom && <span className="text-muted-foreground/70"> · custom</span>}
-        </div>
+      {/* `touch-none` is what lets a finger drag from here; anywhere else on
+          the row still scrolls the page. */}
+      <button
+        type="button"
+        {...handle}
+        disabled={count < 2}
+        aria-label={`Reorder ${paint.name}, ${index + 1} of ${count}`}
+        title="Drag to reorder"
+        className={`row-span-2 mt-1.5 flex h-8 touch-none select-none items-center gap-0.5 self-start rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default ${
+          dragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+      >
+        <span className={`text-muted-foreground ${count < 2 ? "invisible" : ""}`}>
+          <GripIcon />
+        </span>
+        <span
+          className="h-7 w-7 flex-none rounded-md ring-1 ring-inset ring-black/15"
+          style={{ background: hex }}
+        />
+      </button>
+      <div className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-medium">
+        <span className="min-w-0 truncate" title={mixName(paint)}>
+          {mixName(paint)}
+        </span>
+        {ratio && (
+          <span className="flex-none rounded bg-muted-foreground/15 px-1 font-mono text-[10px] tabular-nums text-muted-foreground">
+            {ratio}
+          </span>
+        )}
+      </div>
+      <div className="flex items-center justify-end gap-1.5">
+        {/* A mixed entry has none here: each of its ingredients carries its
+            own, in the list below, and `components()` includes the primary, so
+            one here would offer the primary a second time. Never among the
+            actions either: those hide until hover, and a hidden ✓ would hide
+            whether you already own the paint. */}
+        {mixed ? null : <PaintToggle paint={paint} dbPaints={dbPaints} />}
+        <span
+          className="sv-role-select relative inline-flex w-[102px] rounded-full"
+          style={{ ["--role-c" as string]: role.cssVar } as CSSProperties}
+        >
+          <select
+            value={paint.role}
+            onChange={(e) => onSetRole(e.target.value as SchemeRole)}
+            aria-label={`Role of ${paint.name}`}
+            className="h-6 w-full appearance-none rounded-full bg-transparent pl-2.5 pr-6 text-[11.5px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {ROLE_KEYS.map((k) => (
+              <option key={k} value={k}>
+                {ROLES[k].label}
+              </option>
+            ))}
+          </select>
+          <span className="pointer-events-none absolute right-2 top-1.5">
+            <ChevronIcon className="h-3 w-3" />
+          </span>
+        </span>
+      </div>
 
+      <div className="col-start-2 min-w-0 self-center truncate text-xs text-muted-foreground">
+        {/* A mix's makers are on its ingredient lines; one here would only be
+            the first paint's. */}
         {mixed && (
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((v) => !v)}
+            aria-expanded={detailsOpen}
+            aria-label={`${components(paint).length} paints in the ${paint.name} mix`}
+            className="-ml-1 flex h-6 items-center gap-1 rounded-md px-1 hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {components(paint).length} paints
+            <span className={`transition-transform ${detailsOpen ? "" : "-rotate-90"}`}>
+              <ChevronIcon className="h-3 w-3" />
+            </span>
+          </button>
+        )}
+        {!mixed && meta}
+        {!mixed && showCustom && " · custom"}
+      </div>
+      <div className="flex items-center justify-end opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+        {mixFull ? (
+          <span className="px-1.5 text-xs text-muted-foreground">Mix full</span>
+        ) : (
+          <button
+            ref={mixBtnRef}
+            onClick={() => setMixOpen((v) => !v)}
+            aria-expanded={mixOpen}
+            aria-label={`Mix a paint into ${paint.name}`}
+            title="Mix in another paint"
+            className="h-6 rounded-md px-1.5 text-xs text-muted-foreground hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Mix
+          </button>
+        )}
+        <button
+          ref={noteBtnRef}
+          onClick={() => setNoteOpen((v) => !v)}
+          aria-expanded={noteOpen}
+          aria-label={`Note on ${paint.name}: ${paint.note ? "edit" : "add"}`}
+          title={paint.note ? "Edit the note" : "Add a note"}
+          className="h-6 rounded-md px-1.5 text-xs text-muted-foreground hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Note
+        </button>
+        <IconBtn label="Remove paint" danger onClick={onRemove}>
+          ✕
+        </IconBtn>
+      </div>
+
+      <div className="col-span-2 col-start-2 min-w-0 empty:hidden">
+        {mixed && detailsOpen && (
           <ul className="mt-1 space-y-1 border-l border-border pl-2">
             {components(paint).map((c, slot) => {
-              const code = paintCode(c, dbPaints);
+              const maker = isCustomColour(c)
+                ? "Custom colour"
+                : makerLabel({ brand: c.brand, code: paintCode(c, dbPaints) });
               return (
                 <li key={slot} className="flex items-center gap-1.5 text-[11.5px]">
                   <span
                     className={`h-3.5 w-3.5 flex-none rounded-sm ring-1 ring-inset ring-black/15 ${c.medium ? "opacity-40" : ""}`}
                     style={{ background: c.hex }}
                   />
-                  {/* The code goes under the name: beside it, the parts input and
+                  {/* The maker goes under the name: beside it, the parts input and
                       toggles leave no room for both. */}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{c.name}</span>
-                    {code && (
-                      <span className="block truncate text-[10.5px] text-muted-foreground">{code}</span>
-                    )}
+                    <span className="block truncate text-[10.5px] text-muted-foreground">
+                      {maker}
+                    </span>
                   </span>
                   <input
                     type="number"
@@ -212,47 +323,10 @@ export function LayerRow({
           </ul>
         )}
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-2">
-          <select
-            value={paint.role}
-            onChange={(e) => onSetRole(e.target.value as SchemeRole)}
-            aria-label="Layer role"
-            className="rounded-md border border-input bg-muted px-1 py-0.5 text-[11px] text-muted-foreground"
-          >
-            {ROLE_KEYS.map((k) => (
-              <option key={k} value={k}>
-                {ROLES[k].label}
-              </option>
-            ))}
-          </select>
-          {mixFull ? (
-            <span className="text-[11px] text-muted-foreground/70">Mix full</span>
-          ) : (
-            <button
-              ref={mixBtnRef}
-              onClick={() => setMixOpen((v) => !v)}
-              aria-expanded={mixOpen}
-              aria-label={`Add a paint to the ${paint.name} mix`}
-              className="text-[11.5px] font-semibold text-accent-foreground hover:underline"
-            >
-              + Mix
-            </button>
-          )}
-          <button
-            ref={noteBtnRef}
-            onClick={() => setNoteOpen((v) => !v)}
-            aria-expanded={showNote}
-            aria-label={`${paint.note ? "Edit" : "Add"} a note for ${paint.name}`}
-            className="text-[11.5px] font-semibold text-accent-foreground hover:underline"
-          >
-            {paint.note ? "Note" : "+ Note"}
-          </button>
-        </div>
-
         {mixOpen && !mixFull && (
           // Wrapping div rather than a prop on `AddPaint`: focusout bubbles, so
           // this catches focus leaving *any* of the picker's parts — the search
-          // box, the "+ Custom" toggle, the custom-colour panel — while moving
+          // box, the "Custom" toggle, the custom-colour panel — while moving
           // between them keeps it open.
           <div
             ref={mixBoxRef}
@@ -278,6 +352,8 @@ export function LayerRow({
                   ...(p.custom ? { custom: true as const } : {}),
                 });
                 setMixOpen(false);
+                // Setting its ratio is what comes next.
+                setDetailsOpen(true);
               }}
             />
           </div>
@@ -302,33 +378,6 @@ export function LayerRow({
           ) : (
             <p className="mt-0.5 text-[11.5px] italic text-muted-foreground">{paint.note}</p>
           ))}
-      </div>
-      {/* The third column holds both, so a mixed row costs no empty grid track
-          — a fourth `auto` column would collapse to zero width but still pay
-          its gap on both sides. */}
-      <div className="flex flex-none items-start gap-1.5">
-        {/* A mixed entry has none here: each of its ingredients carries its
-            own, up in the list above, and `components()` includes the primary
-            — so one here would offer the primary a second time. */}
-        {mixed ? null : <PaintToggle paint={paint} dbPaints={dbPaints} />}
-        {/* Deliberately a sibling of the toggle, not inside this cluster: it
-            fades to 40% until hover, which is right for actions and wrong for
-            state — a faded ✓ would hide whether you already own the paint. */}
-        <div className="flex gap-0.5 opacity-40 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-          <IconBtn label="Move up (towards base)" disabled={index === 0} onClick={() => onMove(-1)}>
-            ↑
-          </IconBtn>
-          <IconBtn
-            label="Move down (towards highlight)"
-            disabled={index === count - 1}
-            onClick={() => onMove(1)}
-          >
-            ↓
-          </IconBtn>
-          <IconBtn label="Remove paint" danger onClick={onRemove}>
-            ✕
-          </IconBtn>
-        </div>
       </div>
     </li>
   );

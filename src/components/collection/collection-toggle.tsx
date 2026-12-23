@@ -95,12 +95,18 @@ export function CollectionToggle({
   paintName,
   interactive = "focusable",
   size = "md",
+  plain = false,
 }: {
   paintId: string;
   /** Included in the accessible name, so a screen reader hears which paint. */
   paintName?: string;
   interactive?: ToggleInteraction;
   size?: ToggleSize;
+  /**
+   * No chip behind the pair. The chip is there to lift it off a swatch; in a
+   * layer row it sits on the card, where it was one more box in a dense line.
+   */
+  plain?: boolean;
 }) {
   const { enabled } = useCollection();
   const { status, press } = useToggleHandlers(paintId);
@@ -111,7 +117,11 @@ export function CollectionToggle({
 
   return (
     <span
-      className="flex gap-1 rounded-md bg-card/90 p-0.5 shadow-sm ring-1 ring-border backdrop-blur-sm"
+      className={
+        plain
+          ? "flex"
+          : "flex gap-1 rounded-md bg-card/90 p-0.5 shadow-sm ring-1 ring-border backdrop-blur-sm"
+      }
       aria-hidden={pointerOnly || undefined}
     >
       {(Object.keys(LISTS) as PaintStatus[]).map((list) => {
@@ -140,8 +150,10 @@ export function CollectionToggle({
             {...(pointerOnly ? { onMouseDown: act } : { onClick: act })}
             className={`flex ${SIZES[size]} items-center justify-center rounded font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                ? plain
+                  ? "bg-primary/15 text-primary"
+                  : "bg-primary text-primary-foreground"
+                : `text-muted-foreground hover:text-foreground ${plain ? "hover:bg-foreground/10" : "hover:bg-muted"}`
             }`}
           >
             <span aria-hidden>{LISTS[list].icon}</span>

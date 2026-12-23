@@ -51,10 +51,19 @@ export function useDisclosure() {
 
   const toggle = useCallback(() => setOpen((v) => !v), []);
   const close = useCallback(() => setOpen(false), []);
+  /**
+   * Close after one of the panel's own buttons was used. That button is about
+   * to unmount with the focus still in it, which would drop it on the page.
+   */
+  const dismiss = useCallback(() => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }, []);
 
   return {
     open,
     close,
+    dismiss,
     rootRef,
     /** Spread onto the toggle button. */
     buttonProps: {

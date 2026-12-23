@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertBanner } from "./alert-banner";
-import { Bar, useBarHover } from "./scheme-bars";
+import { Bar, EMPTY_BAR_STYLE, useBarHover } from "./scheme-bars";
+import { ColourWheel } from "./scheme/colour-wheel";
 import { ElementCard } from "./scheme/element-card";
+import { MoreMenu } from "./scheme/more-menu";
 import { PosterStudio } from "./scheme/poster-studio";
 import { SchemePicker } from "./scheme/scheme-picker";
-import { ShareCard } from "./scheme/share-card";
+import { SchemeStarter } from "./scheme/scheme-starter";
+import { Segmented } from "./scheme/segmented";
+import { ShareMenu } from "./scheme/share-menu";
 import { ShoppingListCard } from "./scheme/shopping-list-card";
 import { useAuth } from "./auth/auth-provider";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
+import { useDragReorder } from "@/hooks/use-drag-reorder";
 import { useLocalScheme } from "@/hooks/use-local-scheme";
 import { hasLocalPosterPhoto, LOCAL_POSTER_SCOPE } from "@/hooks/use-poster";
 import { useSchemeEditor } from "@/hooks/use-scheme-editor";
@@ -23,6 +28,15 @@ import { emptyScheme, MAX_SCHEME_TITLE, type Scheme } from "@/lib/scheme/types";
 import { schemeHasContent } from "@/lib/scheme/sync";
 import { exportSchemeJSON, importScheme, schemeSlug } from "@/lib/scheme/io";
 import { uid } from "@/lib/scheme/uid";
+
+const BLEND_MODES = [
+  { value: "banded", label: "Banded" },
+  { value: "blended", label: "Blended" },
+] as const;
+
+/** The empty scheme's placeholder bars, tapering the way real ones do. */
+const GHOST_BARS = [1.6, 1.3, 1, 0.8, 0.6];
+
 /**
  * The scheme visualiser (`/visualiser`) — the editor for a paint scheme.
  *
@@ -30,8 +44,8 @@ import { uid } from "@/lib/scheme/uid";
  * the editor's mutations, and renders. Here's where everything lives.
  *
  * **State, by concern — each its own hook**
- * - `useLocalScheme()` — the scheme document, the `blend` view preference
- *   (deliberately NOT part of a saved scheme) and the `mounted` gate, backed by
+ * - `useLocalScheme()` — the scheme document, the `blend` and `wheel`
+ *   view preferences (deliberately NOT part of a saved scheme) and the `mounted` gate, backed by
  *   `localStorage`. Always on, even when signed in: it's the anonymous fallback
  *   and the source the account layer migrates from on first login.
  * - `useBrowseIndex()` — the paint catalogue, from the same static
@@ -46,6 +60,13 @@ import { uid } from "@/lib/scheme/uid";
  * Everything left in this file is either a `setScheme` wrapper (the immutable
  * element/paint updates, grouped into `elementHandlers`), the JSON import/export
  * pair, or JSX.
+ *
+ * **The layout** is one bar and two columns. The bar holds everything about the
+ * scheme as a whole: its name, which scheme it is (`SchemePicker`), whether it
+ * is saved, and `ShareMenu`/`MoreMenu`. Below it, the paints on the left and
+ * what they look like on the right: bars, `ColourWheel`, `ShoppingListCard`.
+ * There is no explanatory text: an empty scheme gets `SchemeStarter`, whose
+ * examples show what elements, roles and ordering are for.
  *
  * **The presentational pieces** live in `./scheme/`, all driven by props:
  * `ElementCard` (one element and its paint rows; it declares the
@@ -65,7 +86,7 @@ import { uid } from "@/lib/scheme/uid";
 
 export function SchemeVisualiser() {
   // The scheme document plus its localStorage layer (always on — see above).
-  const { scheme, setScheme, blend, setBlend, binding, setBinding, mounted } = useLocalScheme();
+  const { scheme, setScheme, blend, setBlend, wheel, setWheel, binding, setBinding, mounted } = useLocalScheme();
   // Bar hover + tooltip live in a shared hook so the read-only viewer can reuse
   // the same visualisation; here we additionally link hover to the editor rows.
   const { hovered, hover, tooltip } = useBarHover();
@@ -127,6 +148,10 @@ export function SchemeVisualiser() {
   // The immutable updates to the document, lifted into their own hook —
   // they touch nothing but the scheme.
   const { setTitle, addElement, elementHandlers } = useSchemeEditor(setScheme);
+  const { listRef, draggingId, handleProps, rowStyle } = useDragReorder<HTMLDivElement>(
+    scheme.elements.map((e) => e.id),
+    elementHandlers.move,
+  );
 
   /**
    * Replace the editor's document with `next`.
@@ -161,7 +186,6 @@ export function SchemeVisualiser() {
     );
 
   /* ---- export / import (no accounts — a JSON file is the save format) ---- */
-  const fileRef = useRef<HTMLInputElement>(null);
   const [importError, setImportError] = useState<string | null>(null);
   // The share-image studio. Mounted only while open so its canvas, its photo
   // and the localStorage read behind it cost nothing on a normal visit.
@@ -250,55 +274,76 @@ export function SchemeVisualiser() {
     reader.readAsText(file);
   };
 
-  const paintCount = useMemo(
-    () => scheme.elements.reduce((n, e) => n + e.paints.length, 0),
-    [scheme],
-  );
+  /** The element the starter just added, whose paint search takes the focus. */
+  const [startedId, setStartedId] = useState<string | null>(null);
+
+  /**
+   * Open an example from the starter. A blank document is filled in where it is:
+   * a signed-in user who has just made a new scheme would otherwise be left with
+   * that empty row beside the example. One with a name is somebody's scheme, so
+   * it goes the way every other replacement does.
+   */
+  const openExample = (example: Scheme) => {
+    if (!schemeHasContent(scheme)) setScheme(example);
+    else
+      replaceScheme(
+        example,
+        `Replace the scheme you're working on with the “${example.title}” example? This can't be undone.`,
+      );
+  };
+
+  // Not before `ready`: a signed-in user's saved scheme is still on its way, and
+  // offering to start one meanwhile would be the wrong first thing to see.
+  const starting = mounted && ready && scheme.elements.length === 0;
+  const hasPaints = scheme.elements.some((e) => e.paints.length > 0);
 
   return (
-    <div className="mx-auto max-w-[1420px] px-4 pb-16">
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(340px,440px)_minmax(0,1fr)]">
-        {/* Guidance — its own grid item so all the intro text stays together.
-            On mobile (single column) `order` keeps it above the visualisation;
-            on desktop explicit grid placement puts it at the top of the left
-            column, above the editor. */}
-        <div className="order-1 max-w-[62ch] space-y-2 text-sm text-muted-foreground lg:order-none lg:col-start-1 lg:row-start-1">
-          <p>
-            Enter your paints grouped by element,
-            then see how the whole miniature&apos;s colours read next to each
-            other. Export them as a JSON file, or <b className="font-semibold text-foreground">
-            log in to save and share them via unique URLs.</b>
-          </p>
-          <p>
-            Give each paint a  <b className="font-semibold text-foreground">role</b> to describe how it is applied; base, layer,
-            highlight and drybrush appear as full colours; wash, glaze and weathering sit over
-            the top. A layer can hold a <b className="font-semibold text-foreground">mix</b> — add a second paint and set
-            the ratio.
-          </p>
-          <p>
-            Order elements by how much of the model they cover —{" "}
-            <b className="font-semibold text-foreground">largest first</b> (armour), smallest
-            last (lenses). Bar widths follow the order; use the ↑↓ buttons to rearrange.
-          </p>
-        </div>
-
-        {/* LEFT — editor. Last on mobile (order-3), left column below the
-            guidance on desktop. */}
-        <section
-          aria-label="Paint entry"
-          className="order-3 lg:order-none lg:col-start-1 lg:row-start-2"
-        >
+    <div className="mx-auto max-w-[1420px] px-4 pb-16 pt-5">
+      {/* The scheme bar. The name gets a line to itself on a phone. */}
+      <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="-ml-2 flex w-full min-w-0 items-center gap-1 sm:w-auto sm:max-w-[60%]">
+          <input
+            value={scheme.title}
+            onChange={(e) => setTitle(e.target.value)}
+            aria-label="Scheme name"
+            // Matches the column's check constraint, so a long title is
+            // stopped here rather than coming back as an opaque sync error.
+            maxLength={MAX_SCHEME_TITLE}
+            spellCheck={false}
+            placeholder="Untitled scheme"
+            // As wide as its text, so the switcher sits right after the name.
+            className="min-w-0 max-w-full flex-1 truncate rounded-lg bg-transparent px-2 py-0.5 text-2xl font-bold tracking-tight outline-none [field-sizing:content] hover:bg-muted focus:bg-card focus:ring-2 focus:ring-ring sm:min-w-[8rem] sm:flex-initial sm:text-[28px]"
+          />
           {user && (
             <SchemePicker
               savedSchemes={savedSchemes}
               activeSchemeId={activeSchemeId}
-              syncState={syncState}
               onSelect={selectScheme}
               onNew={() => void newScheme()}
             />
           )}
+        </div>
 
-          <ShareCard
+        <span className="min-w-0 text-[13px] text-muted-foreground" aria-live="polite">
+          {user && syncState === "saving" && "Saving…"}
+          {user && syncState === "saved" && "✓ Saved"}
+          {user && syncState === "error" && (
+            <span className="text-red-600 dark:text-red-400">Sync error</span>
+          )}
+          {/* The scheme cap is reported through `notice` (the alert banner), not
+              here: this is overwritten by "Saving…" one second after the next
+              keystroke, so the message the user most needs to act on was the one
+              most likely to be missed. */}
+          {mounted &&
+            configured &&
+            googleEnabled &&
+            ready &&
+            !user &&
+            "Saved in this browser. Sign in to sync"}
+        </span>
+
+        <div className="ml-auto flex items-center gap-2">
+          <ShareMenu
             activeRow={activeRow}
             signedIn={Boolean(user)}
             canMakeImage={scheme.elements.length > 0}
@@ -309,182 +354,126 @@ export function SchemeVisualiser() {
             onTogglePublished={() => void togglePublished()}
             onCopyLink={() => void copyShareLink()}
           />
+          <MoreMenu
+            onImportFile={doImportFile}
+            onExport={doExport}
+            onNew={user ? undefined : reset}
+          />
+        </div>
+      </div>
+      {importError && (
+        <p className="mb-3 text-sm text-red-600 dark:text-red-400" role="alert">
+          {importError}
+        </p>
+      )}
 
-          {mounted && configured && googleEnabled && !user && (
-            <div className="mb-3.5 flex items-start gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
-              <span aria-hidden className="text-sm leading-none">💾</span>
-              <span>
-                <b className="font-medium text-foreground">Sign in to save your schemes.</b>{" "}
-                Use the sign-in button at the top right to keep your schemes on your
-                account and sync them across devices. Until then, they&apos;re saved in
-                this browser only.
-              </span>
-            </div>
-          )}
-
-          <div className="mb-4">
-            <input
-              value={scheme.title}
-              onChange={(e) => setTitle(e.target.value)}
-              aria-label="Scheme name"
-              // Matches the column's check constraint, so a long title is
-              // stopped here rather than coming back as an opaque sync error.
-              maxLength={MAX_SCHEME_TITLE}
-              spellCheck={false}
-              placeholder="Untitled scheme"
-              className="w-full bg-transparent py-0.5 text-3xl font-bold tracking-tight outline-none sm:text-4xl"
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(340px,420px)_minmax(0,1fr)]">
+        {/* The editor. Second on a phone, so the result sits near the top; an
+            empty scheme has no result yet, so there it goes first. */}
+        <section
+          aria-label="Paint entry"
+          className={`min-w-0 lg:order-none ${starting ? "order-1" : "order-2"}`}
+        >
+          {starting ? (
+            <SchemeStarter
+              dbPaints={dbPaints}
+              loadError={loadError}
+              onAddElement={(name) => setStartedId(addElement(name))}
+              onExample={openExample}
             />
-            <div className="mt-1 h-0.5 rounded bg-gradient-to-r from-primary to-transparent" />
-          </div>
-
-          <div className="mb-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-            <h2 className="text-[15px] font-semibold tracking-tight">Elements &amp; paints</h2>
-            <span className="text-xs text-muted-foreground">base → highlight, top to bottom</span>
-            <div className="ml-auto flex flex-none items-center gap-0.5">
+          ) : (
+            <>
+              <div ref={listRef} className="flex flex-col gap-3">
+                {scheme.elements.map((element, i) => (
+                  <ElementCard
+                    key={element.id}
+                    element={element}
+                    index={i}
+                    count={scheme.elements.length}
+                    dbPaints={dbPaints}
+                    loadError={loadError}
+                    hovered={hovered}
+                    hover={hover}
+                    handlers={elementHandlers}
+                    autoFocus={element.id === startedId}
+                    handle={handleProps(element.id)}
+                    dragging={draggingId === element.id}
+                    style={rowStyle(element.id)}
+                  />
+                ))}
+              </div>
               <button
-                onClick={() => fileRef.current?.click()}
-                title="Load a scheme from a .json file"
-                className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                type="button"
+                onClick={() => addElement()}
+                className="mt-3 w-full rounded-xl border-[1.5px] border-dashed border-input py-3 text-[13.5px] font-medium text-muted-foreground transition-colors first:mt-0 hover:border-primary hover:bg-accent hover:text-accent-foreground"
               >
-                Import
+                + Add element
               </button>
-              <button
-                onClick={doExport}
-                title="Download this scheme as a .json file (your backup / to share)"
-                className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                Export
-              </button>
-              <button
-                onClick={reset}
-                title="Clear the scheme and start fresh"
-                className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                Reset
-              </button>
-            </div>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) doImportFile(file);
-                e.target.value = "";
-              }}
-            />
-          </div>
-          {importError && (
-            <p className="mb-2 text-xs text-red-600 dark:text-red-400" role="alert">
-              {importError}
-            </p>
+            </>
           )}
-
-          <div className="flex flex-col gap-3.5">
-            {scheme.elements.map((element, i) => (
-              <ElementCard
-                key={element.id}
-                element={element}
-                index={i}
-                count={scheme.elements.length}
-                dbPaints={dbPaints}
-                loadError={loadError}
-                hovered={hovered}
-                hover={hover}
-                handlers={elementHandlers}
-              />
-            ))}
-          </div>
-
-          <button
-            onClick={addElement}
-            className="mt-3.5 w-full rounded-xl border-[1.5px] border-dashed border-input py-3 text-[13.5px] font-medium text-muted-foreground transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
-          >
-            + Add element
-          </button>
         </section>
 
-        {/* RIGHT — visualisation, then "Your paints for this scheme". Placed
-            between the guidance and the editor on mobile (order-2) so the
-            result sits near the top; spans the full right column on desktop.
+        {/* What it looks like: bars, wheel, then the paints you have for it.
 
             The column is sticky, so it's capped to the window and scrolls
-            itself: opened, the paint list can be taller than the screen, and
-            the end of a too-tall sticky box can't be reached until the whole
-            editor has been scrolled past. The -m-1/p-1 pair leaves room for
-            focus rings and the card's shadow, which the scroller would clip. */}
-        <div className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[4.75rem] lg:-m-1 lg:max-h-[calc(100dvh-5.25rem)] lg:overflow-y-auto lg:p-1">
+            itself: it is often taller than the screen, and the end of a too-tall
+            sticky box can't be reached until the whole editor has been scrolled
+            past. The -m-1/p-1 pair leaves room for focus rings and the cards'
+            shadows, which the scroller would clip. */}
+        <div
+          className={`min-w-0 lg:sticky lg:top-[4.75rem] lg:order-none lg:-m-1 lg:max-h-[calc(100dvh-5.25rem)] lg:overflow-y-auto lg:p-1 ${starting ? "order-2" : "order-1"}`}
+        >
           <section
             aria-label="Colour visualisation"
             className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
           >
-            <div className="flex items-center gap-3.5 border-b border-border bg-muted px-4 py-3.5">
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-semibold">{scheme.title || "Your scheme"}</h2>
-                <div className="text-xs text-muted-foreground">Every element, side by side</div>
-              </div>
-              <label className="ml-auto inline-flex cursor-pointer select-none items-center gap-2 text-[13px] text-muted-foreground">
-                <input
-                  type="checkbox"
-                  checked={blend}
-                  onChange={(e) => setBlend(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <span className="relative h-[22px] w-[38px] flex-none rounded-full border border-input bg-muted transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:border-primary peer-checked:bg-primary peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring" />
-                {/* A fixed label: the checkbox's name used to flip between
-                    "Blended" and "Banded" with its own state, so a screen reader
-                    announced "Banded, not checked" — a name that described the
-                    other state from the one it was asking about. */}
-                <span className="font-medium text-foreground">Blend colours</span>
-              </label>
-            </div>
-
             <div className="overflow-x-auto px-4 pb-2 pt-5">
-              <div className="flex min-h-[360px] items-start gap-3">
-                <div className="flex h-[340px] flex-none flex-col items-end justify-between pr-1">
-                  <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] uppercase tracking-widest text-muted-foreground">
-                    highlight → base
-                  </span>
+              <div className="flex min-h-[340px] items-start gap-3">
+                <div className="flex h-[340px] flex-none flex-col items-center justify-between text-[11px] text-muted-foreground">
+                  <span className="rotate-180 [writing-mode:vertical-rl]">Highlight</span>
+                  <span className="rotate-180 [writing-mode:vertical-rl]">Base</span>
                 </div>
-                {scheme.elements.map((element, i) => (
-                  <Bar
-                    key={element.id}
-                    element={element}
-                    index={i}
-                    blend={blend}
-                    hovered={hovered}
-                    hover={hover}
-                  />
-                ))}
+                {scheme.elements.length === 0
+                  ? GHOST_BARS.map((size) => (
+                      <div
+                        key={size}
+                        aria-hidden
+                        className="h-[340px] min-w-0 rounded-lg"
+                        style={{ ...EMPTY_BAR_STYLE, flexGrow: size, flexBasis: 0 }}
+                      />
+                    ))
+                  : scheme.elements.map((element, i) => (
+                      <Bar
+                        key={element.id}
+                        element={element}
+                        index={i}
+                        blend={blend}
+                        hovered={hovered}
+                        hover={hover}
+                        showCount={false}
+                      />
+                    ))}
               </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2 border-t border-border px-4 pb-3.5 pt-2.5 text-xs text-muted-foreground">
-              <span>
-                <b className="font-semibold text-foreground">{scheme.elements.length}</b> elements
-              </span>
-              <span>
-                <b className="font-semibold text-foreground">{paintCount}</b> paints
-              </span>
-              <span className="ml-auto flex flex-wrap gap-3">
-                <span className="inline-flex items-center gap-1.5">
-                  <i
-                    className="inline-block h-2.5 w-2.5 rounded-sm"
-                    style={{ background: "linear-gradient(to top, var(--role-base), var(--role-highlight))" }}
-                  />
-                  base · layer · highlight · drybrush
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <i
-                    className="inline-block h-2.5 w-2.5 rounded-sm ring-1 ring-inset ring-[var(--role-wash)]"
-                    style={{ background: "repeating-linear-gradient(45deg, var(--role-wash), var(--role-wash) 2px, transparent 2px, transparent 4px)" }}
-                  />
-                  wash · glaze · weathering (overlay)
-                </span>
-              </span>
+            <div className="flex justify-end px-4 pb-4 pt-1">
+              <Segmented
+                label="Bar colours"
+                value={blend ? "blended" : "banded"}
+                options={BLEND_MODES}
+                onChange={(mode) => setBlend(mode === "blended")}
+              />
             </div>
           </section>
+
+          {hasPaints && (
+            <ColourWheel
+              elements={scheme.elements}
+              mode={wheel}
+              onModeChange={setWheel}
+              hovered={hovered}
+              hover={hover}
+            />
+          )}
 
           <ShoppingListCard scheme={scheme} dbPaints={dbPaints} loadError={loadError} />
         </div>

@@ -135,7 +135,10 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `collection/` (`collection-provider`, the app-wide owned/wishlist state, and
   `collection-toggle`, the two add controls — see "My paints" below), and
   `scheme/` (the visualiser's presentational pieces: `element-card`, `layer-row`,
-  `add-paint`, `icon-btn`, `role-tag`, plus the share-image studio —
+  `add-paint`, `icon-btn`, `role-tag` (the share page's; the editor's role is a
+  select), the scheme bar's `scheme-picker`, `share-menu` and `more-menu` with
+  their shared `menu` classes and `icons`, `scheme-starter` (what an empty
+  scheme shows), `colour-wheel`, `segmented`, plus the share-image studio —
   `poster-studio` (the modal) and `poster-canvas` (the interactive preview)).
   The theme follows the system setting (no manual toggle).
 - `src/hooks/` — stateful React logic shared between components or lifted out of
@@ -156,7 +159,7 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `use-scheme-share` is a thin adapter over it for the sync-indicator error
   sink), `use-modal-dialog` (scroll lock, focus trap, Escape, focus restore —
   used by `PosterStudio` and browse's filter drawer), `use-disclosure` (the
-  header's two drop-downs — they are disclosures, not ARIA menus: they claimed
+  header's two drop-downs and the visualiser's three — they are disclosures, not ARIA menus: they claimed
   `role="menu"` without the menu keyboard model, so what they keep now is
   outside-click, Escape-returns-focus and close-on-focus-out),
   `use-suggestions-open` (the three search boxes' open state and its *cancellable*
@@ -210,8 +213,10 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   packing, photo framing, anchor projection, and `POSTER_FORMATS`);
   `scheme/poster-draw.ts` is its Canvas 2D renderer — see "Share images" below. `scheme/presets.ts` holds the
   curated example schemes — see "Example schemes" below.
-  `scheme/shopping-list.ts` is the pure half of the visualiser's "Your paints
-  for this scheme" card (`components/scheme/shopping-list-card.tsx`) — see "My
+  `scheme/wheel.ts` places a scheme on the colour wheel (see "The scheme's colour
+  wheel" below).
+  `scheme/shopping-list.ts` is the pure half of the visualiser's "Your
+  paints" card (`components/scheme/shopping-list-card.tsx`) — see "My
   paints" below.
 - `supabase/` — the database. `schema.sql` is the bootstrap for a **fresh**
   project (tables, RLS, the `scheme-photos` bucket); `migrations/` holds the
@@ -294,7 +299,10 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `poster-studio.test.tsx` (the shape radios' roving tab stop),
   and `migrations.test.ts` (the migration-bookkeeping drift guard, plus the
   "no RLS-protected table inline in a storage policy" guard — see "Deploying"
-  and "Share images"), and `share-card.test.tsx`.
+  and "Share images"), `share-menu.test.tsx`,
+  `drag-reorder.test.tsx`, and
+  `wheel.test.ts` with `colour-wheel.test.tsx` (placement, the average, and that
+  the legend shows what the disc shows).
   The environment is `node` by default;
   component tests opt into jsdom with a per-file `@vitest-environment jsdom`
   docblock, so the pure suites stay fast.
@@ -627,6 +635,25 @@ instruction ("airbrush over the upper 75%").
   is append/remove only; if reordering is ever offered, give them ids **and**
   strip them in `toExportShape`, the way `SchemePaint.id` is stripped.
 
+## The scheme's colour wheel
+
+`scheme/wheel.ts` is the placement and `components/scheme/colour-wheel.tsx` the
+card under the visualiser's bars.
+
+- **Two views, on purpose.** By element reads best; by paint is the only one
+  that shows a small contrasting colour, because an average swallows it. The
+  choice is `wheel` in the local document beside `blend`: a view preference,
+  never in `toExportShape`.
+- **The legend shows only what the disc shows**, before the name: merged dots by
+  element, the breakdown by paint. Both views use the same row height, and the
+  switch is pinned to the corner, so toggling moves nothing.
+- **An element's average is weighted by `barModel`'s shares**, so it's the
+  average of its bar, and washes and glazes are left out as they are there.
+- **Chroma is square-rooted.** Linear, most miniature schemes are a knot in the
+  middle. It's an ordering, not a scale, so don't put numbers on it.
+- **The disc is `aria-hidden`; the legend's buttons are the accessible route.**
+  Focusing one does what pointing at a dot does.
+
 ## Example schemes (the homepage carousel)
 
 `src/lib/scheme/presets.ts` holds a handful of curated schemes, shown by
@@ -956,7 +983,7 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
     then `removePaints` for what the file doesn't list). The reverse — empty,
     then import — lost the whole collection to a dropped connection between the
     two, which is why there is no "clear everything" helper any more.
-  - **`setStatusMany` is the one bulk write** (the shopping list's "Add all to
+  - **`setStatusMany` is the one bulk write** (the shopping list's "Add n to
     wishlist"): it skips ids already at the status, makes one optimistic
     update and one `importCollection` upsert, and on failure rolls back *only
     its own ids* through a functional update, with one banner. Caveat:
@@ -1080,7 +1107,7 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
     (70.904 and 70.867), and first-wins wishlisted the wrong one. Nearest, not
     equal, for the same correction reason; `catalogue-match.test.ts` checks every
     catalogue paint resolves to itself, with and without its code.
-- **A plain layer row's toggle sits right, before the ↑↓✕ cluster; a mix puts
+- **A plain layer row's toggle sits right, before the role; a mix puts
   one on each ingredient instead.** The mix case is the interesting one: beside
   the title one toggle shared a row with the paint name and truncated it —
   "Nuln Oil + Lahmian …" — and it was never clear *which* paint it meant. The
@@ -1088,15 +1115,25 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   slot 0, so they cover it. Hence `mixed ? null : …` on the right-hand one, or
   the primary would be offered twice. Mediums get a toggle too: you still have
   to buy Lahmian Medium.
-- **Both share the third grid column** rather than the row growing a fourth. An
-  empty `auto` track collapses to zero width but still pays its `gap` on both
-  sides, so a fourth column would put 10px of dead space in every mixed row.
+- **It's `plain` there: no chip.** The chip lifts the pair off a swatch; on a row
+  it was one more box in a dense line.
 - **The visualiser uses `size="sm"` throughout** — 24px, which is the WCAG
   2.5.8 minimum target and the same number the plot's marks use. It's a floor,
   not a preference; don't shrink it further to win space in a dense row.
-- **Not inside the ↑↓✕ cluster**, wherever it lands: that cluster is
-  `opacity-40` until hover, which is right for actions and wrong for state — a
-  faded ✓ would hide whether the paint is already in your collection.
+- **Not among the row's actions** (Mix, Note, ✕), wherever it lands: those are
+  hidden until the row is hovered or focused, which is right for actions and
+  wrong for state — a hidden ✓ would hide whether you already own the paint.
+  They're always shown where nothing can hover (`hover: none`).
+- **Paints and elements are reordered by dragging** — the swatch, or the grip
+  beside the element's name (`use-drag-reorder`, with the arithmetic in
+  `scheme/reorder.ts`). Pointer events, not HTML drag and drop, which touch
+  screens don't have. The document changes once, on the drop, so a drag is one
+  autosave and Escape has nothing to undo. The live drag is a **ref**; state only
+  draws it, because a fast drag can release before React has rendered its moves.
+  **Arrow keys on the handle are the keyboard route**: they replaced the ↑↓
+  buttons, so don't drop them.
+- **A mix's ingredients start folded** and open when one is added. The row
+  already names the mix and its ratio.
 - **The shopping list sits under the visualisation, in the sticky right
   column, collapsed.** That column is capped to the window and scrolls itself
   (`lg:max-h` + `lg:overflow-y-auto`): opened, the list is often taller than the

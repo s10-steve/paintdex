@@ -89,13 +89,14 @@ describe("ShoppingListCard", () => {
   it("adds only the paints to buy to the wishlist", async () => {
     render(<ShoppingListCard scheme={SCHEME} dbPaints={CATALOGUE} loadError={false} />);
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Add all to wishlist" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Add \d+ to wishlist$/ }));
     });
     expect(setStatusMany).toHaveBeenCalledWith(["blue"], "wishlist");
   });
 
   it("links each missing paint to the paint page filtered to yours", () => {
     render(<ShoppingListCard scheme={SCHEME} dbPaints={CATALOGUE} loadError={false} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Your paints/, expanded: false }));
     const compare = screen.getAllByRole("link", { name: "Compare with all yours →" });
     expect(compare.map((a) => a.getAttribute("href"))).toContain("/paints/blue?mine=owned");
   });
@@ -104,7 +105,7 @@ describe("ShoppingListCard", () => {
     entries = new Map([["red", "owned"], ["white", "owned"], ["blue", "owned"]]);
     render(<ShoppingListCard scheme={SCHEME} dbPaints={CATALOGUE} loadError={false} />);
     expect(screen.getByText("You own every paint in this scheme.")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Add all to wishlist" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Add \d+ to wishlist$/ })).toBeNull();
   });
 });
 

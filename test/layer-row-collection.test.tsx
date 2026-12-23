@@ -13,7 +13,7 @@
  * three must render no button rather than a broken one.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import type { BrowsePaint } from "@/lib/paints/types";
 import type { ElementHandlers } from "@/components/scheme/element-card";
 import type { SchemeElement, SchemePaint } from "@/lib/scheme/types";
@@ -99,6 +99,10 @@ function renderCard(paints: SchemePaint[], dbPaints: BrowsePaint[] | null = CATA
       handlers={handlers}
     />,
   );
+  // A mix's ingredients start closed.
+  for (const b of screen.queryAllByRole("button", { name: /paints in the .* mix$/ })) {
+    fireEvent.click(b);
+  }
 }
 
 const toggleFor = (name: string) =>
@@ -223,6 +227,6 @@ describe("product codes in a layer row", () => {
       [{ ...VALLEJO, parts: 1, mix: [{ name: "Lahmian Medium", brand: "Citadel", range: "Technical", hex: "#F9F9F9", parts: 1 }] }],
       [...CATALOGUE, coded],
     );
-    expect(screen.getAllByText(/70\.867/).map((e) => e.textContent)).toEqual(["70.867"]);
+    expect(screen.getAllByText(/70\.867/).map((e) => e.textContent)).toEqual(["Vallejo 70.867"]);
   });
 });

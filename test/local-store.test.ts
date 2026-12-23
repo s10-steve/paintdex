@@ -62,6 +62,15 @@ describe("readLocalDoc", () => {
     expect(doc.binding).toBeNull();
   });
 
+  it("remembers the wheel view, and drops one it doesn't know", () => {
+    writeLocalDoc({ scheme: scheme("A"), wheel: "paints", binding: null });
+    expect(readLocalDoc().wheel).toBe("paints");
+    clearStoredScheme();
+    expect(readLocalDoc().wheel).toBe("paints");
+    localStorage.setItem(SCHEME_STORE_KEY, JSON.stringify({ scheme: scheme("A"), wheel: "spokes" }));
+    expect(readLocalDoc().wheel).toBeUndefined();
+  });
+
   it("falls back to unbound for corrupt JSON", () => {
     localStorage.setItem(SCHEME_STORE_KEY, "{not json");
     expect(readLocalDoc()).toEqual({ binding: null });

@@ -215,8 +215,8 @@ export default function Home() {
                 </Link>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">
-                Build a scheme, then hit <b className="font-medium">Create shareable
-                image</b> in the visualiser.
+                Build a scheme, then hit <b className="font-medium">Share</b> in the
+                visualiser.
               </p>
             </div>
             <figure className="m-0">
