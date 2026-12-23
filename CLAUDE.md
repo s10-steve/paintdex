@@ -1097,6 +1097,11 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
 - **Not inside the ↑↓✕ cluster**, wherever it lands: that cluster is
   `opacity-40` until hover, which is right for actions and wrong for state — a
   faded ✓ would hide whether the paint is already in your collection.
+- **The shopping list sits under the visualisation, in the sticky right
+  column, collapsed.** That column is capped to the window and scrolls itself
+  (`lg:max-h` + `lg:overflow-y-auto`): opened, the list is often taller than the
+  screen, and the end of a too-tall sticky box can't be reached until the whole
+  editor has been scrolled past.
 - **The shopping list walks `components()`, not the entry.** Every ingredient
   of a mix is a pot you need, mediums included — the blend leaves Lahmian
   Medium out of the colour, but you still have to buy it. Ids come from

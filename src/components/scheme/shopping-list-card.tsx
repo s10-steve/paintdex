@@ -13,8 +13,8 @@
  * - **It waits for both the collection and the catalogue.** With the catalogue
  *   still loading every paint would resolve to no id and land in "not in the
  *   catalogue", which is a wrong answer shown confidently.
- * - **Collapsed by default** (a native `<details>`), so it costs one line of an
- *   editor that's already long; the summary carries the counts, so the answer
+ * - **Under the visualisation, collapsed by default** (a native `<details>`), so
+ *   it costs one line and stays out of the editor, which is dense enough; the summary carries the counts, so the answer
  *   to "have I got everything?" is visible without opening it.
  * - **"Add all to wishlist" never demotes an owned paint**: it acts on the
  *   `needed` group, which by construction holds only paints in neither list,
@@ -61,7 +61,7 @@ export function ShoppingListCard({
 
   if (!list) {
     return (
-      <div className="mb-5 rounded-md border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground">
+      <div className="mt-4 rounded-md border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground">
         {loadError
           ? "Couldn’t load the paint database, so this scheme can’t be checked against your paints."
           : phase === "failed"
@@ -95,7 +95,7 @@ export function ShoppingListCard({
     .join(" · ");
 
   return (
-    <details className="group mb-5 rounded-md border border-border bg-card">
+    <details className="group mt-4 rounded-md border border-border bg-card">
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
         <span
           aria-hidden
