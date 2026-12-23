@@ -92,6 +92,10 @@ function renderCard(paints: SchemePaint[], handlers: ElementHandlers) {
       handlers={handlers}
     />,
   );
+  // A mix's ingredients start closed.
+  for (const b of screen.queryAllByRole("button", { name: /paints in the .* mix$/ })) {
+    fireEvent.click(b);
+  }
   return element;
 }
 
@@ -120,6 +124,17 @@ describe("the weight slider is gone", () => {
 });
 
 describe("building a mix", () => {
+  it("can close and reopen the ingredient list", () => {
+    renderCard([mixed()], handlerSpies()); // opens the list
+    const details = screen.getByRole("button", { name: "2 paints in the Agrax Earthshade mix" });
+    expect(screen.getByLabelText("Parts of Lahmian Medium")).toBeTruthy();
+    fireEvent.click(details);
+    expect(details.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByLabelText("Parts of Lahmian Medium")).toBeNull();
+    // Closed, the row still says what the mix is.
+    expect(screen.getByText("Agrax Earthshade + Lahmian Medium")).toBeTruthy();
+  });
+
   it("adds a picked paint as a component, without its role", async () => {
     const handlers = handlerSpies();
     renderCard([AGRAX], handlers);

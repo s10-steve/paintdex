@@ -1528,3 +1528,17 @@ describe("SchemeVisualiser starter", () => {
     for (const call of updateScheme.mock.calls) expect(call[0]).not.toBe("row-1");
   });
 });
+
+describe("SchemeVisualiser element order", () => {
+  it("reorders elements from their handles", async () => {
+    const one = scheme("Two parts", "Armour").elements[0];
+    seedLocal({ title: "Two parts", elements: [one, { ...one, id: "e2", name: "Robes" }] });
+    render(<SchemeVisualiser />);
+    fireEvent.keyDown(await screen.findByRole("button", { name: "Reorder Robes, 2 of 2" }), {
+      key: "ArrowUp",
+    });
+    const names = screen.getAllByLabelText("Element name").map((e) => (e as HTMLInputElement).value);
+    expect(names).toEqual(["Robes", "Armour"]);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Reorder Robes, 1 of 2" }));
+  });
+});

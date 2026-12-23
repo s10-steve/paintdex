@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import type { DragHandleProps } from "@/hooks/use-drag-reorder";
 import type { BrowsePaint } from "@/lib/paints/types";
 import { cataloguePaintId, paintCode } from "@/lib/paints/catalogue-match";
 import { makerLabel } from "@/lib/paints/maker-label";
@@ -20,7 +21,7 @@ import {
 import type { HoverHandlers } from "../scheme-bars";
 import { AddPaint } from "./add-paint";
 import { IconBtn } from "./icon-btn";
-import { ChevronIcon } from "./icons";
+import { ChevronIcon, GripIcon } from "./icons";
 import { CollectionToggle } from "../collection/collection-toggle";
 
 /**
@@ -87,7 +88,9 @@ export function LayerRow({
   hover,
   dbPaints,
   loadError,
-  onMove,
+  handle,
+  dragging,
+  style,
   onRemove,
   onSetRole,
   onSetParts,
@@ -103,7 +106,11 @@ export function LayerRow({
   hover: HoverHandlers;
   dbPaints: BrowsePaint[] | null;
   loadError: boolean;
-  onMove: (dir: -1 | 1) => void;
+  /** Makes the swatch the handle the row is dragged by. */
+  handle: DragHandleProps;
+  dragging: boolean;
+  /** Where a drag in progress has put this row. */
+  style?: CSSProperties;
   onRemove: () => void;
   onSetRole: (role: SchemeRole) => void;
   /** Slot 0 is the primary paint; slot `i + 1` is its `mix[i]`. */
@@ -114,6 +121,8 @@ export function LayerRow({
   onSetNote: (note: string) => void;
 }) {
   const [mixOpen, setMixOpen] = useState(false);
+  /** The ingredient list, which starts closed: the row names the mix already. */
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
   const noteBtnRef = useRef<HTMLButtonElement>(null);
   const mixBtnRef = useRef<HTMLButtonElement>(null);
@@ -129,14 +138,33 @@ export function LayerRow({
   const showNote = noteOpen || Boolean(paint.note);
   return (
     <li
-      className={`group grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-2.5 rounded-lg px-2 py-1.5 transition-colors ${hot ? "bg-muted" : "hover:bg-muted"}`}
+      className={`group grid grid-cols-[42px_minmax(0,1fr)_auto] gap-x-2.5 rounded-lg py-1.5 pl-0.5 pr-2 transition-colors ${
+        dragging ? "relative z-10 bg-muted shadow-lg" : hot ? "bg-muted" : "hover:bg-muted"
+      }`}
+      style={style}
       onPointerEnter={() => hover.mark(paint.id)}
       onPointerLeave={hover.unmark}
     >
-      <span
-        className="row-span-2 mt-2 h-7 w-7 rounded-md ring-1 ring-inset ring-black/15"
-        style={{ background: hex }}
-      />
+      {/* `touch-none` is what lets a finger drag from here; anywhere else on
+          the row still scrolls the page. */}
+      <button
+        type="button"
+        {...handle}
+        disabled={count < 2}
+        aria-label={`Reorder ${paint.name}, ${index + 1} of ${count}`}
+        title="Drag to reorder"
+        className={`row-span-2 mt-1.5 flex h-8 touch-none select-none items-center gap-0.5 self-start rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default ${
+          dragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+      >
+        <span className={`text-muted-foreground ${count < 2 ? "invisible" : ""}`}>
+          <GripIcon />
+        </span>
+        <span
+          className="h-7 w-7 flex-none rounded-md ring-1 ring-inset ring-black/15"
+          style={{ background: hex }}
+        />
+      </button>
       <div className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-medium">
         <span className="min-w-0 truncate" title={mixName(paint)}>
           {mixName(paint)}
@@ -179,6 +207,20 @@ export function LayerRow({
       <div className="col-start-2 min-w-0 self-center truncate text-xs text-muted-foreground">
         {/* A mix's makers are on its ingredient lines; one here would only be
             the first paint's. */}
+        {mixed && (
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((v) => !v)}
+            aria-expanded={detailsOpen}
+            aria-label={`${components(paint).length} paints in the ${paint.name} mix`}
+            className="-ml-1 flex h-6 items-center gap-1 rounded-md px-1 hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {components(paint).length} paints
+            <span className={`transition-transform ${detailsOpen ? "" : "-rotate-90"}`}>
+              <ChevronIcon className="h-3 w-3" />
+            </span>
+          </button>
+        )}
         {!mixed && meta}
         {!mixed && showCustom && " · custom"}
       </div>
@@ -207,23 +249,13 @@ export function LayerRow({
         >
           Note
         </button>
-        <IconBtn label="Move up (towards base)" disabled={index === 0} onClick={() => onMove(-1)}>
-          ↑
-        </IconBtn>
-        <IconBtn
-          label="Move down (towards highlight)"
-          disabled={index === count - 1}
-          onClick={() => onMove(1)}
-        >
-          ↓
-        </IconBtn>
         <IconBtn label="Remove paint" danger onClick={onRemove}>
           ✕
         </IconBtn>
       </div>
 
       <div className="col-span-2 col-start-2 min-w-0 empty:hidden">
-        {mixed && (
+        {mixed && detailsOpen && (
           <ul className="mt-1 space-y-1 border-l border-border pl-2">
             {components(paint).map((c, slot) => {
               const maker = isCustomColour(c)
@@ -320,6 +352,8 @@ export function LayerRow({
                   ...(p.custom ? { custom: true as const } : {}),
                 });
                 setMixOpen(false);
+                // Setting its ratio is what comes next.
+                setDetailsOpen(true);
               }}
             />
           </div>

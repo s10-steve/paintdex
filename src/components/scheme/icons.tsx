@@ -23,10 +23,16 @@ export const ChevronIcon = ({ className }: { className?: string }) => (
     <path d="m6 9 6 6 6-6" />
   </Icon>
 );
+/**
+ * Drawn 1:1 at 16px, not in the shared 24-unit box: scaled down, the three dots
+ * landed on different fractions of a pixel and each blurred differently.
+ */
 export const MoreIcon = () => (
-  <Icon>
-    <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3} />
-  </Icon>
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="h-4 w-4 flex-none">
+    <circle cx="3" cy="8" r="1.5" />
+    <circle cx="8" cy="8" r="1.5" />
+    <circle cx="13" cy="8" r="1.5" />
+  </svg>
 );
 export const ShareIcon = () => (
   <Icon>
@@ -63,5 +69,10 @@ export const ImportIcon = () => (
 export const ExportIcon = () => (
   <Icon>
     <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />
+  </Icon>
+);
+export const GripIcon = () => (
+  <Icon className="h-3 w-3">
+    <path d="M8 4h.01M16 4h.01M8 12h.01M16 12h.01M8 20h.01M16 20h.01" strokeWidth={4} />
   </Icon>
 );

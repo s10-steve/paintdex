@@ -31,9 +31,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   public link, and a way to stop sharing. Importing and exporting files moved
   into the **⋯** menu. If you aren't signed in, that menu also has **New
   scheme**, which replaces Reset.
+- **Drag paints and elements into order.** Grab a paint by its swatch, or an
+  element by the grip beside its name, and drop it where you want it, with a
+  mouse or a finger. This replaces the little arrows. From the keyboard, Tab to
+  the same handle and press the up or down arrow key. A paint can be dragged
+  within its element, not from one element to another.
+- **Mixes fold away.** A mixed layer shows its name and ratio on one row, with
+  the paints in it a click away. They start folded, so to see which of a mix's
+  paints you own you'll need to open it, or check *Your paints*.
 - **Paint rows are tidier.** A paint's role used to be shown twice; now it's one
-  coloured label that you click to change. Mix, Note and the move and remove
-  buttons appear when you point at a row, and always show on a touch screen.
+  coloured label that you click to change. Mix, Note and the remove
+  button appear when you point at a row, and always show on a touch screen.
 - **Less explaining.** The introduction, the captions and the key under the bars
   are gone. "Blend colours" is now a choice between **Banded** and **Blended**.
 - **"Add to wishlist" no longer needs the list opened.** The button is on the

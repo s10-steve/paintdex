@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { barModel, rampGradient, overlayCenter, elementSize, moveItem } from "@/lib/scheme/bars";
+import { barModel, rampGradient, overlayCenter, elementSize } from "@/lib/scheme/bars";
 import {
   exportSchemeJSON,
   importScheme,
@@ -200,27 +200,6 @@ describe("elementSize", () => {
       const decimals = String(elementSize(i)).split(".")[1] ?? "";
       expect(decimals.length).toBeLessThanOrEqual(6);
     }
-  });
-});
-
-describe("moveItem", () => {
-  const items = [{ id: "a" }, { id: "b" }, { id: "c" }];
-
-  it("moves an item up (dir -1) and down (dir +1)", () => {
-    expect(moveItem(items, "b", -1).map((i) => i.id)).toEqual(["b", "a", "c"]);
-    expect(moveItem(items, "b", 1).map((i) => i.id)).toEqual(["a", "c", "b"]);
-  });
-
-  it("returns the array unchanged at the ends or for an unknown id", () => {
-    expect(moveItem(items, "a", -1)).toBe(items);
-    expect(moveItem(items, "c", 1)).toBe(items);
-    expect(moveItem(items, "z", 1)).toBe(items);
-  });
-
-  it("does not mutate the input array", () => {
-    const moved = moveItem(items, "a", 1);
-    expect(moved).not.toBe(items);
-    expect(items.map((i) => i.id)).toEqual(["a", "b", "c"]);
   });
 });
 

@@ -299,7 +299,8 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `poster-studio.test.tsx` (the shape radios' roving tab stop),
   and `migrations.test.ts` (the migration-bookkeeping drift guard, plus the
   "no RLS-protected table inline in a storage policy" guard — see "Deploying"
-  and "Share images"), `share-menu.test.tsx`, and
+  and "Share images"), `share-menu.test.tsx`,
+  `drag-reorder.test.tsx`, and
   `wheel.test.ts` with `colour-wheel.test.tsx` (placement, the average, and that
   the legend shows what the disc shows).
   The environment is `node` by default;
@@ -1119,10 +1120,20 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
 - **The visualiser uses `size="sm"` throughout** — 24px, which is the WCAG
   2.5.8 minimum target and the same number the plot's marks use. It's a floor,
   not a preference; don't shrink it further to win space in a dense row.
-- **Not among the row's actions** (Mix, Note, ↑↓✕), wherever it lands: those are
+- **Not among the row's actions** (Mix, Note, ✕), wherever it lands: those are
   hidden until the row is hovered or focused, which is right for actions and
   wrong for state — a hidden ✓ would hide whether you already own the paint.
   They're always shown where nothing can hover (`hover: none`).
+- **Paints and elements are reordered by dragging** — the swatch, or the grip
+  beside the element's name (`use-drag-reorder`, with the arithmetic in
+  `scheme/reorder.ts`). Pointer events, not HTML drag and drop, which touch
+  screens don't have. The document changes once, on the drop, so a drag is one
+  autosave and Escape has nothing to undo. The live drag is a **ref**; state only
+  draws it, because a fast drag can release before React has rendered its moves.
+  **Arrow keys on the handle are the keyboard route**: they replaced the ↑↓
+  buttons, so don't drop them.
+- **A mix's ingredients start folded** and open when one is added. The row
+  already names the mix and its ratio.
 - **The shopping list sits under the visualisation, in the sticky right
   column, collapsed.** That column is capped to the window and scrolls itself
   (`lg:max-h` + `lg:overflow-y-auto`): opened, the list is often taller than the

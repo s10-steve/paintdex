@@ -14,6 +14,7 @@ import { ShareMenu } from "./scheme/share-menu";
 import { ShoppingListCard } from "./scheme/shopping-list-card";
 import { useAuth } from "./auth/auth-provider";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
+import { useDragReorder } from "@/hooks/use-drag-reorder";
 import { useLocalScheme } from "@/hooks/use-local-scheme";
 import { hasLocalPosterPhoto, LOCAL_POSTER_SCOPE } from "@/hooks/use-poster";
 import { useSchemeEditor } from "@/hooks/use-scheme-editor";
@@ -147,6 +148,10 @@ export function SchemeVisualiser() {
   // The immutable updates to the document, lifted into their own hook —
   // they touch nothing but the scheme.
   const { setTitle, addElement, elementHandlers } = useSchemeEditor(setScheme);
+  const { listRef, draggingId, handleProps, rowStyle } = useDragReorder<HTMLDivElement>(
+    scheme.elements.map((e) => e.id),
+    elementHandlers.move,
+  );
 
   /**
    * Replace the editor's document with `next`.
@@ -378,7 +383,7 @@ export function SchemeVisualiser() {
             />
           ) : (
             <>
-              <div className="flex flex-col gap-3">
+              <div ref={listRef} className="flex flex-col gap-3">
                 {scheme.elements.map((element, i) => (
                   <ElementCard
                     key={element.id}
@@ -391,6 +396,9 @@ export function SchemeVisualiser() {
                     hover={hover}
                     handlers={elementHandlers}
                     autoFocus={element.id === startedId}
+                    handle={handleProps(element.id)}
+                    dragging={draggingId === element.id}
+                    style={rowStyle(element.id)}
                   />
                 ))}
               </div>

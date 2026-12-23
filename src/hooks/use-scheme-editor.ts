@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { ElementHandlers } from "@/components/scheme/element-card";
-import { moveItem } from "@/lib/scheme/bars";
+import { moveTo } from "@/lib/scheme/reorder";
 import { uid } from "@/lib/scheme/uid";
 import {
   MAX_MIX_COMPONENTS,
@@ -48,8 +48,8 @@ export function useSchemeEditor(
   const renameElement = (eid: string, name: string) => mutateElement(eid, (e) => ({ ...e, name }));
   const removeElement = (eid: string) =>
     setScheme((s) => ({ ...s, elements: s.elements.filter((e) => e.id !== eid) }));
-  const moveElement = (eid: string, dir: -1 | 1) =>
-    setScheme((s) => ({ ...s, elements: moveItem(s.elements, eid, dir) }));
+  const moveElement = (eid: string, index: number) =>
+    setScheme((s) => ({ ...s, elements: moveTo(s.elements, eid, index) }));
   const addElement = (name = "New element") => {
     const id = uid();
     setScheme((s) => ({ ...s, elements: [...s.elements, { id, name, paints: [] }] }));
@@ -60,8 +60,8 @@ export function useSchemeEditor(
     mutatePaints(eid, (paints) => [...paints, { ...paint, id: uid() }]);
   const removePaint = (eid: string, pid: string) =>
     mutatePaints(eid, (paints) => paints.filter((p) => p.id !== pid));
-  const movePaint = (eid: string, pid: string, dir: -1 | 1) =>
-    mutatePaints(eid, (paints) => moveItem(paints, pid, dir));
+  const movePaint = (eid: string, pid: string, index: number) =>
+    mutatePaints(eid, (paints) => moveTo(paints, pid, index));
   const setRole = (eid: string, pid: string, role: SchemeRole) =>
     mutatePaints(eid, (paints) => paints.map((p) => (p.id === pid ? { ...p, role } : p)));
 
