@@ -22,12 +22,8 @@ export default function VisualiserPage() {
       {/* Preload the paint database so it downloads alongside the JS bundle
           (same cached asset the browse page uses). */}
       <link rel="preload" href={BROWSE_INDEX_URL} as="fetch" />
-      <div className="mx-auto max-w-[1420px] px-4 pt-6">
-        {/* The descriptive intro lives with the guidance block in
-            scheme-visualiser.tsx (one place, consistent spacing, correct
-            stacking order on mobile). */}
-        <h1 className="text-2xl font-bold tracking-tight">Scheme visualiser</h1>
-      </div>
+      {/* The scheme's own name is the heading people see. */}
+      <h1 className="sr-only">Scheme visualiser</h1>
       <SchemeVisualiser />
     </main>
   );

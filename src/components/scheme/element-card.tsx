@@ -11,7 +11,6 @@ import {
 import type { HoverHandlers } from "../scheme-bars";
 import { AddPaint } from "./add-paint";
 import { IconBtn } from "./icon-btn";
-import { displayHex } from "@/lib/scheme/mix";
 import { LayerRow } from "./layer-row";
 
 /**
@@ -56,6 +55,7 @@ export function ElementCard({
   hovered,
   hover,
   handlers,
+  autoFocus = false,
 }: {
   element: SchemeElement;
   index: number;
@@ -65,23 +65,22 @@ export function ElementCard({
   hovered: string | null;
   hover: HoverHandlers;
   handlers: ElementHandlers;
+  /** Start in the paint search: an element that has just been added. */
+  autoFocus?: boolean;
 }) {
   const id = element.id;
-  const swatches = element.paints.length ? element.paints.map(displayHex) : ["var(--muted)"];
   return (
-    <div className="relative rounded-xl border border-border bg-card shadow-sm focus-within:z-10">
-      <div className="flex items-center gap-2.5 rounded-t-xl border-b border-border bg-muted px-3 py-3">
-        <span className="flex h-[22px] w-10 flex-none overflow-hidden rounded-md ring-1 ring-inset ring-black/10">
-          {swatches.map((hex, i) => (
-            <i key={i} className="flex-1" style={{ background: hex }} />
-          ))}
-        </span>
+    <section
+      aria-label={element.name || "Unnamed element"}
+      className="relative rounded-xl border border-border bg-card shadow-sm focus-within:z-10"
+    >
+      <div className="flex items-center gap-1.5 px-3 pb-1 pt-2.5">
         <input
           value={element.name}
           onChange={(e) => handlers.rename(id, e.target.value)}
           aria-label="Element name"
           spellCheck={false}
-          className="min-w-0 flex-1 rounded-md bg-transparent px-1.5 py-1 text-[15px] font-semibold tracking-tight outline-none hover:bg-card focus:bg-card focus:ring-1 focus:ring-inset focus:ring-input"
+          className="min-w-0 flex-1 rounded-md bg-transparent px-1.5 py-1 text-[15px] font-semibold tracking-tight outline-none hover:bg-muted focus:bg-background focus:ring-1 focus:ring-inset focus:ring-input"
         />
         <div className="flex flex-none items-center gap-0.5">
           <IconBtn
@@ -104,11 +103,10 @@ export function ElementCard({
         </div>
       </div>
 
-      {/* No per-card "▲ base / highlight ▼" or paint count: the ordering is
-          stated once beside the "Elements & paints" heading, and the count is
-          already on every bar's caption. Repeating either on each card is noise
-          that scales with the number of elements. */}
-      <ul className="flex flex-col gap-0.5 p-2">
+      {/* No swatch strip, paint count or "base / highlight" caption: the rows
+          below and the bars beside them already show all three, and anything
+          here is repeated once per element. */}
+      <ul className="flex flex-col gap-0.5 px-1.5">
         {element.paints.map((paint, i) => (
           <LayerRow
             key={paint.id}
@@ -135,8 +133,9 @@ export function ElementCard({
         dbPaints={dbPaints}
         loadError={loadError}
         defaultRole={defaultRole(element)}
+        autoFocus={autoFocus}
         onAdd={(p) => handlers.addPaint(id, p)}
       />
-    </div>
+    </section>
   );
 }

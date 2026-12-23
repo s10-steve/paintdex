@@ -17,7 +17,8 @@ import {
 
 export type SchemeEditor = {
   setTitle: (title: string) => void;
-  addElement: () => void;
+  /** Returns the new element's id, so the caller can put focus in it. */
+  addElement: (name?: string) => string;
   /** The per-element callbacks, as the one object `ElementCard` takes. */
   elementHandlers: ElementHandlers;
 };
@@ -49,11 +50,11 @@ export function useSchemeEditor(
     setScheme((s) => ({ ...s, elements: s.elements.filter((e) => e.id !== eid) }));
   const moveElement = (eid: string, dir: -1 | 1) =>
     setScheme((s) => ({ ...s, elements: moveItem(s.elements, eid, dir) }));
-  const addElement = () =>
-    setScheme((s) => ({
-      ...s,
-      elements: [...s.elements, { id: uid(), name: "New element", paints: [] }],
-    }));
+  const addElement = (name = "New element") => {
+    const id = uid();
+    setScheme((s) => ({ ...s, elements: [...s.elements, { id, name, paints: [] }] }));
+    return id;
+  };
 
   const addPaint = (eid: string, paint: Omit<SchemePaint, "id">) =>
     mutatePaints(eid, (paints) => [...paints, { ...paint, id: uid() }]);

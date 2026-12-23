@@ -89,7 +89,7 @@ export function AddPaint({
   };
 
   return (
-    <div className={`relative ${compact ? "px-0 py-1" : "px-2.5 pb-3 pt-1.5"}`}>
+    <div className={`relative ${compact ? "px-0 py-1" : "px-3 pb-3 pt-1.5"}`}>
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -128,7 +128,7 @@ export function AddPaint({
           placeholder={
             loading
               ? "Loading paint database…"
-              : (placeholder ?? "Add a paint — search across 11 brands…")
+              : (placeholder ?? "Add a paint")
           }
           aria-label={compact ? "Search paints to mix in" : "Search paints to add"}
           autoFocus={autoFocus}
@@ -139,9 +139,12 @@ export function AddPaint({
         <button
           onClick={() => setShowCustom((v) => !v)}
           title="Add a colour that isn't in the database"
-          className="flex-none whitespace-nowrap px-0.5 py-1 text-[12.5px] font-semibold text-accent-foreground hover:underline"
+          aria-expanded={showCustom}
+          className={`flex-none whitespace-nowrap rounded-lg border border-border font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            compact ? "px-2 py-1 text-[12px]" : "px-3 py-2 text-base sm:text-[13px]"
+          }`}
         >
-          + Custom
+          Custom
         </button>
       </div>
 
@@ -150,13 +153,13 @@ export function AddPaint({
           id={listId}
           role="listbox"
           aria-label={compact ? "Paints to mix in" : "Paints to add"}
-          className={`absolute ${compact ? "inset-x-0 top-full" : "inset-x-2.5 top-[calc(100%-6px)]"} z-20 max-h-72 overflow-y-auto rounded-lg border border-border bg-card p-1 shadow-xl`}
+          className={`absolute ${compact ? "inset-x-0 top-full" : "inset-x-3 top-[calc(100%-6px)]"} z-20 max-h-72 overflow-y-auto rounded-lg border border-border bg-card p-1 shadow-xl`}
         >
           {results.length === 0 ? (
             <li role="presentation" className="p-3 text-center text-[12.5px] text-muted-foreground">
               {loadError
-                ? "Paint database unavailable. Use + Custom to add it by hand."
-                : "No match. Use + Custom to add it by hand."}
+                ? "Paint database unavailable. Use Custom to add it by hand."
+                : "No match. Use Custom to add it by hand."}
             </li>
           ) : (
             results.map((p, i) => (

@@ -223,6 +223,6 @@ describe("product codes in a layer row", () => {
       [{ ...VALLEJO, parts: 1, mix: [{ name: "Lahmian Medium", brand: "Citadel", range: "Technical", hex: "#F9F9F9", parts: 1 }] }],
       [...CATALOGUE, coded],
     );
-    expect(screen.getAllByText(/70\.867/).map((e) => e.textContent)).toEqual(["70.867"]);
+    expect(screen.getAllByText(/70\.867/).map((e) => e.textContent)).toEqual(["Vallejo 70.867"]);
   });
 });

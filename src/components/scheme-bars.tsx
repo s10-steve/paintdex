@@ -169,6 +169,7 @@ export function Bar({
   hovered,
   hover,
   heightPx,
+  showCount = true,
 }: {
   element: SchemeElement;
   index: number;
@@ -181,6 +182,8 @@ export function Bar({
    * over the `h-[340px]` class.
    */
   heightPx?: number;
+  /** The "4 paints" caption. The editor drops it: the paints are listed beside it. */
+  showCount?: boolean;
 }) {
   const { segs, overlays } = useMemo(() => barModel(element.paints), [element.paints]);
   const empty = element.paints.length === 0;
@@ -272,9 +275,11 @@ export function Bar({
           the fix is the bar's min-width below, not anything here. */}
       <div className="w-full break-words text-center text-xs font-medium leading-tight [text-wrap:balance]">
         {element.name}
-        <span className="mt-0.5 block text-[10.5px] font-normal text-muted-foreground">
-          {element.paints.length} {element.paints.length === 1 ? "paint" : "paints"}
-        </span>
+        {showCount && (
+          <span className="mt-0.5 block text-[10.5px] font-normal text-muted-foreground">
+            {element.paints.length} {element.paints.length === 1 ? "paint" : "paints"}
+          </span>
+        )}
       </div>
     </div>
   );

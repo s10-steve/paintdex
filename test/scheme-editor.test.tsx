@@ -115,7 +115,7 @@ describe("the weight slider is gone", () => {
     renderCard([AGRAX], handlerSpies());
     expect(screen.queryByLabelText(/weight/i)).toBeNull();
     // The role select is what sizes a band now, and it stays.
-    expect(screen.getByLabelText("Layer role")).toBeTruthy();
+    expect(screen.getByLabelText("Role of Agrax Earthshade")).toBeTruthy();
   });
 });
 
@@ -124,7 +124,7 @@ describe("building a mix", () => {
     const handlers = handlerSpies();
     renderCard([AGRAX], handlers);
 
-    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
+    fireEvent.click(screen.getByLabelText("Mix a paint into Agrax Earthshade"));
     const search = screen.getByLabelText("Search paints to mix in");
     fireEvent.change(search, { target: { value: "lahmian" } });
     fireEvent.mouseDown(await screen.findByText("Lahmian Medium"));
@@ -140,7 +140,7 @@ describe("building a mix", () => {
   it("keeps the maker's code on a component that has one", async () => {
     const handlers = handlerSpies();
     renderCard([AGRAX], handlers);
-    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
+    fireEvent.click(screen.getByLabelText("Mix a paint into Agrax Earthshade"));
     fireEvent.change(screen.getByLabelText("Search paints to mix in"), {
       target: { value: "glaze medium" },
     });
@@ -205,7 +205,7 @@ describe("building a mix", () => {
 
   it("collapses the picker when focus leaves it", () => {
     renderCard([AGRAX], handlerSpies());
-    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
+    fireEvent.click(screen.getByLabelText("Mix a paint into Agrax Earthshade"));
     expect(mixBox()).toBeTruthy();
 
     fireEvent.blur(mixBox() as HTMLElement, { relatedTarget: document.body });
@@ -213,11 +213,11 @@ describe("building a mix", () => {
   });
 
   it("stays open while focus moves between the picker's own parts", () => {
-    // The search box and the "+ Custom" toggle are siblings inside it — tabbing
+    // The search box and the "Custom" toggle are siblings inside it — tabbing
     // from one to the other must not count as leaving.
     renderCard([AGRAX], handlerSpies());
-    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
-    // Scoped to the picker: the element's own AddPaint has a "+ Custom" too.
+    fireEvent.click(screen.getByLabelText("Mix a paint into Agrax Earthshade"));
+    // Scoped to the picker: the element's own AddPaint has a "Custom" too.
     const custom = within(mixBox()?.parentElement as HTMLElement).getByTitle(
       "Add a colour that isn't in the database",
     );
@@ -229,7 +229,7 @@ describe("building a mix", () => {
   it("still closes when the + Mix button itself is clicked", () => {
     const handlers = handlerSpies();
     renderCard([AGRAX], handlers);
-    const btn = screen.getByLabelText("Add a paint to the Agrax Earthshade mix");
+    const btn = screen.getByLabelText("Mix a paint into Agrax Earthshade");
     fireEvent.click(btn);
     expect(mixBox()).toBeTruthy();
 
@@ -242,7 +242,7 @@ describe("building a mix", () => {
     // An OS colour picker or an alt-tab reports no relatedTarget, same as a
     // click on the page background — but leaves activeElement inside the panel.
     renderCard([AGRAX], handlerSpies());
-    fireEvent.click(screen.getByLabelText("Add a paint to the Agrax Earthshade mix"));
+    fireEvent.click(screen.getByLabelText("Mix a paint into Agrax Earthshade"));
     const search = mixBox() as HTMLElement;
     search.focus();
 
@@ -261,7 +261,7 @@ describe("building a mix", () => {
       })),
     });
     renderCard([full], handlerSpies());
-    expect(screen.queryByLabelText(/Add a paint to the .* mix/)).toBeNull();
+    expect(screen.queryByLabelText(/^Mix a paint into/)).toBeNull();
     expect(screen.getByText("Mix full")).toBeTruthy();
   });
 });
@@ -271,7 +271,7 @@ describe("notes", () => {
     const handlers = handlerSpies();
     renderCard([AGRAX], handlers);
 
-    fireEvent.click(screen.getByLabelText("Add a note for Agrax Earthshade"));
+    fireEvent.click(screen.getByLabelText("Note on Agrax Earthshade: add"));
     const box = screen.getByLabelText("Note for Agrax Earthshade") as HTMLTextAreaElement;
     // The browser must stop at the same number the importer silently enforces,
     // or the tail of a long note vanishes on the next load.
@@ -291,7 +291,7 @@ describe("notes", () => {
 
   it("collapses the editor when focus leaves it", () => {
     renderCard([{ ...AGRAX, note: "glaze into the lips" }], handlerSpies());
-    fireEvent.click(screen.getByLabelText("Edit a note for Agrax Earthshade"));
+    fireEvent.click(screen.getByLabelText("Note on Agrax Earthshade: edit"));
     expect(noteBox()).toBeTruthy();
 
     // Focus moving anywhere else — a click on the page, Tab to the next row.
@@ -305,7 +305,7 @@ describe("notes", () => {
     // Blur runs before the button's click, so a naive onBlur would close the
     // editor and let the toggle immediately reopen it.
     renderCard([{ ...AGRAX, note: "glaze into the lips" }], handlerSpies());
-    const btn = screen.getByLabelText("Edit a note for Agrax Earthshade");
+    const btn = screen.getByLabelText("Note on Agrax Earthshade: edit");
     fireEvent.click(btn);
     expect(noteBox()).toBeTruthy();
 
@@ -316,10 +316,10 @@ describe("notes", () => {
 
   it("leaves nothing behind when an empty note is abandoned", () => {
     renderCard([AGRAX], handlerSpies());
-    fireEvent.click(screen.getByLabelText("Add a note for Agrax Earthshade"));
+    fireEvent.click(screen.getByLabelText("Note on Agrax Earthshade: add"));
     fireEvent.blur(noteBox() as HTMLElement, { relatedTarget: document.body });
     expect(noteBox()).toBeNull();
-    expect(screen.getByLabelText("Add a note for Agrax Earthshade")).toBeTruthy();
+    expect(screen.getByLabelText("Note on Agrax Earthshade: add")).toBeTruthy();
   });
 });
 

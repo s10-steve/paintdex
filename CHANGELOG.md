@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-23
+
+### Added
+
+- **A colour wheel for your scheme.** It sits under the bars in the scheme
+  designer and shows where your colours fall, so you can see at a glance
+  whether they sit together or pull apart. Switch between **Elements**, with
+  one dot for each element's average colour, and **Paints**, with a dot for
+  every paint. Elements is easier to read; Paints is where a small contrasting
+  colour shows up, like a turquoise patina that averages away into its bronze.
+  Point at an element to pick out its paints. The page remembers which view you
+  used last. Distance from the middle is stretched so that muted colours spread
+  out, so read it as more or less saturated rather than as a measurement.
+- **Start from an example.** An empty scheme now offers the example schemes to
+  open, next to a box for naming your first element.
+
+### Changed
+
+- **The scheme designer has a clearer layout.** The scheme's name is at the top
+  of the page, with the switcher for your other schemes right beside it.
+  Everything to do with sharing is behind one **Share** button: the image, the
+  public link, and a way to stop sharing. Importing and exporting files moved
+  into the **⋯** menu. If you aren't signed in, that menu also has **New
+  scheme**, which replaces Reset.
+- **Paint rows are tidier.** A paint's role used to be shown twice; now it's one
+  coloured label that you click to change. Mix, Note and the move and remove
+  buttons appear when you point at a row, and always show on a touch screen.
+- **Less explaining.** The introduction, the captions and the key under the bars
+  are gone. "Blend colours" is now a choice between **Banded** and **Blended**.
+- **"Add to wishlist" no longer needs the list opened.** The button is on the
+  *Your paints* line and says how many paints it will add.
+
 ## [0.21.0] - 2026-12-23
 
 ### Changed
