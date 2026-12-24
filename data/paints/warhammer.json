@@ -6374,5 +6374,25 @@
     "hex": "#4EB33F",
     "code": null,
     "discontinued": false
+  },
+  {
+    "id": "warhammer-blending-medium",
+    "name": "Blending Medium",
+    "brand": "Warhammer",
+    "range": "Tone Pro",
+    "type": "medium",
+    "hex": "#F9F9F9",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-shading-medium",
+    "name": "Shading Medium",
+    "brand": "Warhammer",
+    "range": "Tone Pro",
+    "type": "medium",
+    "hex": "#F9F9F9",
+    "code": null,
+    "discontinued": false
   }
 ]
