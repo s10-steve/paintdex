@@ -76,8 +76,8 @@ Five things here have each cost a red CI run or a week of stalled PRs.
 - **`jsdom` is pinned exactly (no caret), deliberately.** 30.1.0 broke
   `URL.createObjectURL`: a `File` from the jsdom environment's own global, handed
   to jsdom's own `createObjectURL`, threw `Cannot read properties of undefined
-  (reading '_buffer')`, failing six `use-poster` tests. 30.1.2 passes them, so
-  the pin moved there — but keep it exact: a caret is what let a clean resolve
+  (reading '_buffer')`, failing six `use-poster` tests. 30.1.2 and
+  31.0.1 pass them, and the pin is now 31.0.1 — but keep it exact: a caret is what let a clean resolve
   pick up the broken release, and the `use-poster` suite is what to watch when
   Dependabot offers the next one.
 - **`eslint.config.mjs` names the React version instead of letting the plugin
