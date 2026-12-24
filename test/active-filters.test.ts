@@ -51,16 +51,16 @@ describe("describeBrowseFilters", () => {
         search: "ork flesh",
       }),
     );
-    // Brand → family → type → format → binder → finish → range →
+    // Brand → colour → type → range → format → binder → finish →
     // discontinued → search.
     expect(labels(chips)).toEqual([
       "Vallejo",
       "Red",
       "Wash / shade",
+      "Model Color",
       "Airbrush",
       "Oil",
       "Metallic only",
-      "Model Color",
       "Including discontinued",
       "Search: ork flesh",
     ]);
@@ -150,15 +150,15 @@ describe("describeSimilarFilters", () => {
 });
 
 describe("the collection filter chip", () => {
-  it("comes first, matching the radio at the top of the sidebar", () => {
+  it("comes first, matching the control at the top of the sidebar", () => {
     const chips = describeBrowseFilters(browse({ mine: "owned", brands: new Set(["Vallejo"]) }));
     expect(keys(chips)).toEqual(["mine", "brands:Vallejo"]);
-    expect(labels(chips)[0]).toBe("Paints I own");
+    expect(labels(chips)[0]).toBe("Owned");
   });
 
-  it("appears on the panel too, labelled the way the radio is", () => {
+  it("appears on the panel too, labelled the way the control is", () => {
     expect(labels(describeSimilarFilters(similar({ mine: "collection" })))).toEqual([
-      "Owned or on wishlist",
+      "Owned + Wishlist",
     ]);
   });
 });

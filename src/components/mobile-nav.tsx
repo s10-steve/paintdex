@@ -10,19 +10,13 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useAuth } from "./auth/auth-provider";
-import { PROFILE_LINKS } from "./profile-nav";
+import { useNavLinks } from "./site-nav";
 import { useDisclosure } from "@/hooks/use-disclosure";
-
-const LINKS = [
-  { href: "/paints", label: "Paints" },
-  { href: "/visualiser", label: "Visualiser" },
-];
 
 export function MobileNav({ className }: { className?: string }) {
   const { open, close, rootRef, buttonProps, panelProps } = useDisclosure();
   const pathname = usePathname();
-  const { user } = useAuth();
+  const links = useNavLinks();
 
   // Close when the route changes (a link was followed).
   useEffect(() => close(), [pathname, close]);
@@ -53,33 +47,18 @@ export function MobileNav({ className }: { className?: string }) {
           aria-label="Site"
           className="absolute right-0 z-40 mt-2 w-44 rounded-md border border-border bg-card p-1 shadow-lg"
         >
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="block rounded-sm px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+              aria-current={l.current ? "page" : undefined}
+              className={`block rounded-sm px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted ${
+                l.current ? "font-semibold" : ""
+              }`}
             >
               {l.label}
             </Link>
           ))}
-          {/* Signed-in profile pages, grouped under their own heading. */}
-          {user && (
-            <>
-              <div className="my-1 border-t border-border" />
-              <p className="px-3 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                Your profile
-              </p>
-              {PROFILE_LINKS.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="block rounded-sm px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </>
-          )}
         </nav>
       )}
     </div>

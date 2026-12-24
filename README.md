@@ -33,8 +33,8 @@ schemes, sync them across devices, and share them by link.
   swatch, and the same filters carry between the full list and an individual
   paint in both directions, so nothing is lost on the round trip. They live in
   the URL, so a filtered view is a shareable link — and because they follow you,
-  whatever is currently applied is listed as removable chips at the top of the
-  filter panel, so an inherited filter is never invisible.
+  whatever is currently applied is listed as removable chips above the results,
+  so an inherited filter is never invisible.
 - **Paint scheme visualiser.** Plan a miniature's colour scheme on
   `/visualiser`: Group your paints by element (armour, robes, lenses, etc) and
   preview every element's colours as aligned, optionally-blended vertical bars.
@@ -47,17 +47,17 @@ schemes, sync them across devices, and share them by link.
   paint or enter a custom name + hex. Schemes autosave in your browser and export/import as JSON
   — or sync to your account when signed in.
 - **Example schemes.** The homepage carousels through a few real, recognisable
-  schemes — rendered by the same component the visualiser uses, not a mock-up —
-  and any of them opens straight into the designer to tweak. Each stores
+  schemes — rendered by the same components the visualiser uses, colour wheel
+  included, not a mock-up — and any of them opens straight into the designer to tweak. Each stores
   catalogue paint ids rather than colours, so a hex correction in the paint data
   updates the examples automatically.
 - **Accounts (optional).** Sign in with Google to sync your saved schemes across
   devices; without an account, schemes save to your browser. A **My schemes**
-  page (`/my-schemes`) manages your schemes — rename, duplicate, delete and
+  page (`/my-schemes`) lists your schemes by their colours — rename, duplicate, delete and
   share. Edit on your phone and your laptop picks it up when you switch back to
   it; rename or delete on one device and the others follow rather than ending up
   with a second copy.
-- **My paints.** Keep track of the paints you own and the ones you still want to
+- **My paints.** Keep track of the paints you own and a wishlist of ones to
   buy. Add either from the browse grid, a paint's own page, or the alternatives
   on any paint page; the **My paints** page (`/my-paints`) shows both lists, lets
   you move paints between them, groups them by brand, range, type or colour

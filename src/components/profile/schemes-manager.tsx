@@ -2,35 +2,91 @@
 
 /**
  * The "My schemes" manager (the `/my-schemes` page) — a fuller home for saved
- * schemes than the Visualiser's inline picker. Lists every saved scheme with
- * rename, duplicate, delete, edit (open in the visualiser) and share (publish +
- * copy link).
+ * schemes than the Visualiser's inline picker. A row per scheme: the row opens
+ * it, and everything else you can do to it is in the row's ⋯ menu. Rows rather
+ * than a grid of cards, because people have a lot of schemes.
  *
  * All state is browser-side against Supabase (RLS scopes it to the signed-in
  * user); nothing here runs on the server. It's rendered inside `SignedInGate`,
  * so it can assume there's a signed-in user.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertBanner } from "@/components/alert-banner";
 import { useAuth } from "@/components/auth/auth-provider";
-import { SignedInGate } from "@/components/profile/signed-in-gate";
+import { PRIMARY_BUTTON } from "@/components/controls";
+import { EmptyCard, PageTitle, SignedInGate } from "@/components/profile/signed-in-gate";
+import {
+  CloseIcon,
+  CopyIcon,
+  LinkIcon,
+  MoreIcon,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+} from "@/components/scheme/icons";
+import {
+  BAR_ICON_BUTTON,
+  MENU_DIVIDER,
+  MENU_ITEM,
+  MENU_PANEL,
+} from "@/components/scheme/menu";
+import { SchemeThumbnail } from "@/components/scheme/scheme-thumbnail";
+import { useDisclosure } from "@/hooks/use-disclosure";
 import {
   listSchemes,
   renameScheme,
   deleteScheme,
   duplicateScheme,
 } from "@/lib/data/schemes";
-import { MAX_SCHEME_TITLE } from "@/lib/scheme/types";
+import { importSchemeObject } from "@/lib/scheme/io";
+import type { ResolvedPreset } from "@/lib/scheme/presets";
+import { MAX_SCHEME_TITLE, type SchemeElement } from "@/lib/scheme/types";
+import { uid } from "@/lib/scheme/uid";
 import { useShareActions } from "@/hooks/use-share-actions";
 import { clearBoundScheme } from "@/lib/scheme/local-store";
 import type { SchemeRow } from "@/lib/supabase/types";
 
-export function SchemesManager() {
+export function SchemesManager({
+  examples = [],
+}: {
+  /** Offered to someone signed out, who has nothing of their own to list. */
+  examples?: ResolvedPreset[];
+}) {
   return (
-    <SignedInGate>
+    <SignedInGate
+      title="My schemes"
+      prompt="Sign in to save your schemes"
+      signedOut={examples.length > 0 ? <Examples presets={examples} /> : null}
+    >
       <SchemesList />
     </SignedInGate>
+  );
+}
+
+function Examples({ presets }: { presets: ResolvedPreset[] }) {
+  return (
+    <section aria-labelledby="examples-heading" className="mt-7">
+      <h2
+        id="examples-heading"
+        className="mb-2.5 text-[13px] font-medium text-muted-foreground"
+      >
+        Or open an example
+      </h2>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {presets.map((p) => (
+          <li key={p.slug}>
+            <Link
+              href={`/visualiser?preset=${p.slug}`}
+              className="block overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <SchemeThumbnail elements={p.elements} className="h-[72px]" />
+              <span className="block px-3 py-2.5 text-[13.5px] font-medium">{p.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -74,20 +130,13 @@ function SchemesList() {
 
   return (
     <section aria-label="Saved schemes">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold tracking-tight">
-          Saved schemes{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            ({schemes.length})
-          </span>
-        </h2>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <PageTitle>My schemes</PageTitle>
         {/* `?new=1`, not a bare link: /visualiser opens whatever the editor was
             last holding, so without it "New scheme" reopens your last one. */}
-        <Link
-          href="/visualiser?new=1"
-          className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-        >
-          + New scheme
+        <Link href="/visualiser?new=1" className={PRIMARY_BUTTON}>
+          <PlusIcon />
+          New scheme
         </Link>
       </div>
 
@@ -98,21 +147,20 @@ function SchemesList() {
       {error && <AlertBanner message={error} onDismiss={() => setError(null)} />}
 
       {loading ? (
-        <Panel><p className="text-sm text-muted-foreground">Loading your schemes…</p></Panel>
+        <p className="text-sm text-muted-foreground">Loading your schemes…</p>
       ) : schemes.length === 0 ? (
-        <Panel>
-          <p className="text-sm text-muted-foreground">
-            You haven&apos;t saved any schemes yet.{" "}
-            <Link href="/visualiser" className="text-primary underline-offset-2 hover:underline">
-              Build one in the Visualiser
-            </Link>{" "}
-            and it&apos;ll appear here.
-          </p>
-        </Panel>
+        // Not after a failed load, where "No schemes yet" would be a guess.
+        error ? null : (
+          <EmptyCard title="No schemes yet">
+            <Link href="/visualiser?new=1" className={PRIMARY_BUTTON}>
+              Start one
+            </Link>
+          </EmptyCard>
+        )
       ) : (
-        <ul className="grid gap-3">
+        <ul className="grid gap-2.5">
           {schemes.map((row) => (
-            <SchemeCard
+            <SchemeListRow
               key={row.id}
               row={row}
               onPatch={patch}
@@ -128,7 +176,7 @@ function SchemesList() {
   );
 }
 
-function SchemeCard({
+function SchemeListRow({
   row,
   userId,
   onPatch,
@@ -164,7 +212,10 @@ function SchemeCard({
     setDraft(row.title || "");
     setEditing(true);
     // Focus after the input renders.
-    setTimeout(() => inputRef.current?.select(), 0);
+    setTimeout(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    }, 0);
   };
 
   const cancelRename = () => {
@@ -240,143 +291,174 @@ function SchemeCard({
     }
   };
 
-  const swatches = deriveSwatches(row);
+  const elements = useMemo(() => storedElements(row.data), [row.data]);
+  const title = row.title || "Untitled scheme";
+  const slug = row.is_public ? row.share_slug : null;
+
+  const { open, dismiss, rootRef, buttonProps, panelProps } = useDisclosure();
+  // Publishing swaps "Create public link" for "Copy link", taking the focused
+  // button with it. Copying is what comes next, so focus goes there.
+  const copyRef = useRef<HTMLButtonElement>(null);
+  const asked = useRef(false);
+  useEffect(() => {
+    if (slug && asked.current) copyRef.current?.focus();
+    asked.current = false;
+  }, [slug]);
 
   return (
-    <li className="rounded-xl border border-border bg-card p-3 shadow-sm">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="flex h-8 w-14 flex-none overflow-hidden rounded-md ring-1 ring-inset ring-black/10">
-          {swatches.map((hex, i) => (
-            <i key={i} className="flex-1" style={{ background: hex }} />
-          ))}
-        </span>
+    <li className="flex items-center gap-3.5 rounded-xl border border-border bg-card p-2.5 pr-3 shadow-sm">
+      {/* The name is the link; this is the same one with a bigger target. */}
+      <Link href={href(row.id)} tabIndex={-1} aria-hidden className="flex-none">
+        <SchemeThumbnail
+          elements={elements}
+          className="h-12 w-[120px] rounded-lg sm:w-[168px]"
+        />
+      </Link>
 
-        <div className="min-w-0 flex-1">
-          {editing ? (
-            <input
-              ref={inputRef}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onBlur={() => void commitRename()}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") void commitRename();
-                if (e.key === "Escape") cancelRename();
-              }}
-              aria-label="Scheme name"
-              maxLength={MAX_SCHEME_TITLE}
-              className="w-full rounded-md border border-input bg-background px-2 py-1 text-[15px] font-semibold outline-none focus:border-primary"
-            />
-          ) : (
+      <div className="min-w-0 flex-1">
+        {editing ? (
+          <input
+            ref={inputRef}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={() => void commitRename()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void commitRename();
+              if (e.key === "Escape") cancelRename();
+            }}
+            aria-label="Scheme name"
+            maxLength={MAX_SCHEME_TITLE}
+            className="w-full rounded-md border border-input bg-background px-2 py-0.5 text-base font-semibold outline-none focus:border-primary sm:text-[15px]"
+          />
+        ) : (
+          <Link
+            href={href(row.id)}
+            className="block truncate text-[15px] font-semibold tracking-tight hover:underline"
+          >
+            {title}
+          </Link>
+        )}
+        <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+          <span className="truncate">{formatDate(row.updated_at)}</span>
+          {slug && (
             <Link
-              href={`/visualiser?scheme=${row.id}`}
-              title="Open in the designer"
-              className="block max-w-full truncate text-left text-[15px] font-semibold tracking-tight hover:underline"
+              href={`/scheme/${slug}`}
+              target="_blank"
+              title="Open the shared page"
+              className="inline-flex min-h-6 flex-none items-center gap-1 text-green-700 hover:underline dark:text-green-400 [&_svg]:h-3 [&_svg]:w-3"
             >
-              {row.title || "Untitled scheme"}
+              <LinkIcon />
+              Shared
             </Link>
           )}
-          <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-            {row.is_public ? (
-              <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
-                <span aria-hidden>●</span> Shared
-              </span>
-            ) : (
-              <span>Private</span>
-            )}
-            <span aria-hidden>·</span>
-            <span>updated {formatDate(row.updated_at)}</span>
-          </div>
-        </div>
-
-        <div className="flex w-full flex-none flex-wrap items-center gap-1.5 sm:w-auto">
-          {/* The scheme name itself opens the designer, so this row's job is the
-              one thing that isn't a link. */}
-          <button
-            type="button"
-            onClick={startRename}
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-          >
-            Rename
-          </button>
-          <button
-            type="button"
-            onClick={() => void duplicate()}
-            disabled={busy}
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs text-foreground transition-colors hover:bg-muted disabled:opacity-50"
-          >
-            Duplicate
-          </button>
-          <button
-            type="button"
-            onClick={() => void togglePublished()}
-            disabled={busy || shareBusy}
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs text-foreground transition-colors hover:bg-muted disabled:opacity-50"
-          >
-            {row.is_public ? "Stop sharing" : "Share"}
-          </button>
-          {row.is_public && row.share_slug && (
-            <button
-              type="button"
-              onClick={() => void copyShareLink()}
-              className="rounded-md border border-border px-2.5 py-1.5 text-xs text-foreground transition-colors hover:bg-muted"
-            >
-              {copied ? "Copied!" : "Copy link"}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => void remove()}
-            disabled={busy}
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs text-red-600 transition-colors hover:bg-muted disabled:opacity-50 dark:text-red-400"
-          >
-            Delete
-          </button>
         </div>
       </div>
 
-      {row.is_public && row.share_slug && (
-        <div className="mt-2.5 flex items-center gap-2 rounded-md bg-muted px-2.5 py-1.5">
-          <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-muted-foreground">
-            {sharePath(row.share_slug)}
-          </span>
-          <Link
-            href={`/scheme/${row.share_slug}`}
-            target="_blank"
-            className="flex-none text-[11.5px] text-primary underline-offset-2 hover:underline"
-          >
-            Open ↗
-          </Link>
-        </div>
-      )}
+      <div ref={rootRef} className="relative flex-none">
+        <button
+          {...buttonProps}
+          aria-label={`More actions for ${title}`}
+          title={`More actions for ${title}`}
+          className={`${BAR_ICON_BUTTON} text-muted-foreground hover:text-foreground`}
+        >
+          <MoreIcon />
+        </button>
+        {open && (
+          <div {...panelProps} className={`${MENU_PANEL} right-0 w-[200px]`}>
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                startRename();
+              }}
+              className={MENU_ITEM}
+            >
+              <PencilIcon />
+              Rename
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                void duplicate();
+              }}
+              disabled={busy}
+              className={MENU_ITEM}
+            >
+              <CopyIcon className="h-4 w-4" />
+              Duplicate
+            </button>
+            {/* The link's own actions leave the menu open: copying says so on
+                the button, and publishing is nearly always followed by it. */}
+            {slug ? (
+              <>
+                <button
+                  ref={copyRef}
+                  type="button"
+                  onClick={() => void copyShareLink()}
+                  className={MENU_ITEM}
+                >
+                  <LinkIcon />
+                  {copied ? "Copied!" : "Copy link"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismiss();
+                    void togglePublished();
+                  }}
+                  disabled={busy || shareBusy}
+                  className={MENU_ITEM}
+                >
+                  <CloseIcon />
+                  Stop sharing
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  asked.current = true;
+                  void togglePublished();
+                }}
+                disabled={busy || shareBusy}
+                className={MENU_ITEM}
+              >
+                <LinkIcon />
+                Create public link
+              </button>
+            )}
+            <div className={MENU_DIVIDER} />
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                void remove();
+              }}
+              disabled={busy}
+              className={MENU_ITEM}
+            >
+              <TrashIcon />
+              Delete
+            </button>
+          </div>
+        )}
+      </div>
     </li>
   );
 }
 
 /* -------------------------------------------------------------------- utils */
 
-function Panel({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="rounded-xl border border-border bg-card p-4 shadow-sm">{children}</div>
-  );
-}
+const href = (id: string) => `/visualiser?scheme=${id}`;
 
-/** Element swatches for a stored scheme's `data` (best-effort, defensive). */
-function deriveSwatches(row: SchemeRow): string[] {
-  const els = (row.data as { elements?: Array<{ paints?: Array<{ hex?: string }> }> })?.elements;
-  const hexes: string[] = [];
-  for (const el of els ?? []) {
-    for (const p of el.paints ?? []) {
-      if (typeof p.hex === "string") hexes.push(p.hex);
-      if (hexes.length >= 6) break;
-    }
-    if (hexes.length >= 6) break;
+/** A row's elements, for its thumbnail. Unreadable data just has no picture. */
+function storedElements(data: unknown): SchemeElement[] {
+  try {
+    return importSchemeObject(data, uid).elements;
+  } catch {
+    return [];
   }
-  return hexes.length ? hexes : ["var(--muted)"];
-}
-
-/** The share URL's path, shown as a hint (origin added when copied). */
-function sharePath(slug: string): string {
-  return `/scheme/${slug}`;
 }
 
 function formatDate(iso: string): string {

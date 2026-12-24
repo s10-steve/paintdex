@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { hexToLab, labToLch } from "@/lib/color";
 import {
   pickScatterAxis,
@@ -36,8 +36,11 @@ import {
 import { useSimilarCandidates, NO_FAMILIES } from "@/hooks/use-similar-candidates";
 import { PAINT_BINDERS, PAINT_FORMATS, type Paint, type PaintType } from "@/lib/paints/types";
 import { ActiveFilters } from "./active-filters";
+import { BAR_BUTTON, BAR_SELECT } from "./controls";
 import { PaintFacets } from "./paint-facets";
-import { SimilarList, SimilarListSkeleton, type RenderItem } from "./similar-list";
+import { Segmented } from "./scheme/segmented";
+import type { MatchItem } from "./match-card";
+import { SimilarList, SimilarListSkeleton } from "./similar-list";
 import { SimilarPlot } from "./similar-plot";
 
 export interface SimilarItem {
@@ -58,7 +61,7 @@ interface SimilarColoursProps {
   ranges: string[];
 }
 
-const toRenderItems = (items: SimilarItem[]): RenderItem[] =>
+const toRenderItems = (items: SimilarItem[]): MatchItem[] =>
   items.map(({ paint, distance }) => ({
     id: paint.id,
     hex: paint.hex,
@@ -75,6 +78,11 @@ const toRenderItems = (items: SimilarItem[]): RenderItem[] =>
  * condition away from being a real stall.
  */
 const NO_CANDIDATES: ScatterCandidate[] = [];
+
+const VIEWS = [
+  { value: "list", label: "List" },
+  { value: "plot", label: "Plot" },
+] as const;
 
 export function SimilarColours({
   target,
@@ -93,6 +101,8 @@ export function SimilarColours({
    */
   const [filters, setFilters] = useState<SimilarParamState>(emptySimilarParams);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const filtersId = useId();
+  const matchId = useId();
   /** Null = follow the reference paint's chroma; set = the user chose. */
   const [axisChoice, setAxisChoice] = useState<ScatterAxis | null>(null);
   /**
@@ -219,7 +229,7 @@ export function SimilarColours({
       collectionPending,
     });
 
-  const items: RenderItem[] = useMemo(
+  const items: MatchItem[] = useMemo(
     () =>
       (anyFilter ? (computed ?? []) : toRenderItems(all)).filter(
         (i) => i.distance < cutoff,
@@ -300,36 +310,20 @@ export function SimilarColours({
     );
   };
 
-  /**
-   * Both copies of the sidebar are in the DOM at once — the desktop one is
-   * `hidden md:block`, not unmounted — so anything with an `id` needs a distinct
-   * one per copy. `useId` can't do it: this is one JSX value rendered twice, so a
-   * single component instance and therefore a single generated id. Hence the
-   * explicit suffix. (`PaintFacets` is a real component, so its own `useId` does
-   * give the two copies distinct radio-group names.)
-   */
-  const sidebar = (copy: string) => (
-    <div className="text-sm">
-      <div className="flex items-center justify-between pb-2">
-        <span className="font-semibold">Filters</span>
-        {activeCount > 0 ? (
-          <button
-            type="button"
-            onClick={clearAll}
-            className="text-xs text-primary hover:underline"
-          >
-            Clear all
-          </button>
-        ) : null}
-      </div>
-      {/* Above the groups, so what's applied is visible without scrolling. */}
-      <ActiveFilters chips={chips} onRemove={removeChip} className="pb-3" />
-      <div className="border-b border-border py-3">
-        <label htmlFor={`similar-match-${copy}`} className="text-sm font-semibold">
-          Minimum match
+  // One copy, which a phone's Filters button shows and hides in place — unlike
+  // browse, whose drawer mounts a second one.
+  const sidebar = (
+    <aside
+      id={filtersId}
+      aria-label="Filters"
+      className={mobileOpen ? undefined : "hidden md:block"}
+    >
+      <div className="border-b border-border pb-3.5">
+        <label htmlFor={matchId} className="mb-2 block text-[13.5px] font-semibold">
+          Match
         </label>
         <select
-          id={`similar-match-${copy}`}
+          id={matchId}
           value={minMatch}
           onChange={(e) =>
             commit((prev) => ({
@@ -337,7 +331,7 @@ export function SimilarColours({
               minMatch: e.target.value as MatchValue,
             }))
           }
-          className="mt-2 w-full rounded-lg border border-input bg-card px-2.5 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={`${BAR_SELECT} w-full`}
         >
           {MATCH_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
@@ -376,79 +370,43 @@ export function SimilarColours({
             : undefined
         }
       />
-    </div>
+    </aside>
   );
 
   return (
     <section aria-labelledby="similar-heading">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="similar-heading" className="text-lg font-semibold">
-          {target.name} alternatives
+      <div className="mb-3.5 flex items-center gap-2.5">
+        <h2 id="similar-heading" className="mr-auto text-lg font-semibold tracking-tight">
+          Alternatives
         </h2>
-        <div className="flex items-center gap-2">
-          <div
-            role="group"
-            aria-label="View"
-            className="inline-flex rounded-lg border border-input bg-card p-0.5"
-          >
-            {(
-              [
-                { value: "list", label: "List" },
-                { value: "plot", label: "Plot" },
-              ] as const
-            ).map((o) => (
-              <button
-                key={o.value}
-                type="button"
-                aria-pressed={view === o.value}
-                onClick={() =>
-                  commit((prev) => ({ ...prev, view: o.value as SimilarView }))
-                }
-                className={`rounded-md px-2.5 py-1 text-sm ${
-                  view === o.value
-                    ? "bg-muted font-medium"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((o) => !o)}
-            className="rounded-lg border border-input bg-card px-3 py-1.5 text-sm md:hidden"
-            aria-expanded={mobileOpen}
-          >
-            Filters{activeCount > 0 ? ` (${activeCount})` : ""}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((o) => !o)}
+          className={`${BAR_BUTTON} md:hidden`}
+          aria-expanded={mobileOpen}
+          aria-controls={filtersId}
+        >
+          Filters{" "}
+          {activeCount > 0 ? <span className="text-primary">{activeCount}</span> : null}
+        </button>
+        <Segmented<SimilarView>
+          label="View"
+          value={view}
+          options={VIEWS}
+          onChange={(next) => commit((prev) => ({ ...prev, view: next }))}
+        />
       </div>
 
-      <p className="mb-4 text-sm text-muted-foreground">
-        {view === "list"
-          ? "Ranked by perceptual colour distance (CIEDE2000). Lower ΔE = closer match."
-          : `Every alternative placed by how it differs from ${target.name} — across for ${
-              axis === "hue" ? "hue" : "saturation"
-            }, up for lightness.`}
-      </p>
+      <div className="grid gap-x-8 gap-y-5 md:grid-cols-[216px_minmax(0,1fr)]">
+        {sidebar}
 
-      <div className="flex gap-6">
-        <aside className="hidden w-56 shrink-0 md:block">{sidebar("desktop")}</aside>
-        {mobileOpen ? (
-          <aside className="mb-4 w-full md:hidden">{sidebar("mobile")}</aside>
-        ) : null}
-
-        <div className="min-w-0 flex-1">
-          {/* Mobile only, and only while the drawer is shut: the sidebar copy is
-              unmounted there, so the chips inside it can't do their job. */}
-          {mobileOpen ? null : (
-            <ActiveFilters
-              chips={chips}
-              onRemove={removeChip}
-              className="mb-3 md:hidden"
-            />
-          )}
+        <div className="min-w-0">
+          <ActiveFilters
+            chips={chips}
+            onRemove={removeChip}
+            onClear={clearAll}
+            className="mb-3.5"
+          />
           {collectionFailed ? (
             <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
               <p>
@@ -480,14 +438,13 @@ export function SimilarColours({
               targetLab={targetLab}
               candidates={plotCandidates ?? NO_CANDIDATES}
               axis={axis}
-              axisOverridden={axisChoice !== null}
               onAxisChange={setAxisChoice}
               targetIsNeutral={pickScatterAxis(targetChroma) === "chroma"}
             />
           ) : items.length === 0 ? (
             <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
               {applied.mine
-                ? "None of your paints match these filters. Try a looser minimum match."
+                ? "None of your paints match these filters. Try a looser match."
                 : "No alternatives match these filters. Try widening them."}
             </div>
           ) : (

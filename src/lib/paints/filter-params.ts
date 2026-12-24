@@ -107,11 +107,19 @@ export type MatchValue = (typeof MATCH_VALUES)[number];
 export const COLLECTION_FILTERS = ["owned", "collection"] as const;
 export type CollectionFilter = "" | (typeof COLLECTION_FILTERS)[number];
 
-/** The radio's options, and the chip's words — one string for both. */
-export const COLLECTION_FILTER_OPTIONS: readonly { value: CollectionFilter; label: string }[] = [
-  { value: "", label: "All paints" },
-  { value: "owned", label: "Paints I own" },
-  { value: "collection", label: "Owned or on wishlist" },
+/**
+ * The control's options, and the chip's words — one string for both. `short` is
+ * what fits on the button, where it follows "Owned": it has to stay part of
+ * `label`, which is the button's accessible name.
+ */
+export const COLLECTION_FILTER_OPTIONS: readonly {
+  value: CollectionFilter;
+  label: string;
+  short?: string;
+}[] = [
+  { value: "", label: "All" },
+  { value: "owned", label: "Owned" },
+  { value: "collection", label: "Owned + Wishlist", short: "+ Wishlist" },
 ];
 
 export const collectionFilterLabel = (v: CollectionFilter): string =>

@@ -13,7 +13,7 @@ import type { RoleMeta } from "@/lib/scheme/types";
 export function RoleTag({ role }: { role: RoleMeta }) {
   return (
     <span
-      className="sv-role-tag inline-flex flex-none items-center rounded-full px-1.5 text-[9.5px] font-bold uppercase leading-normal tracking-wide"
+      className="sv-role-tag inline-flex h-[22px] flex-none items-center rounded-full px-2.5 text-[11.5px] font-semibold"
       style={{ ["--role-c" as string]: role.cssVar } as CSSProperties}
     >
       {role.label}

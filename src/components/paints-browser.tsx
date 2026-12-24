@@ -43,14 +43,15 @@ import { PaintSearchBox } from "./paint-search-box";
 import { PaintCard } from "./paint-card";
 import { CollectionToggle } from "./collection/collection-toggle";
 import { PaintFacets } from "./paint-facets";
+import { BAR_BUTTON, BAR_SELECT } from "./controls";
 
 const PAGE = 60;
 
 /** Labels for `SORT_KEYS`, which is the validated vocabulary. */
 const SORT_LABELS: Record<SortKey, string> = {
-  name: "Name (A–Z)",
-  brand: "Brand",
-  lightness: "Lightness",
+  name: "Sort: name",
+  brand: "Sort: brand",
+  lightness: "Sort: lightness",
 };
 
 /** Derive the full facet lists (every present value) from the loaded dataset. */
@@ -359,22 +360,7 @@ export function PaintsBrowser({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const sidebar = (
-    <div className="text-sm">
-      <div className="flex items-center justify-between pb-2">
-        <span className="font-semibold">Filters</span>
-        {activeFilterCount > 0 ? (
-          <button
-            type="button"
-            onClick={clearAll}
-            className="text-xs text-primary hover:underline"
-          >
-            Clear all
-          </button>
-        ) : null}
-      </div>
-      {/* Above the groups, so what's applied is visible without scrolling past
-          a few hundred brand and range checkboxes to find the ticks. */}
-      <ActiveFilters chips={chips} onRemove={removeChip} className="pb-3" />
+    <div>
       <PaintFacets
         options={{
           brands: brandOptions,
@@ -407,73 +393,57 @@ export function PaintsBrowser({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      {/* Search + sort bar */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <PaintSearchBox
-          value={searchText}
-          onChange={onSearchChange}
-          onPick={gotoPaint}
-          paints={paints}
-          loadError={loadError}
-        />
-        <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="sr-only">
-            Sort
-          </label>
-          <select
-            id="sort"
-            value={sort}
-            onChange={(e) =>
-              commit((prev) => ({ ...prev, sort: e.target.value as SortKey }))
-            }
-            className="rounded-lg border border-input bg-card px-3 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {SORT_KEYS.map((key) => (
-              <option key={key} value={key}>
-                {SORT_LABELS[key]}
-              </option>
-            ))}
-          </select>
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen((o) => !o)}
-            className="rounded-lg border border-input bg-card px-3 py-2.5 text-sm md:hidden"
-            aria-expanded={mobileFiltersOpen}
-          >
-            Filters
-            {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
-          </button>
-        </div>
-      </div>
+      <div className="grid gap-8 md:grid-cols-[216px_minmax(0,1fr)]">
+        <aside aria-label="Filters" className="hidden md:block">
+          {sidebar}
+        </aside>
 
-      <div className="flex gap-6">
-        {/* Desktop sidebar */}
-        <aside className="hidden w-60 shrink-0 md:block">{sidebar}</aside>
-
-        <div className="min-w-0 flex-1">
-          {/* Mobile only: the sidebar is behind a closed drawer there, so the
-              chips inside it can't do their job. The desktop copy lives in the
-              sidebar, next to the controls they undo.
-
-              Suppressed while the drawer is open, which renders its own copy of
-              the sidebar. The drawer is a modal now (`useModalDialog` traps Tab
-              and sets `aria-modal`), but `aria-modal` isn't honoured by every
-              screen reader, so a second mounted copy would still put two
-              identical "Remove filter: X" buttons per chip in some trees. */}
-          {mobileFiltersOpen ? null : (
-            <ActiveFilters
-              chips={chips}
-              onRemove={removeChip}
-              className="mb-3 md:hidden"
+        <div className="min-w-0">
+          <div className="mb-3 flex flex-wrap gap-2">
+            <PaintSearchBox
+              value={searchText}
+              onChange={onSearchChange}
+              onPick={gotoPaint}
+              paints={paints}
+              loadError={loadError}
             />
-          )}
-          <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
-            {loading || collectionPending
-              ? "Loading paints…"
-              : `${results.length.toLocaleString()} paint${
-                  results.length === 1 ? "" : "s"
-                }`}
-          </p>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((o) => !o)}
+              className={`${BAR_BUTTON} md:hidden`}
+              aria-expanded={mobileFiltersOpen}
+            >
+              Filters{" "}
+              {activeFilterCount > 0 ? (
+                <span className="text-primary">{activeFilterCount}</span>
+              ) : null}
+            </button>
+            <select
+              aria-label="Sort"
+              value={sort}
+              onChange={(e) =>
+                commit((prev) => ({ ...prev, sort: e.target.value as SortKey }))
+              }
+              className={BAR_SELECT}
+            >
+              {SORT_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {SORT_LABELS[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="mb-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-2">
+            <p className="text-[13px] text-muted-foreground" aria-live="polite">
+              {loading || collectionPending
+                ? "Loading paints…"
+                : `${results.length.toLocaleString()} paint${
+                    results.length === 1 ? "" : "s"
+                  }`}
+            </p>
+            <ActiveFilters chips={chips} onRemove={removeChip} onClear={clearAll} />
+          </div>
 
           {loading || collectionPending ? (
             <div
@@ -483,7 +453,7 @@ export function PaintsBrowser({
               {Array.from({ length: 12 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-32 animate-pulse rounded-lg border border-border bg-muted"
+                  className="h-[164px] animate-pulse rounded-xl border border-border bg-muted"
                 />
               ))}
             </div>
@@ -537,7 +507,7 @@ export function PaintsBrowser({
                     key={p.id}
                     paint={p}
                     query={outgoingQuery}
-                    action={<CollectionToggle paintId={p.id} paintName={p.name} />}
+                    action={<CollectionToggle paintId={p.id} paintName={p.name} reveal />}
                   />
                 ))}
               </div>
@@ -546,9 +516,9 @@ export function PaintsBrowser({
                   <button
                     type="button"
                     onClick={() => setVisible((v) => v + PAGE)}
-                    className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium hover:bg-muted"
+                    className={BAR_BUTTON}
                   >
-                    Show more ({(results.length - visible).toLocaleString()} left)
+                    Show more
                   </button>
                 </div>
               ) : null}
@@ -559,7 +529,7 @@ export function PaintsBrowser({
 
       {/* Mobile filter drawer */}
       {mobileFiltersOpen ? (
-        <MobileFilterDrawer onClose={() => setMobileFiltersOpen(false)}>
+        <MobileFilterDrawer onClear={chips.length > 0 ? clearAll : undefined} onClose={() => setMobileFiltersOpen(false)}>
           {sidebar}
         </MobileFilterDrawer>
       ) : null}
@@ -582,9 +552,12 @@ export function PaintsBrowser({
  */
 function MobileFilterDrawer({
   onClose,
+  onClear,
   children,
 }: {
   onClose: () => void;
+  /** Absent with nothing to clear. The chips' own Clear all is behind this drawer. */
+  onClear?: () => void;
   children: React.ReactNode;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -635,7 +608,20 @@ function MobileFilterDrawer({
         className="absolute right-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto border-l border-border bg-background p-4 shadow-xl"
       >
         <div className="mb-2 flex items-center justify-between">
-          <span className="font-semibold">Filters</span>
+          <span className="mr-auto font-semibold">Filters</span>
+          {onClear ? (
+            <button
+              type="button"
+              onClick={() => {
+                // Unmounts itself once the filters are gone, so hand focus on.
+                closeRef.current?.focus();
+                onClear();
+              }}
+              className="mr-1 rounded-md px-3 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              Clear all
+            </button>
+          ) : null}
           <button
             ref={closeRef}
             type="button"

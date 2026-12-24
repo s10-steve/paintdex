@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The add-to-collection controls: two buttons, "own" and "want".
+ * The add-to-collection controls: two buttons, own and wishlist.
  *
  * Two presentations of one behaviour. `CollectionToggle` is the compact pair
  * overlaid on a browse card or an alternatives row; `CollectionButtons` is the
@@ -14,6 +14,7 @@
  * grid, and hundreds of prompts to sign in would be the loudest thing on the
  * page.
  */
+import { REVEAL } from "../reveal";
 import { useCollection } from "./collection-provider";
 import type { PaintStatus } from "@/lib/supabase/types";
 
@@ -28,7 +29,7 @@ import type { PaintStatus } from "@/lib/supabase/types";
  */
 export const LISTS: Record<PaintStatus, { short: string; long: string; icon: string }> = {
   owned: { short: "Own", long: "paints you own", icon: "✓" },
-  wishlist: { short: "Want", long: "your wishlist", icon: "☆" },
+  wishlist: { short: "Wishlist", long: "your wishlist", icon: "☆" },
 };
 
 /** What clicking a button will do, said as an action. */
@@ -96,6 +97,7 @@ export function CollectionToggle({
   interactive = "focusable",
   size = "md",
   plain = false,
+  reveal = false,
 }: {
   paintId: string;
   /** Included in the accessible name, so a screen reader hears which paint. */
@@ -107,6 +109,12 @@ export function CollectionToggle({
    * layer row it sits on the card, where it was one more box in a dense line.
    */
   plain?: boolean;
+  /**
+   * Wait for the surrounding `group/card` to be pointed at or focused. Only the
+   * offer to add waits: a paint that's in a list always shows which one, because
+   * hiding that would hide whether you already own it.
+   */
+  reveal?: boolean;
 }) {
   const { enabled } = useCollection();
   const { status, press } = useToggleHandlers(paintId);
@@ -120,7 +128,7 @@ export function CollectionToggle({
       className={
         plain
           ? "flex"
-          : "flex gap-1 rounded-md bg-card/90 p-0.5 shadow-sm ring-1 ring-border backdrop-blur-sm"
+          : `flex rounded-lg bg-card p-0.5 shadow-sm ring-1 ring-border ${reveal && !status ? REVEAL : ""}`
       }
       aria-hidden={pointerOnly || undefined}
     >
@@ -148,12 +156,15 @@ export function CollectionToggle({
             // input's blur closes the list 120ms later — a click handler would
             // fire too late, on an element that has already gone.
             {...(pointerOnly ? { onMouseDown: act } : { onClick: act })}
-            className={`flex ${SIZES[size]} items-center justify-center rounded font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`flex ${SIZES[size]} items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? plain
-                  ? "bg-primary/15 text-primary"
-                  : "bg-primary text-primary-foreground"
-                : `text-muted-foreground hover:text-foreground ${plain ? "hover:bg-foreground/10" : "hover:bg-muted"}`
+                ? "bg-primary/15 text-primary"
+                : `text-muted-foreground hover:text-foreground ${plain ? "hover:bg-foreground/10" : "hover:bg-muted"} ${
+                    // The other list's button, on a card already in one.
+                    reveal && status
+                      ? "hidden group-hover/card:flex group-focus-within/card:flex [@media(hover:none)]:flex"
+                      : ""
+                  }`
             }`}
           >
             <span aria-hidden>{LISTS[list].icon}</span>
@@ -165,9 +176,9 @@ export function CollectionToggle({
 }
 
 /**
- * The labelled version for `/paints/[id]`, where there is room for the buttons
- * to carry text and for the current state to be stated rather than implied by a
- * highlight.
+ * The labelled version for `/paints/[id]`, where there is room for words. The
+ * filled-in button is the whole of the state: a line under it saying "In the
+ * paints you own" only repeated it.
  */
 export function CollectionButtons({ paintId }: { paintId: string }) {
   const { enabled } = useCollection();
@@ -176,40 +187,29 @@ export function CollectionButtons({ paintId }: { paintId: string }) {
   if (!enabled) return null;
 
   return (
-    <div className="mt-4">
-      <div className="flex gap-2">
-        {(Object.keys(LISTS) as PaintStatus[]).map((list) => {
-          const active = status === list;
-          const label = actionLabel(list, active);
-          return (
-            <button
-              key={list}
-              type="button"
-              aria-pressed={active}
-              aria-label={label}
-              title={label}
-              onClick={() => press(list)}
-              className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                active
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-foreground hover:bg-muted"
-              }`}
-            >
-              <span aria-hidden>{LISTS[list].icon} </span>
-              {LISTS[list].short}
-            </button>
-          );
-        })}
-      </div>
-      {/* `role="status"` rather than a bare span: the buttons' own accessible
-          names change on press, so this is a summary, not the only signal. */}
-      <p role="status" className="mt-1.5 text-xs text-muted-foreground">
-        {status === "owned"
-          ? "In the paints you own."
-          : status === "wishlist"
-            ? "On your wishlist."
-            : "Not in your collection."}
-      </p>
+    <div className="flex flex-none gap-2">
+      {(Object.keys(LISTS) as PaintStatus[]).map((list) => {
+        const active = status === list;
+        const label = actionLabel(list, active);
+        return (
+          <button
+            key={list}
+            type="button"
+            aria-pressed={active}
+            aria-label={label}
+            title={label}
+            onClick={() => press(list)}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              active
+                ? "border-primary bg-primary/10 text-primary"
+                : "border-border text-foreground hover:bg-muted"
+            }`}
+          >
+            <span aria-hidden>{LISTS[list].icon}</span>
+            {LISTS[list].short}
+          </button>
+        );
+      })}
     </div>
   );
 }

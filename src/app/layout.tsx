@@ -69,12 +69,22 @@ export default function RootLayout({
             <CollectionProvider>
               <SiteHeader />
               <div className="flex-1">{children}</div>
-              <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
-                <p className="mx-auto max-w-2xl px-4">
-                  Paintdex is not affiliated with any paint manufacturer or game
-                  publisher. Brand, product and faction names are trademarks of their
-                  respective owners. Example schemes are unofficial fan recipes.
-                </p>
+              <footer className="border-t border-border py-6 text-[12.5px] text-muted-foreground">
+                <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-3 px-4">
+                  <p className="max-w-[72ch]">
+                    Not affiliated with any paint manufacturer or game publisher.
+                    Brand, product and faction names are trademarks of their
+                    respective owners. Example schemes are unofficial fan recipes.
+                  </p>
+                  <a
+                    href="https://github.com/s10-steve/paintdex"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground hover:underline"
+                  >
+                    Fix a paint on GitHub
+                  </a>
+                </div>
               </footer>
             </CollectionProvider>
           </AuthProvider>

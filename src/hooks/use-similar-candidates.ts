@@ -14,7 +14,7 @@ import type { ScatterCandidate } from "@/lib/paints/scatter";
 import type { Lab } from "@/lib/color";
 import type { Paint, PaintWithLab } from "@/lib/paints/types";
 import type { SimilarParamState, SimilarView } from "@/lib/paints/filter-params";
-import type { RenderItem } from "@/components/similar-list";
+import type { MatchItem } from "@/components/match-card";
 
 /** The panel has no colour-family control, so it never narrows by family. */
 const NO_FAMILIES: Set<string> = new Set();
@@ -28,7 +28,7 @@ export type SimilarCandidates = {
   /** Facet values that still yield results, or null before the dataset lands. */
   availability: FacetAvailability | null;
   /** The re-ranked ΔE list, or null while the precomputed one is still valid. */
-  computed: RenderItem[] | null;
+  computed: MatchItem[] | null;
   /** The plot's own candidate set, or null when the plot isn't showing. */
   plotCandidates: ScatterCandidate[] | null;
   /** True while a view genuinely needs data that hasn't arrived. */
@@ -153,7 +153,7 @@ export function useSimilarCandidates({
   // `excludeDiscontinued` is off under the collection filter for the same reason
   // as the universe gate: `universe` has already decided, and yours stay in.
   const excludeDiscontinued = !includeDiscontinued && !inCollection;
-  const computed = useMemo<RenderItem[] | null>(() => {
+  const computed = useMemo<MatchItem[] | null>(() => {
     if (!anyFilter || !universe || collectionPending) return null;
     return findSimilar(candidatesFor(universe), targetWithLab, {
       limit: LIST_LIMIT,

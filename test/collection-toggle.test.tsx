@@ -192,15 +192,14 @@ describe("CollectionButtons", () => {
     expect(screen.queryAllByRole("button")).toHaveLength(0);
   });
 
-  it("states the current list in words, not just as a highlight", () => {
+  it("marks the list the paint is in", () => {
     status = "owned";
     render(<CollectionButtons paintId="p1" />);
-    expect(screen.getByRole("status").textContent).toBe("In the paints you own.");
-  });
-
-  it("says so when the paint isn't in the collection", () => {
-    render(<CollectionButtons paintId="p1" />);
-    expect(screen.getByRole("status").textContent).toBe("Not in your collection.");
+    const own = screen.getByLabelText("Remove from paints you own");
+    expect(own.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByLabelText("Add to your wishlist").getAttribute("aria-pressed"),
+    ).toBe("false");
   });
 
   it("shows a visible label matching what it announces", () => {

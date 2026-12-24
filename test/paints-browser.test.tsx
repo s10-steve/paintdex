@@ -20,7 +20,7 @@
  * followed.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act, within } from "@testing-library/react";
 import type { BrowsePaint } from "@/lib/paints/types";
 
 let currentParams = new URLSearchParams();
@@ -363,29 +363,29 @@ describe("the active-filter chips", () => {
 });
 
 /**
- * The mobile chip row and the mobile drawer both render chips, and the drawer is
- * a plain overlay — no `aria-modal`, no focus trap — so both stay in the
- * accessibility tree and the Tab order when it's open. Two identical
- * "Remove filter: X" buttons per chip is the regression this pins.
+ * The chips used to be drawn in the sidebar and again above the grid, with a
+ * guard to keep the filters drawer from adding a third copy: identical "Remove
+ * filter: X" buttons, all of them in the Tab order.
  */
-describe("the mobile chip row and the filters drawer don't double up", () => {
-  const removeButtons = (name: string) =>
-    screen.queryAllByRole("button", { name: `Remove filter: ${name}` });
+describe("the chips are drawn once", () => {
+  const removeButtons = () =>
+    screen.queryAllByRole("button", { name: "Remove filter: Warhammer" });
 
-  it("shows one chip per filter with the drawer shut", () => {
+  it("whether the filters drawer is shut or open", () => {
     renderAt("brand=Warhammer");
-    // The sidebar copy (`hidden md:block`, so display:none but still queryable
-    // by role in jsdom) plus the mobile row.
-    expect(removeButtons("Warhammer").length).toBe(2);
+    expect(removeButtons()).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(removeButtons()).toHaveLength(1);
   });
 
-  it("does not add a third copy when the drawer opens", () => {
+  it("and the drawer has its own way to clear them, being on top of them", () => {
     renderAt("brand=Warhammer");
-    const before = removeButtons("Warhammer").length;
     fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
-    // The drawer mounts its own sidebar copy; the mobile row steps aside so the
-    // total doesn't grow.
-    expect(removeButtons("Warhammer").length).toBe(before);
+    fireEvent.click(
+      within(screen.getByRole("dialog")).getByRole("button", { name: "Clear all" }),
+    );
+    expect(new URLSearchParams(writtenQuery()).get("brand")).toBeNull();
   });
 });
 

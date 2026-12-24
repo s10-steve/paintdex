@@ -49,13 +49,13 @@ afterEach(() => {
 });
 
 describe("HomeSchemeCarousel", () => {
-  it("shows the first scheme, with its designer link", () => {
+  it("shows the first scheme, linking to it in the visualiser", () => {
     stubMatchMedia(false);
     render(<HomeSchemeCarousel presets={presets} />);
 
     expect(heading()).toBe(presets[0].title);
     expect(
-      screen.getByRole("link", { name: /open in the designer/i }).getAttribute("href"),
+      screen.getByRole("link", { name: presets[0].title }).getAttribute("href"),
     ).toBe(`/visualiser?preset=${presets[0].slug}`);
   });
 
@@ -110,7 +110,7 @@ describe("HomeSchemeCarousel", () => {
 
     // Focus lands on the link inside the slide, never the region itself — which
     // is why the component listens in the capture phase.
-    fireEvent.focus(screen.getByRole("link", { name: /open in the designer/i }));
+    fireEvent.focus(screen.getByRole("link", { name: presets[0].title }));
     await act(async () => {
       vi.advanceTimersByTime(20_000);
     });

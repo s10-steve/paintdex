@@ -15,8 +15,8 @@ import {
   type ScatterLayout,
 } from "@/lib/paints/scatter";
 import { useElementWidth } from "@/hooks/use-element-width";
-import { MatchBadge } from "./match-badge";
-import { CollectionToggle } from "./collection/collection-toggle";
+import { MatchCard } from "./match-card";
+import { Segmented } from "./scheme/segmented";
 
 interface SimilarPlotProps {
   /**
@@ -29,9 +29,7 @@ interface SimilarPlotProps {
   targetLab: readonly [number, number, number];
   candidates: ScatterCandidate[];
   axis: ScatterAxis;
-  /** Null while the axis is still following the reference paint's chroma. */
-  axisOverridden: boolean;
-  onAxisChange: (axis: ScatterAxis | null) => void;
+  onAxisChange: (axis: ScatterAxis) => void;
   /** True when the reference paint is too neutral for its hue angle to mean much. */
   targetIsNeutral: boolean;
 }
@@ -75,6 +73,14 @@ const sizeFor = (measured: number) => {
 const Y_LABEL_W = 20;
 const Y_LABEL_GAP = 6;
 
+const VERTICAL = "rotate-180 [writing-mode:vertical-rl]";
+
+/** Doubles as the x-axis's label, so it reads as one and sits where one goes. */
+const AXES = [
+  { value: "hue", label: "Hue shift" },
+  { value: "chroma", label: "Saturation" },
+] as const;
+
 const fmtSigned = (n: number, unit: string) =>
   `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n))}${unit}`;
 
@@ -85,7 +91,6 @@ export function SimilarPlot({
   targetLab,
   candidates,
   axis,
-  axisOverridden,
   onAxisChange,
   targetIsNeutral,
 }: SimilarPlotProps) {
@@ -132,88 +137,34 @@ export function SimilarPlot({
     focusMark(Math.min(points.length - 1, Math.max(0, next)));
   };
 
-  // End-of-axis swatches: the actual extreme candidates, which say what "left"
-  // and "right" mean far better than a word can. "cooler/warmer" would be a lie —
-  // from red, increasing hue heads to yellow; from blue, to purple.
-  //
-  // `spread` is the largest |ax| in the data, and everything below reads it rather
-  // than `layout.x.max`. The domain is not the data: `fitAroundZero` pads both ends
-  // to the floor when candidates are tightly clustered, so a padded bound describes
-  // a range that may contain no candidates at all.
-  //
-  // The lightness axis gets the same treatment for the same reasons: `darkEnd`
-  // and `lightEnd` come from the candidates, never from `layout.y`.
-  const { lowEnd, highEnd, spread, darkEnd, lightEnd } = useMemo(() => {
-    if (!points.length) {
-      return { lowEnd: null, highEnd: null, spread: 0, darkEnd: null, lightEnd: null };
-    }
-    let lo = points[0];
-    let hi = points[0];
-    let dark = points[0];
-    let light = points[0];
-    let max = 0;
-    for (const p of points) {
-      if (p.ax < lo.ax) lo = p;
-      if (p.ax > hi.ax) hi = p;
-      if (p.dl < dark.dl) dark = p;
-      if (p.dl > light.dl) light = p;
-      max = Math.max(max, Math.abs(p.ax));
-    }
-    return { lowEnd: lo, highEnd: hi, spread: max, darkEnd: dark, lightEnd: light };
-  }, [points]);
+  // Which ends of the axes have anything in them, for the words beside them.
+  // Read from the candidates, never the domain: `fitAroundZero` pads both ends to
+  // a floor, so a padded bound can describe a range nothing is in. Three slightly
+  // more saturated paints give `x.min = -2.5` with nothing muted anywhere.
+  const ends = useMemo(
+    () => ({
+      darker: points.some((p) => p.dl < 0),
+      lighter: points.some((p) => p.dl > 0),
+      muted: points.some((p) => p.ax < 0),
+      vivid: points.some((p) => p.ax > 0),
+    }),
+    [points],
+  );
 
   const unit = axisUnit(axis);
-  const axisTitle = axis === "hue" ? "Hue shift" : "Saturation";
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div
-          role="group"
-          aria-label="Horizontal axis"
-          className="inline-flex rounded-lg border border-input bg-card p-0.5"
-        >
-          {(
-            [
-              { value: "hue", label: "Hue shift" },
-              { value: "chroma", label: "Saturation" },
-            ] as const
-          ).map((o) => (
-            <button
-              key={o.value}
-              type="button"
-              aria-pressed={axis === o.value}
-              onClick={() => onAxisChange(o.value)}
-              className={`rounded-md px-2.5 py-1 text-sm ${
-                axis === o.value
-                  ? "bg-muted font-medium"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-        {axisOverridden ? (
-          <button
-            type="button"
-            onClick={() => onAxisChange(null)}
-            className="text-xs text-primary hover:underline"
-          >
-            Use the suggested axis
-          </button>
-        ) : null}
-      </div>
-
       {targetIsNeutral && axis === "hue" ? (
         <p className="mb-3 rounded-lg border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
-          {targetName} is nearly neutral, so its hue angle isn&rsquo;t reliable —
-          positions on this axis are close to arbitrary. Saturation is the more
-          useful axis for this paint.
+          This paint is close to neutral, so hue shift says little about it.
+          Saturation is the better axis.
         </p>
       ) : null}
 
-      <figure className="m-0">
+      {/* Capped at the plot's widest (720) plus its label strip, or the strip
+          drifts away from a plot centred in a wider column. */}
+      <figure className="m-0 max-w-[746px]">
         {/* The y-axis label is a sibling of the measured box, never a wrapper:
             `boxRef` must keep measuring the plot column alone, or `sizeFor`
             would size the plot to a width that includes this strip and the
@@ -223,51 +174,9 @@ export function SimilarPlot({
             className="flex flex-none flex-col items-center justify-between py-1 text-xs text-muted-foreground"
             style={{ width: Y_LABEL_W }}
           >
-            {/* End words and swatches only once there are candidates to describe:
-                with everything filtered out there is no darkest or lightest, and
-                bare ▲/▼ beside an empty plot label nothing. */}
-            {points.length ? (
-              <span className="flex flex-col items-center gap-1">
-                {lightEnd ? (
-                  <span
-                    className="h-3 w-3 rounded-sm border border-border"
-                    style={{ backgroundColor: lightEnd.hex }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-                {/* Same guard as the chroma ends: only claim "lighter" when a
-                    candidate actually is. The word runs vertically; the fallback
-                    arrow does not, or it would be rotated onto its side. */}
-                {lightEnd && lightEnd.dl > 0 ? (
-                  <span className="[writing-mode:vertical-rl] rotate-180">
-                    {LIGHTNESS_ENDS[1]}
-                  </span>
-                ) : (
-                  <span>▲</span>
-                )}
-              </span>
-            ) : null}
-            <span className="[writing-mode:vertical-rl] rotate-180 font-medium">
-              Lightness
-            </span>
-            {points.length ? (
-              <span className="flex flex-col items-center gap-1">
-                {darkEnd && darkEnd.dl < 0 ? (
-                  <span className="[writing-mode:vertical-rl] rotate-180">
-                    {LIGHTNESS_ENDS[0]}
-                  </span>
-                ) : (
-                  <span>▼</span>
-                )}
-                {darkEnd ? (
-                  <span
-                    className="h-3 w-3 rounded-sm border border-border"
-                    style={{ backgroundColor: darkEnd.hex }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </span>
-            ) : null}
+            <span className={VERTICAL}>{ends.lighter ? LIGHTNESS_ENDS[1] : ""}</span>
+            <span className={`${VERTICAL} font-medium text-foreground`}>Lightness</span>
+            <span className={VERTICAL}>{ends.darker ? LIGHTNESS_ENDS[0] : ""}</span>
           </div>
           <div ref={boxRef} className="relative min-w-0 flex-1">
             {layout ? (
@@ -425,7 +334,12 @@ export function SimilarPlot({
                         setHovered(i);
                       }}
                       onBlur={() => setHovered(null)}
-                      onMouseEnter={() => setHovered(i)}
+                      // Active too, so the panel below stays on this paint once the
+                      // pointer leaves the plot for the panel's own controls.
+                      onMouseEnter={() => {
+                        setHovered(i);
+                        setActive(i);
+                      }}
                       className={`absolute rounded-md border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         p.hueUncertain
                           ? "border-dashed border-[var(--foreground)]/60"
@@ -453,80 +367,25 @@ export function SimilarPlot({
         </div>
 
         {/* The x-axis label sits below the whole row, indented by the y strip's
-            width plus the gap so it spans the plot and not the label column —
-            which also keeps the y strip's own end swatches level with the plot
-            rather than with this row. */}
+            width plus the gap so it spans the plot and not the label column. */}
         <div
-          className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground"
-          style={{ marginLeft: Y_LABEL_W + Y_LABEL_GAP }}
+          className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs text-muted-foreground"
+          style={{ paddingLeft: Y_LABEL_W + Y_LABEL_GAP }}
         >
-          <span className="flex items-center gap-1.5">
-            {lowEnd ? (
-              <span
-                className="h-3 w-3 rounded-sm border border-border"
-                style={{ backgroundColor: lowEnd.hex }}
-                aria-hidden="true"
-              />
-            ) : null}
-            {/* Only claim "more muted" when a candidate actually is. Checking the
-                domain instead would lie whenever it was padded to the floor: a set
-                of three slightly-more-saturated paints yields x.min = -2.5 with
-                nothing muted anywhere in it. Both ends need the same guard, since
-                the padding is symmetric. */}
-            {axis === "chroma" && lowEnd && lowEnd.ax < 0 ? CHROMA_ENDS[0] : "◀"}
-          </span>
-          <span className="font-medium">
-            {axisTitle}
-            {unit ? ` (${unit})` : ""}
-          </span>
-          <span className="flex items-center gap-1.5">
-            {axis === "chroma" && highEnd && highEnd.ax > 0 ? CHROMA_ENDS[1] : "▶"}
-            {highEnd ? (
-              <span
-                className="h-3 w-3 rounded-sm border border-border"
-                style={{ backgroundColor: highEnd.hex }}
-                aria-hidden="true"
-              />
-            ) : null}
+          <span>{axis === "chroma" && ends.muted ? CHROMA_ENDS[0] : ""}</span>
+          <Segmented label="Horizontal axis" value={axis} options={AXES} onChange={onAxisChange} />
+          <span className="text-right">
+            {axis === "chroma" && ends.vivid ? CHROMA_ENDS[1] : ""}
           </span>
         </div>
 
         {/* Fixed detail panel rather than a floating tooltip: it can't overflow
-            the plot, and hover, focus and touch all drive the same thing. */}
-        <div className="mt-3 min-h-[76px] rounded-lg border border-border bg-card p-3">
+            the plot, and hover, focus and touch all drive the same thing. It is
+            also where the collection toggle lives: a mark is 24px, with no room
+            for two buttons on each of up to 120 of them. */}
+        <div className="mt-3 min-h-[84px]">
           {detail ? (
-            // Same shape as a list card: the name takes the full width beside
-            // the swatch and the badge drops to the row below, so a long name
-            // can't squeeze the pill.
-            <div className="flex items-start gap-3">
-              <span
-                className="h-10 w-10 shrink-0 rounded-md border border-border"
-                style={{ backgroundColor: detail.hex }}
-                aria-hidden="true"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium [overflow-wrap:anywhere]">
-                  {detail.name}
-                </span>
-                <span className="mt-1 flex items-start justify-between gap-2">
-                  <span className="min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]">
-                    {detail.brand} · {detail.range}
-                  </span>
-                  <MatchBadge distance={detail.distance} />
-                </span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">
-                  {describePoint(detail, axis)}
-                </span>
-              </span>
-              {/* The collection toggle lives here and not on the marks. A mark
-                  is 24px and WCAG 2.5.8 spacing is already what caps how many
-                  fit; hanging two buttons off each of up to 120 of them would
-                  break that outright. The panel is driven by hover, focus and
-                  touch alike, so this is reachable by every route the marks
-                  are — including the keyboard, since arrowing through the
-                  ranking updates it. */}
-              <CollectionToggle paintId={detail.id} paintName={detail.name} />
-            </div>
+            <MatchCard item={detail} linkQuery={linkQuery} />
           ) : (
             <p className="text-sm text-muted-foreground">
               No alternatives match these filters. Try widening them.
@@ -534,29 +393,24 @@ export function SimilarPlot({
           )}
         </div>
 
-        <figcaption className="mt-2 text-xs text-muted-foreground">
-          Alternatives to {targetName}, placed by{" "}
-          {axis === "hue" ? "hue shift" : "saturation"} across and lightness up.{" "}
-          {targetName} is the ringed swatch, on the zero lines.
-          {layout && layout.omittedCount > 0
-            ? ` Showing the ${points.length} closest of ${
-                points.length + layout.omittedCount
-              } matches.`
-            : ""}
-          {layout && layout.x.floored
-            ? ` These are all within ${Math.max(1, Math.round(spread))}${unit} of ${
-                axis === "hue" ? "hue" : "saturation"
-              }, so marks are spread apart to stay clickable.`
-            : ""}
-          {layout && layout.overlapping > 0
-            ? ` ${layout.overlapping} mark${
-                layout.overlapping === 1 ? "" : "s"
-              } sit too close to separate and stay partly hidden — the list view shows every match.`
-            : ""}
+        {/* What the plot leaves out is always said: marks over the cap, and
+            marks too tightly packed to pull apart. */}
+        <figcaption className="mt-2.5 text-xs text-muted-foreground">
+          {[
+            layout && layout.omittedCount > 0
+              ? `Closest ${points.length} of ${points.length + layout.omittedCount}`
+              : "",
+            layout && layout.overlapping > 0
+              ? `${layout.overlapping} partly hidden by others`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
           <span className="sr-only">
             {" "}
-            Press Tab to enter the plot, then the arrow keys to move from the
-            closest match to the loosest.
+            Alternatives to {targetName}, placed by {axis === "hue" ? "hue shift" : "saturation"}{" "}
+            across and lightness up. Press Tab to enter the plot, then the arrow keys to move
+            from the closest match to the loosest.
           </span>
         </figcaption>
       </figure>

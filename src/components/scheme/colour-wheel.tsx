@@ -35,6 +35,46 @@ const DOT =
   "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card transition-opacity motion-reduce:transition-none";
 const RINGED = "outline-2 outline-foreground";
 
+/** The empty wheel, filling its `relative` parent. */
+function WheelFace() {
+  return (
+    <>
+      <div className="absolute inset-0 rounded-full" style={{ background: WHEEL_RING }} />
+      <div className="absolute inset-[9px] rounded-full bg-card" />
+      <div
+        className="absolute inset-[9px] rounded-full opacity-10"
+        style={{ background: WHEEL_RING }}
+      />
+    </>
+  );
+}
+
+/**
+ * The wheel as a picture: a dot per element and nothing to point at, for the
+ * homepage's examples. Hidden from assistive tech for the card's reason, too:
+ * it repeats what the bars beside it have already said in words.
+ */
+export function StaticWheel({ elements }: { elements: SchemeElement[] }) {
+  return (
+    <div aria-hidden data-testid="static-wheel" className="relative aspect-square w-full">
+      <WheelFace />
+      {elementDots(elements).map((d) => (
+        <span
+          key={d.elementId}
+          className={DOT}
+          style={{
+            left: `${d.x}%`,
+            top: `${d.y}%`,
+            width: d.size,
+            height: d.size,
+            background: d.hex,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function ColourWheel({
   elements,
   mode,
@@ -83,12 +123,7 @@ export function ColourWheel({
           className="relative aspect-square w-full max-w-[290px] flex-none self-center @md:w-[46%]"
           onPointerDown={clear}
         >
-          <div className="absolute inset-0 rounded-full" style={{ background: WHEEL_RING }} />
-          <div className="absolute inset-[9px] rounded-full bg-card" />
-          <div
-            className="absolute inset-[9px] rounded-full opacity-10"
-            style={{ background: WHEEL_RING }}
-          />
+          <WheelFace />
 
           {byElement &&
             averages.map((d) => (

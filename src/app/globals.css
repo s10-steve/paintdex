@@ -107,15 +107,12 @@ body {
    A few bits that are awkward as pure Tailwind: the colour-mixed role tag,
    the range-slider thumb, and the native colour-input swatch. Each reads its
    accent from an inline `--role-c` (role tag) or the theme `--primary`. */
-.sv-role-tag {
-  color: var(--role-c);
-  background: color-mix(in srgb, var(--role-c) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--role-c) 34%, transparent);
-}
-/* The editor's role pill, which is the select itself. The text leans on the
+/* The share page's role label, and the editor's, which is the select itself. The
+   text leans on the
    foreground because the plain role colours are too light to read as words on
    their own tint in light mode; the options get the page's own colours, since
    some browsers draw the list with whatever the select inherited. */
+.sv-role-tag,
 .sv-role-select {
   color: color-mix(in srgb, var(--role-c) 70%, var(--foreground));
   background: color-mix(in srgb, var(--role-c) 15%, transparent);

@@ -182,7 +182,7 @@ export function Bar({
    * over the `h-[340px]` class.
    */
   heightPx?: number;
-  /** The "4 paints" caption. The editor drops it: the paints are listed beside it. */
+  /** The "4 paints" caption. Dropped wherever the paints themselves are listed. */
   showCount?: boolean;
 }) {
   const { segs, overlays } = useMemo(() => barModel(element.paints), [element.paints]);
@@ -300,13 +300,8 @@ export function SchemeBars({
   const { hovered, hover, tooltip } = useBarHover();
   return (
     <>
-      <div className="overflow-x-auto px-4 pb-2 pt-5">
-        <div className="flex min-h-[360px] items-start gap-3">
-          <div className="flex h-[340px] flex-none flex-col items-end justify-between pr-1">
-            <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] uppercase tracking-widest text-muted-foreground">
-              highlight → base
-            </span>
-          </div>
+      <div className="overflow-x-auto p-5">
+        <div className="flex items-start gap-3">
           {elements.map((element, i) => (
             <Bar
               key={element.id}
@@ -315,6 +310,7 @@ export function SchemeBars({
               blend={blend}
               hovered={hovered}
               hover={hover}
+              showCount={false}
             />
           ))}
         </div>

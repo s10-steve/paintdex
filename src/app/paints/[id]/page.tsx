@@ -8,7 +8,8 @@ import {
 } from "@/lib/paints/load";
 import { BROWSE_INDEX_URL } from "@/lib/paints/browse-index";
 import { formerBrand } from "@/lib/paints/brand-aliases";
-import { contrastText } from "@/lib/color";
+import { makerLabel } from "@/lib/paints/maker-label";
+import { facetLabel } from "@/lib/paints/facet-availability";
 import { PAINT_TYPES, VALUE_LABELS, type Paint, type PaintWithLab } from "@/lib/paints/types";
 import { CopyHex } from "@/components/copy-hex";
 import { SimilarColours, type SimilarItem } from "@/components/similar-colours";
@@ -90,7 +91,14 @@ export default async function PaintDetailPage({
     a.localeCompare(b),
   );
 
-  const fg = contrastText(paint.hex);
+  const type = VALUE_LABELS[paint.type] ?? paint.type;
+  const facts: [string, string][] = [
+    ["Type", paint.metallic ? `${type}, metallic` : type],
+    ["Format", VALUE_LABELS[paint.format]],
+    ["Binder", VALUE_LABELS[paint.binder]],
+    ["Colour", facetLabel("families", paint.family)],
+    ...(paint.discontinued ? [["Status", "Discontinued"] as [string, string]] : []),
+  ];
 
   // BreadcrumbList reflects the Home → Browse → paint path. Deliberately not a
   // Product node: these paints aren't sold on Paintdex (no offers/review/
@@ -122,7 +130,7 @@ export default async function PaintDetailPage({
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       {/* SimilarColours fetches the browse index unconditionally (to re-rank on
           filter and to grey out dead facets), so this adds no bytes — it just
           stops the download waiting on the client component to mount. Matters
@@ -136,62 +144,39 @@ export default async function PaintDetailPage({
       <JsonLd data={jsonLd} />
       <BackToBrowse />
 
-      <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <section className="mb-8 grid overflow-hidden rounded-xl border border-border bg-card shadow-sm md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div
-          className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-border p-6"
-          style={{ backgroundColor: paint.hex, color: fg }}
+          className="flex min-h-[180px] items-end p-3.5 md:min-h-[220px]"
+          style={{ backgroundColor: paint.hex }}
         >
-          <span className="text-xl font-semibold">{paint.name}</span>
-          <span className="mt-1 font-mono text-sm opacity-80">{paint.hex}</span>
+          <CopyHex hex={paint.hex} />
         </div>
 
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{paint.name}</h1>
-          <p className="mt-1 text-muted-foreground">{paint.brand}</p>
+        <div className="flex flex-col justify-between gap-6 p-5 md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3.5">
+            <div className="min-w-0">
+              <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight [overflow-wrap:anywhere]">
+                {paint.name}
+              </h1>
+              <p className="mt-1 text-[15px] text-muted-foreground">
+                {makerLabel(paint)} · {paint.ranges ? paint.ranges.join(", ") : paint.range}
+              </p>
+            </div>
+            {/* A client component in a server page: it renders nothing until
+                someone is signed in, so the prerendered HTML is unchanged. */}
+            <CollectionButtons paintId={paint.id} />
+          </div>
 
-          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted-foreground">Range</dt>
-            <dd>{paint.ranges ? paint.ranges.join(", ") : paint.range}</dd>
-            <dt className="text-muted-foreground">Type</dt>
-            <dd>
-              {VALUE_LABELS[paint.type] ?? paint.type}
-              {paint.metallic ? (
-                <span className="ml-2 rounded-md bg-muted px-1.5 py-0.5 text-xs">
-                  Metallic
-                </span>
-              ) : null}
-            </dd>
-            <dt className="text-muted-foreground">Format</dt>
-            <dd>
-              {VALUE_LABELS[paint.format]} · {VALUE_LABELS[paint.binder]}
-            </dd>
-            <dt className="text-muted-foreground">Colour family</dt>
-            <dd className="capitalize">{paint.family}</dd>
-            {paint.code ? (
-              <>
-                <dt className="text-muted-foreground">Code</dt>
-                <dd className="font-mono">{paint.code}</dd>
-              </>
-            ) : null}
-            <dt className="text-muted-foreground">Hex</dt>
-            <dd>
-              <CopyHex hex={paint.hex} />
-            </dd>
+          <dl className="flex flex-wrap gap-x-9 gap-y-3 text-sm">
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-xs text-muted-foreground">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
+            ))}
           </dl>
-
-          {/* A client component in a server page: it renders nothing until
-              someone is signed in, so the prerendered HTML is unchanged. */}
-          <CollectionButtons paintId={paint.id} />
-
-          {paint.discontinued ? (
-            <p className="mt-4 inline-block rounded-md bg-muted px-2.5 py-1 text-sm text-muted-foreground">
-              This paint is discontinued.
-            </p>
-          ) : null}
         </div>
-      </div>
-
-      <hr className="my-8 border-border" />
+      </section>
 
       <SimilarColours
         target={toPaint(paint)}
