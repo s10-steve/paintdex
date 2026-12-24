@@ -1,24 +1,22 @@
 import { ciede2000 } from "@/lib/color";
-import type { BrowsePaint, PaintBinder, PaintFormat, PaintType, PaintWithLab } from "./types";
-// Re-exported so existing importers don't churn; the canonical definition lives
-// with the other URL vocabularies, since `sort` is validated on read.
-export { SORT_KEYS, DEFAULT_SORT, type SortKey } from "./filter-params";
-import type { SortKey } from "./filter-params";
+import type { BrowsePaint, PaintWithLab } from "./types";
+import type { MetallicFilter, SortKey } from "./filter-params";
 import { matchesFacets, type FacetSelection } from "./facet-availability";
 import { formerBrand } from "./brand-aliases";
 
+/** What `filterPaints` narrows by. Browse's URL state fits it as it stands. */
 export interface PaintFilters {
   search?: string;
-  brands?: string[];
-  ranges?: string[];
-  types?: PaintType[];
-  formats?: PaintFormat[];
-  binders?: PaintBinder[];
-  families?: string[];
+  brands?: Iterable<string>;
+  ranges?: Iterable<string>;
+  types?: Iterable<string>;
+  formats?: Iterable<string>;
+  binders?: Iterable<string>;
+  families?: Iterable<string>;
   /** Discontinued paints are hidden unless this is true. */
   includeDiscontinued?: boolean;
   /** Restrict by metallic finish: `only` metallics, or `exclude` them. */
-  metallic?: "only" | "exclude";
+  metallic?: MetallicFilter;
   /**
    * Only these paint ids — the user's collection, from `collectionIds`. Members
    * are kept whether or not they're discontinued; see `effectiveFacets`.
@@ -26,10 +24,7 @@ export interface PaintFilters {
   inCollection?: ReadonlySet<string> | null;
 }
 
-/**
- * `PaintFilters` (arrays, optional `metallic`) → the `FacetSelection` the shared
- * predicate takes (sets, `""` for "any finish").
- */
+/** `PaintFilters`, everything optional → the `FacetSelection` the shared predicate takes. */
 function toFacetSelection(filters: PaintFilters): FacetSelection {
   return {
     brands: new Set(filters.brands ?? []),
@@ -52,7 +47,7 @@ function toFacetSelection(filters: PaintFilters): FacetSelection {
  * its paint: "panel line dark brown" reaches "Panel Line Accent Color: Dark
  * Brown", where a single contiguous substring test would not.
  */
-export function searchTokens(search?: string): string[] {
+function searchTokens(search?: string): string[] {
   const q = search?.trim().toLowerCase();
   if (!q) return [];
   return q.split(/\s+/);
@@ -87,7 +82,7 @@ function scoreMatch(paint: BrowsePaint, tokens: string[], query: string): number
 
 /**
  * Filter + sort paints. Facets combine with AND across categories and OR within
- * a category (e.g. brand=Citadel OR Vallejo) AND (type=base OR layer).
+ * a category, e.g. (brand=Warhammer OR Vallejo) AND (type=wash OR ink).
  * Pure and synchronous — safe to run on every keystroke over the full dataset.
  */
 export function filterPaints(
@@ -149,7 +144,6 @@ export interface SimilarPaint {
 
 export interface SimilarOptions {
   limit?: number;
-  excludeSameBrand?: boolean;
   /** Exclude discontinued paints from suggestions (default true). */
   excludeDiscontinued?: boolean;
 }
@@ -161,12 +155,11 @@ export interface SimilarOptions {
 export function findSimilar(
   paints: PaintWithLab[],
   target: PaintWithLab,
-  { limit = 12, excludeSameBrand = false, excludeDiscontinued = true }: SimilarOptions = {},
+  { limit = 12, excludeDiscontinued = true }: SimilarOptions = {},
 ): SimilarPaint[] {
   const scored: SimilarPaint[] = [];
   for (const p of paints) {
     if (p.id === target.id) continue;
-    if (excludeSameBrand && p.brand === target.brand) continue;
     if (excludeDiscontinued && p.discontinued) continue;
     scored.push({ paint: p, distance: ciede2000(target.lab, p.lab) });
   }

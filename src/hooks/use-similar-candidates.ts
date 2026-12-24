@@ -13,11 +13,27 @@ import {
 import type { ScatterCandidate } from "@/lib/paints/scatter";
 import type { Lab } from "@/lib/color";
 import type { Paint, PaintWithLab } from "@/lib/paints/types";
-import type { SimilarParamState, SimilarView } from "@/lib/paints/filter-params";
+import type { SimilarParamState } from "@/lib/paints/filter-params";
 import type { MatchItem } from "@/components/match-card";
 
 /** The panel has no colour-family control, so it never narrows by family. */
-const NO_FAMILIES: Set<string> = new Set();
+export const NO_FAMILIES: Set<string> = new Set();
+
+/** A ranked paint, down to what a card renders from. */
+export const toMatchItem = ({
+  paint,
+  distance,
+}: {
+  paint: Paint;
+  distance: number;
+}): MatchItem => ({
+  id: paint.id,
+  hex: paint.hex,
+  name: paint.name,
+  brand: paint.brand,
+  range: paint.range,
+  distance,
+});
 
 /** How many matches the ΔE list shows. */
 const LIST_LIMIT = 16;
@@ -75,8 +91,7 @@ export function useSimilarCandidates({
    */
   collectionPending?: boolean;
 }): SimilarCandidates {
-  const { brands: selBrands, types: selTypes, ranges: selRanges, formats: selFormats, binders: selBinders } = filters;
-  const { metallic, view, includeDiscontinued } = filters;
+  const { view, includeDiscontinued } = filters;
 
   const { paints, loadError } = useBrowseIndex();
 
@@ -129,19 +144,13 @@ export function useSimilarCandidates({
    */
   const candidatesFor = useMemo(() => {
     const selection: FacetSelection = {
-      brands: selBrands,
-      types: selTypes,
-      ranges: selRanges,
-      formats: selFormats,
-      binders: selBinders,
+      ...filters,
       families: NO_FAMILIES,
-      metallic,
       includeDiscontinued: true,
-      mine: "",
       inCollection,
     };
     return (pool: PaintWithLab[]) => pool.filter((p) => matchesFacets(p, selection));
-  }, [selBrands, selTypes, selRanges, selFormats, selBinders, metallic, inCollection]);
+  }, [filters, inCollection]);
 
   const targetWithLab = useMemo<PaintWithLab>(
     // family isn't needed by findSimilar; a placeholder keeps the type honest.
@@ -158,14 +167,7 @@ export function useSimilarCandidates({
     return findSimilar(candidatesFor(universe), targetWithLab, {
       limit: LIST_LIMIT,
       excludeDiscontinued,
-    }).map(({ paint, distance }) => ({
-      id: paint.id,
-      hex: paint.hex,
-      name: paint.name,
-      brand: paint.brand,
-      range: paint.range,
-      distance,
-    }));
+    }).map(toMatchItem);
   }, [anyFilter, universe, collectionPending, candidatesFor, targetWithLab, excludeDiscontinued]);
 
   /**
@@ -190,15 +192,7 @@ export function useSimilarCandidates({
       excludeDiscontinued,
     })
       .filter(({ distance }) => distance < cutoff)
-      .map(({ paint, distance }) => ({
-        id: paint.id,
-        name: paint.name,
-        brand: paint.brand,
-        range: paint.range,
-        hex: paint.hex,
-        lab: paint.lab,
-        distance,
-      }));
+      .map((match) => ({ ...toMatchItem(match), lab: match.paint.lab }));
   }, [view, universe, collectionPending, candidatesFor, targetWithLab, cutoff, excludeDiscontinued]);
 
   // The list only waits on the dataset when a filter forces a re-rank; the plot
@@ -208,5 +202,3 @@ export function useSimilarCandidates({
 
   return { loadError, availability, computed, plotCandidates, awaitingData };
 }
-
-export { NO_FAMILIES, type SimilarView };

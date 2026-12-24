@@ -249,7 +249,7 @@ export function LayerRow({
         >
           Note
         </button>
-        <IconBtn label="Remove paint" danger onClick={onRemove}>
+        <IconBtn label="Remove paint" onClick={onRemove}>
           ✕
         </IconBtn>
       </div>
@@ -307,7 +307,6 @@ export function LayerRow({
                   {slot > 0 ? (
                     <IconBtn
                       label={`Remove ${c.name} from the mix`}
-                      danger
                       onClick={() => onRemoveMix(slot - 1)}
                     >
                       ✕

@@ -6,14 +6,11 @@ import {
   clearStoredScheme,
   readLocalDoc,
   writeLocalDoc,
-  SCHEME_STORE_KEY,
   type SchemeBinding,
 } from "@/lib/scheme/local-store";
 import { uid } from "@/lib/scheme/uid";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
 import type { WheelMode } from "@/lib/scheme/wheel";
-
-export { SCHEME_STORE_KEY };
 
 export type LocalScheme = {
   /** The scheme being edited. */

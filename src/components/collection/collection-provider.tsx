@@ -38,7 +38,7 @@ import {
 import type { PaintStatus } from "@/lib/supabase/types";
 
 export type CollectionMap = ReadonlyMap<string, PaintStatus>;
-export type CollectionPhase = "off" | "loading" | "ready" | "failed";
+type CollectionPhase = "off" | "loading" | "ready" | "failed";
 
 export interface CollectionValue {
   /** Whether the collection features should appear at all. */

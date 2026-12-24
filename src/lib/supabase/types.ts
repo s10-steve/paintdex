@@ -14,7 +14,7 @@ export type StoredScheme = ExportShape;
 // implicit index signature, so they aren't assignable to `Record<string,
 // unknown>` — which silently fails supabase-js's `GenericSchema` constraint and
 // collapses the client's schema (and thus insert/update types) to `never`.
-export type ProfileRow = {
+type ProfileRow = {
   id: string;
   username: string | null;
   created_at: string;
@@ -30,7 +30,7 @@ export type SchemeRow = {
   /**
    * Object name in the `scheme-photos` bucket, or null. A column rather than a
    * field inside `data`, so it stays out of `canonicalScheme()`'s dirty check
-   * and out of what `duplicateScheme` copies.
+   * and out of what duplicating a scheme copies.
    */
   photo_path: string | null;
   /**

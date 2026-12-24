@@ -68,7 +68,7 @@ export interface PaintRecord {
   range: string;
   /** All product lines the paint appears in, when more than one. */
   ranges?: string[];
-  /** Normalized finish. */
+  /** What the paint does, comparable across brands. */
   type: PaintType;
   /** Uppercase hex string, e.g. "#231F20". */
   hex: string;

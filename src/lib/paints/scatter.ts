@@ -76,7 +76,7 @@ export const MAX_POINTS = 120;
  * Well above 1 because marks are allowed to crowd; below the ~1.4 where a hex
  * packing turns into continuous fill.
  */
-export const AREA_BUDGET = 0.5;
+const AREA_BUDGET = 0.5;
 
 /** Largest number of marks that stays legible in a plot of this size. */
 export function capForArea(
@@ -91,10 +91,10 @@ export function capForArea(
 }
 
 /* Relaxation tuning. */
-export const MAX_ITERATIONS = 60;
-export const SEPARATION_STRENGTH = 0.5;
+const MAX_ITERATIONS = 60;
+const SEPARATION_STRENGTH = 0.5;
 /** Largest per-point movement (px) below which a pass counts as settled. */
-export const SETTLE_EPSILON = 0.25;
+const SETTLE_EPSILON = 0.25;
 /**
  * Hard ceiling on how far a mark may sit from the truth, in mark radii.
  *
@@ -171,7 +171,7 @@ export interface ScatterPoint {
   hueUncertain: boolean;
 }
 
-export interface ScatterAxisSpec {
+interface ScatterAxisSpec {
   min: number;
   max: number;
   ticks: number[];

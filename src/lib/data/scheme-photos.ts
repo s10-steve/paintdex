@@ -17,10 +17,10 @@
  *   "read published" policy, so it succeeds only while the scheme is published.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getSupabase } from "@/lib/supabase/client";
+import { client } from "./client";
 import type { Database } from "@/lib/supabase/types";
 
-export const SCHEME_PHOTO_BUCKET = "scheme-photos";
+const SCHEME_PHOTO_BUCKET = "scheme-photos";
 
 /**
  * How long a share page's signed URL is good for.
@@ -29,13 +29,7 @@ export const SCHEME_PHOTO_BUCKET = "scheme-photos";
  * serves a URL that has already expired, and short enough that a link copied
  * out of the page's HTML stops working long before the share link itself would.
  */
-export const SIGNED_URL_TTL_SECONDS = 60 * 60;
-
-function client() {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase is not configured.");
-  return supabase;
-}
+const SIGNED_URL_TTL_SECONDS = 60 * 60;
 
 /**
  * Where a scheme's photo lives.
@@ -44,7 +38,7 @@ function client() {
  * or the "own folder" policies reject the write, and a replacement must land on
  * the same object or every re-upload would orphan the last one.
  */
-export function schemePhotoPath(userId: string, schemeId: string): string {
+function schemePhotoPath(userId: string, schemeId: string): string {
   return `${userId}/${schemeId}.jpg`;
 }
 

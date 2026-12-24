@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The header's two drop-downs — the phone nav and the account menu — as
+ * The site's drop-downs — the header's two, the scheme and profile pages' — as
  * *disclosures*: a button that shows and hides a panel of ordinary links and
  * buttons, which Tab walks like anything else on the page.
  *

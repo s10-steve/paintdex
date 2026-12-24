@@ -7,9 +7,6 @@ import {
   PAINT_BINDERS,
   PAINT_FORMATS,
   type BrowsePaint,
-  type PaintBinder,
-  type PaintFormat,
-  type PaintType,
 } from "@/lib/paints/types";
 import {
   BROWSE_CLEARABLE,
@@ -18,25 +15,21 @@ import {
   SORT_KEYS,
   clearParams,
   collectionFilterLabel,
-  effectiveFacets,
   readBrowseParams,
   sanitiseSharedFacets,
   writeBrowseParams,
   type BrowseParamState,
   type SortKey,
 } from "@/lib/paints/filter-params";
-import {
-  type FacetKind,
-  computeAvailability,
-  facetOptions,
-} from "@/lib/paints/facet-availability";
+import { allFacetOptions, computeAvailability } from "@/lib/paints/facet-availability";
 import {
   describeBrowseFilters,
+  withoutChip,
   type ActiveFilterChip,
 } from "@/lib/paints/active-filters";
-import { collectionIds } from "@/lib/paints/collection-filter";
+import { replaceQuery } from "@/lib/url";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
-import { useCollection } from "./collection/collection-provider";
+import { useCollectionFilter } from "@/hooks/use-collection-filter";
 import { useModalDialog } from "@/hooks/use-modal-dialog";
 import { ActiveFilters } from "./active-filters";
 import { PaintSearchBox } from "./paint-search-box";
@@ -54,7 +47,6 @@ const SORT_LABELS: Record<SortKey, string> = {
   lightness: "Sort: lightness",
 };
 
-/** Derive the full facet lists (every present value) from the loaded dataset. */
 interface PaintsBrowserProps {
   /**
    * The facet universe, from the build-time catalogue.
@@ -96,24 +88,10 @@ export function PaintsBrowser({
     return sanitiseSharedFacets(fromUrl, { brands, ranges });
   }, [searchParams, brands, ranges]);
 
-  /**
-   * What's applied, as opposed to what the URL says: `?mine=` takes part only
-   * once there's a collection to take part — see `effectiveFacets`. Reads (the
-   * grid, availability, chips, the count) use this; writes (`commit`, the heal
-   * effect) keep using `filters`, so a signed-out visit never strips `mine`
-   * from the URL and signing in puts it straight into effect.
-   */
-  const collection = useCollection();
-  const collectionOn = collection.phase !== "off";
-  const applied = useMemo(() => effectiveFacets(filters, collectionOn), [filters, collectionOn]);
-  const inCollection =
-    applied.mine && collection.phase === "ready"
-      ? collectionIds(collection.entries, applied.mine)
-      : null;
-  const collectionPending = !!applied.mine && collection.phase === "loading";
-  const collectionFailed = !!applied.mine && collection.phase === "failed";
-
-  const { metallic, includeDiscontinued, sort } = applied;
+  // Writes (`commit`, the heal effect) keep using `filters`; see the hook.
+  const { applied, inCollection, pending, failed, enabled, reload } =
+    useCollectionFilter(filters);
+  const { sort } = applied;
   const q = filters.search;
 
   // Local search text so typing stays snappy; committed to the URL (debounced).
@@ -150,16 +128,7 @@ export function PaintsBrowser({
     searchParamsRef.current = searchParams;
   }, [searchParams]);
 
-  const applyParams = (params: URLSearchParams) => {
-    const qs = params.toString();
-    // Update the URL through the History API rather than router.replace. On
-    // this statically-generated page, router.replace is a no-op when the page
-    // was hard-loaded with query params (e.g. arriving from the homepage search
-    // form at /paints?q=…), which left filters and search stuck. pushState/
-    // replaceState integrate with the App Router and reliably sync
-    // useSearchParams, so the results update as expected.
-    window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
-  };
+  const applyParams = (params: URLSearchParams) => replaceQuery(params, pathname);
 
   /**
    * The one place filter state reaches the URL.
@@ -169,24 +138,14 @@ export function PaintsBrowser({
    * never disturbs an in-flight search debounce — while guaranteeing every facet
    * is serialised the same way the paint page serialises it.
    */
-  const commit = (mut: (prev: BrowseParamState) => BrowseParamState) => {
+  const commit = (patch: Partial<BrowseParamState>) => {
     // The ref, not `searchParams` — which lags a `replaceState` by a render.
     // With the prop, a facet toggled in the gap between a search debounce
     // firing and React re-rendering rebuilt `q` from the pre-debounce
     // `filters.search` and wiped the search that had just been committed. That
     // is the mirror image of the bug this ref was added to fix.
-    applyParams(writeBrowseParams(searchParamsRef.current, mut(filters)));
+    applyParams(writeBrowseParams(searchParamsRef.current, { ...filters, ...patch }));
   };
-
-  /** Toggle one value in a multi-select facet. */
-  const toggleFacet =
-    (key: FacetKind) => (value: string) =>
-      commit((prev) => {
-        const next = new Set(prev[key]);
-        if (next.has(value)) next.delete(value);
-        else next.add(value);
-        return { ...prev, [key]: next };
-      });
 
   const onSearchChange = (value: string) => {
     setSearchText(value);
@@ -240,10 +199,15 @@ export function PaintsBrowser({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, filters]);
 
-  const clearAll = () => {
+  /** Empty the box, and any search it hasn't sent yet. */
+  const resetSearch = () => {
     cancelSearchTimer();
     setSearchPending(false);
     setSearchText("");
+  };
+
+  const clearAll = () => {
+    resetSearch();
     // Clear the controls in front of you, preserve everything else. Notably this
     // now keeps `sort` — which was always excluded from the active-filter count,
     // yet was being wiped — along with any `match`/`view` carried in from a paint
@@ -261,22 +225,10 @@ export function PaintsBrowser({
     () =>
       filterPaints(
         paints ?? [],
-        {
-          search: q,
-          brands: [...applied.brands],
-          ranges: [...applied.ranges],
-          types: [...applied.types] as PaintType[],
-          formats: [...applied.formats] as PaintFormat[],
-          binders: [...applied.binders] as PaintBinder[],
-          families: [...applied.families],
-          includeDiscontinued,
-          // PaintFilters wants the finish absent rather than empty.
-          metallic: metallic || undefined,
-          inCollection,
-        },
+        { ...applied, inCollection },
         sort,
       ),
-    [paints, q, applied, includeDiscontinued, metallic, sort, inCollection],
+    [paints, applied, sort, inCollection],
   );
 
   // Incremental rendering; reset to the first page whenever the query changes.
@@ -298,57 +250,13 @@ export function PaintsBrowser({
     [paints, applied, inCollection],
   );
 
-  const brandOptions = facetOptions(brands, available?.brands ?? null, applied.brands, "brands");
-  const familyOptions = facetOptions(families, available?.families ?? null, applied.families, "families");
-  const typeOptions = facetOptions(types, available?.types ?? null, applied.types, "types");
-  const formatOptions = facetOptions(PAINT_FORMATS, available?.formats ?? null, applied.formats, "formats");
-  const binderOptions = facetOptions(PAINT_BINDERS, available?.binders ?? null, applied.binders, "binders");
-  const rangeOptions = facetOptions(ranges, available?.ranges ?? null, applied.ranges, "ranges");
-
-  /**
-   * Undo one chip. Every branch goes through a writer that already exists, so
-   * the summary is a second *view* of the filter state, never a second way to
-   * write it.
-   */
   const chips = describeBrowseFilters(applied);
   const removeChip = (c: ActiveFilterChip) => {
-    switch (c.kind) {
-      case "mine":
-        commit((prev) => ({ ...prev, mine: "" }));
-        break;
-      case "brands":
-      case "ranges":
-      case "types":
-      case "formats":
-      case "binders":
-      case "families":
-        toggleFacet(c.kind)(c.value);
-        break;
-      case "metallic":
-        commit((prev) => ({ ...prev, metallic: "" }));
-        break;
-      case "discontinued":
-        commit((prev) => ({ ...prev, includeDiscontinued: false }));
-        break;
-      case "search":
-        // Same steps `clearAll` takes: the input is uncontrolled by the URL
-        // between debounces, so dropping `q` alone would leave the typed text
-        // sitting in the box and the pending timer about to put it back.
-        cancelSearchTimer();
-        setSearchPending(false);
-        setSearchText("");
-        commit((prev) => ({ ...prev, search: "" }));
-        break;
-      // The panel's ΔE cutoff has no control on this page, so it can't be a chip
-      // here. `describeBrowseFilters` never emits one.
-      case "minMatch":
-        break;
-    }
+    // The input runs ahead of the URL while a debounce is pending, so dropping
+    // `q` alone would leave the typed text in the box and about to come back.
+    if (c.kind === "search") resetSearch();
+    commit(withoutChip(filters, c));
   };
-
-  // The chip list's length rather than a separate tally, so the badge, the
-  // chips and the Clear-all gate can't disagree about what's applied.
-  const activeFilterCount = chips.length;
 
   /**
    * The query every card link carries, so browse's filters follow the click. Built
@@ -360,35 +268,16 @@ export function PaintsBrowser({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const sidebar = (
-    <div>
-      <PaintFacets
-        options={{
-          brands: brandOptions,
-          ranges: rangeOptions,
-          types: typeOptions,
-          formats: formatOptions,
-          binders: binderOptions,
-          families: familyOptions,
-        }}
-        selected={applied}
-        onToggle={(key, value) => toggleFacet(key)(value)}
-        onMetallic={(value) => commit((prev) => ({ ...prev, metallic: value }))}
-        onDiscontinued={(value) =>
-          commit((prev) => ({ ...prev, includeDiscontinued: value }))
-        }
-        // Hidden while "only paints I own" is on: your discontinued paints are
-        // shown regardless, so the box would do nothing.
-        show={{ discontinued: !applied.mine }}
-        collection={
-          collection.enabled
-            ? {
-                value: applied.mine,
-                onChange: (value) => commit((prev) => ({ ...prev, mine: value })),
-              }
-            : undefined
-        }
-      />
-    </div>
+    <PaintFacets
+      options={allFacetOptions(
+        { brands, ranges, types, formats: PAINT_FORMATS, binders: PAINT_BINDERS, families },
+        available,
+        applied,
+      )}
+      selected={applied}
+      onChange={commit}
+      show={{ family: true, discontinued: true, collection: enabled }}
+    />
   );
 
   return (
@@ -414,16 +303,14 @@ export function PaintsBrowser({
               aria-expanded={mobileFiltersOpen}
             >
               Filters{" "}
-              {activeFilterCount > 0 ? (
-                <span className="text-primary">{activeFilterCount}</span>
+              {chips.length > 0 ? (
+                <span className="text-primary">{chips.length}</span>
               ) : null}
             </button>
             <select
               aria-label="Sort"
               value={sort}
-              onChange={(e) =>
-                commit((prev) => ({ ...prev, sort: e.target.value as SortKey }))
-              }
+              onChange={(e) => commit({ sort: e.target.value as SortKey })}
               className={BAR_SELECT}
             >
               {SORT_KEYS.map((key) => (
@@ -436,7 +323,7 @@ export function PaintsBrowser({
 
           <div className="mb-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-2">
             <p className="text-[13px] text-muted-foreground" aria-live="polite">
-              {loading || collectionPending
+              {loading || pending
                 ? "Loading paints…"
                 : `${results.length.toLocaleString()} paint${
                     results.length === 1 ? "" : "s"
@@ -445,7 +332,7 @@ export function PaintsBrowser({
             <ActiveFilters chips={chips} onRemove={removeChip} onClear={clearAll} />
           </div>
 
-          {loading || collectionPending ? (
+          {loading || pending ? (
             <div
               className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
               aria-hidden="true"
@@ -466,7 +353,7 @@ export function PaintsBrowser({
                 Check your connection and try refreshing the page.
               </p>
             </div>
-          ) : collectionFailed ? (
+          ) : failed ? (
             <div className="rounded-lg border border-dashed border-border p-10 text-center text-muted-foreground">
               <p className="font-medium text-foreground">Couldn’t load your paints</p>
               <p className="mt-1 text-sm">
@@ -475,7 +362,7 @@ export function PaintsBrowser({
               </p>
               <button
                 type="button"
-                onClick={() => void collection.reload()}
+                onClick={() => void reload()}
                 className="mt-4 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
               >
                 Try again
@@ -489,7 +376,7 @@ export function PaintsBrowser({
               <p className="mt-1 text-sm">
                 Try clearing some filters or a different search term.
               </p>
-              {activeFilterCount > 0 ? (
+              {chips.length > 0 ? (
                 <button
                   type="button"
                   onClick={clearAll}
@@ -582,13 +469,10 @@ function MobileFilterDrawer({
   // here, not two.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    if (mq.matches) {
-      closeHandler.current();
-      return;
-    }
     const update = () => {
       if (mq.matches) closeHandler.current();
     };
+    update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);

@@ -15,7 +15,7 @@ import type { SchemeRow } from "@/lib/supabase/types";
  */
 const freshShareToken = () => makeShareToken(crypto.getRandomValues(new Uint8Array(5)));
 
-export type ShareActions = {
+type ShareActions = {
   /** True while a publish/unpublish request is in flight. */
   shareBusy: boolean;
   /** True for a moment after the link is copied, for the button's feedback. */
@@ -106,4 +106,22 @@ export function useShareActions({
   }, [row]);
 
   return { shareBusy, copied, togglePublished, copyShareLink };
+}
+
+/**
+ * Publishing swaps the "Create public link" button for the link itself, taking
+ * the focus with it. Copying is what comes next, so focus goes there: put
+ * `copyRef` on the copy button, and call `expectLink` before publishing.
+ */
+export function useFocusNewLink(slug: string | null) {
+  const copyRef = useRef<HTMLButtonElement>(null);
+  const asked = useRef(false);
+  useEffect(() => {
+    if (slug && asked.current) copyRef.current?.focus();
+    asked.current = false;
+  }, [slug]);
+  const expectLink = () => {
+    asked.current = true;
+  };
+  return { copyRef, expectLink };
 }

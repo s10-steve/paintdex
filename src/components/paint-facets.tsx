@@ -3,41 +3,30 @@
 import type { FacetKind, FacetOption } from "@/lib/paints/facet-availability";
 import {
   COLLECTION_FILTER_OPTIONS,
-  type CollectionFilter,
-  type MetallicFilter,
+  toggled,
   type SharedFacets,
 } from "@/lib/paints/filter-params";
 import { FAMILY_COLOURS } from "@/lib/paints/family-colours";
 import { FacetGroup } from "./facet-group";
 import { Segmented } from "./scheme/segmented";
 
-export interface PaintFacetsProps {
-  options: {
-    brands: FacetOption[];
-    ranges: FacetOption[];
-    types: FacetOption[];
-    formats: FacetOption[];
-    binders: FacetOption[];
-    families: FacetOption[];
-  };
-  selected: SharedFacets & { families: Set<string> };
-  onToggle: (key: FacetKind, value: string) => void;
-  onMetallic: (value: MetallicFilter) => void;
-  onDiscontinued: (value: boolean) => void;
+type SelectedFacets = SharedFacets & { families: Set<string> };
+
+interface PaintFacetsProps {
+  options: Record<FacetKind, FacetOption[]>;
+  selected: SelectedFacets;
+  /** Called with just the facet that changed. */
+  onChange: (patch: Partial<SelectedFacets>) => void;
   /**
-   * Groups to hide. Omitted keys default to shown.
+   * Which of the optional groups to show. "Your paints" is for when the
+   * collection is enabled, so a signed-out visitor never sees it (nor sees it
+   * flash in and out while auth resolves).
    *
    * Stated explicitly rather than inferred from an empty option list: `FacetGroup`
    * renders nothing for zero options, so relying on that would make "this page has
    * no such control" indistinguishable from "the catalogue hasn't loaded yet".
    */
-  show?: { family?: boolean; discontinued?: boolean };
-  /**
-   * The "Your paints" choice — passed only when the collection is enabled, so
-   * a signed-out visitor never sees it (nor sees it flash in and out while auth
-   * resolves). The value is the *effective* one, so it matches the chip.
-   */
-  collection?: { value: CollectionFilter; onChange: (value: CollectionFilter) => void };
+  show: { family: boolean; discontinued: boolean; collection: boolean };
 }
 
 const COLLECTION_CHOICES = COLLECTION_FILTER_OPTIONS.map(({ value, label, short }) => ({
@@ -66,18 +55,19 @@ const FINISHES = [
 export function PaintFacets({
   options,
   selected,
-  onToggle,
-  onMetallic,
-  onDiscontinued,
+  onChange,
   show,
-  collection,
 }: PaintFacetsProps) {
-  const showFamily = show?.family !== false;
-  const showDiscontinued = show?.discontinued !== false;
+  /** What every group of checkboxes takes. */
+  const group = (kind: FacetKind) => ({
+    options: options[kind],
+    selected: selected[kind],
+    onToggle: (value: string) => onChange({ [kind]: toggled(selected[kind], value) }),
+  });
 
   return (
     <>
-      {collection ? (
+      {show.collection ? (
         // First, because it's the coarsest cut and the one a signed-in painter
         // reaches for — "what do I already have that's close?" — before
         // narrowing by brand inside it.
@@ -86,57 +76,22 @@ export function PaintFacets({
           <Segmented
             full
             label="Your paints"
-            value={collection.value}
+            value={selected.mine}
             options={COLLECTION_CHOICES}
-            onChange={collection.onChange}
+            onChange={(mine) => onChange({ mine })}
           />
         </div>
       ) : null}
       {/* Brand and colour are what people filter by, so they start open; the
           rest start closed, and a closed group still shows how many are ticked. */}
-      <FacetGroup
-        title="Brand"
-        options={options.brands}
-        selected={selected.brands}
-        onToggle={(v) => onToggle("brands", v)}
-      />
-      {showFamily ? (
-        <FacetGroup
-          title="Colour"
-          options={options.families}
-          selected={selected.families}
-          onToggle={(v) => onToggle("families", v)}
-          dots={FAMILY_COLOURS}
-        />
+      <FacetGroup title="Brand" {...group("brands")} />
+      {show.family ? (
+        <FacetGroup title="Colour" {...group("families")} dots={FAMILY_COLOURS} />
       ) : null}
-      <FacetGroup
-        title="Type"
-        options={options.types}
-        selected={selected.types}
-        onToggle={(v) => onToggle("types", v)}
-        defaultOpen={false}
-      />
-      <FacetGroup
-        title="Range"
-        options={options.ranges}
-        selected={selected.ranges}
-        onToggle={(v) => onToggle("ranges", v)}
-        defaultOpen={false}
-      />
-      <FacetGroup
-        title="Format"
-        options={options.formats}
-        selected={selected.formats}
-        onToggle={(v) => onToggle("formats", v)}
-        defaultOpen={false}
-      />
-      <FacetGroup
-        title="Binder"
-        options={options.binders}
-        selected={selected.binders}
-        onToggle={(v) => onToggle("binders", v)}
-        defaultOpen={false}
-      />
+      <FacetGroup title="Type" {...group("types")} defaultOpen={false} />
+      <FacetGroup title="Range" {...group("ranges")} defaultOpen={false} />
+      <FacetGroup title="Format" {...group("formats")} defaultOpen={false} />
+      <FacetGroup title="Binder" {...group("binders")} defaultOpen={false} />
       <div className="border-b border-border pb-3.5 pt-3">
         <h3 className="mb-2 text-[13.5px] font-semibold">Finish</h3>
         <Segmented
@@ -144,16 +99,18 @@ export function PaintFacets({
           label="Finish"
           value={selected.metallic}
           options={FINISHES}
-          onChange={onMetallic}
+          onChange={(metallic) => onChange({ metallic })}
         />
       </div>
-      {showDiscontinued ? (
+      {/* Your own discontinued paints are shown regardless, so with "Your paints"
+          on the box would do nothing. */}
+      {show.discontinued && !selected.mine ? (
         <label className="flex min-h-[26px] cursor-pointer items-center gap-2 px-1 pt-3 text-[13.5px]">
           <input
             type="checkbox"
             className="accent-[var(--primary)]"
             checked={selected.includeDiscontinued}
-            onChange={() => onDiscontinued(!selected.includeDiscontinued)}
+            onChange={(e) => onChange({ includeDiscontinued: e.target.checked })}
           />
           Include discontinued
         </label>

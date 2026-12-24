@@ -6,11 +6,12 @@ import { hasNewParam } from "@/hooks/use-scheme-new";
 import { hasSchemeParam } from "@/hooks/use-scheme-sync";
 import { findPreset, resolvePreset, type PresetPaintData } from "@/lib/scheme/presets";
 import { schemeHasContent } from "@/lib/scheme/sync";
+import { stripParam } from "@/lib/url";
 import type { Scheme } from "@/lib/scheme/types";
 import type { BrowsePaint } from "@/lib/paints/types";
 
 /** Query parameter carrying an example scheme's slug, e.g. `?preset=necrons`. */
-export const PRESET_PARAM = "preset";
+const PRESET_PARAM = "preset";
 
 /**
  * Loads an example scheme into the editor from `/visualiser?preset=<slug>` — the
@@ -85,9 +86,7 @@ export function useSchemePreset({
     const arrived = initialSearch();
     if (hasNewParam(arrived) || hasSchemeParam(arrived)) {
       seededRef.current = true;
-      const url = new URL(window.location.href);
-      url.searchParams.delete(PRESET_PARAM);
-      window.history.replaceState(null, "", url.pathname + url.search);
+      stripParam(PRESET_PARAM);
       return;
     }
     // Wait for the catalogue: resolving early would produce fallback hexes.
@@ -125,9 +124,7 @@ export function useSchemePreset({
 
     // Drop the param either way, so a reload doesn't re-prompt or re-seed over
     // edits made since.
-    const url = new URL(window.location.href);
-    url.searchParams.delete(PRESET_PARAM);
-    window.history.replaceState(null, "", url.pathname + url.search);
+    stripParam(PRESET_PARAM);
     // `setScheme` is stable; the refs above cover the rest. Keyed on the gates
     // only, so this can't re-run mid-edit.
     // eslint-disable-next-line react-hooks/exhaustive-deps

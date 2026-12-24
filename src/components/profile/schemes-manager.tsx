@@ -37,13 +37,14 @@ import {
   listSchemes,
   renameScheme,
   deleteScheme,
-  duplicateScheme,
+  createScheme,
 } from "@/lib/data/schemes";
 import { importSchemeObject } from "@/lib/scheme/io";
 import type { ResolvedPreset } from "@/lib/scheme/presets";
 import { MAX_SCHEME_TITLE, type SchemeElement } from "@/lib/scheme/types";
 import { uid } from "@/lib/scheme/uid";
-import { useShareActions } from "@/hooks/use-share-actions";
+import { useFocusNewLink, useShareActions } from "@/hooks/use-share-actions";
+import { copyTitle } from "@/lib/scheme/sync";
 import { clearBoundScheme } from "@/lib/scheme/local-store";
 import type { SchemeRow } from "@/lib/supabase/types";
 
@@ -256,10 +257,10 @@ function SchemeListRow({
     setBusy(true);
     onError(null);
     try {
-      const copy = await duplicateScheme(
+      const copy = await createScheme(
         userId,
         row.data,
-        `${row.title || "Untitled scheme"} (copy)`,
+        copyTitle(row.title),
       );
       onDuplicated(copy);
     } catch {
@@ -296,14 +297,7 @@ function SchemeListRow({
   const slug = row.is_public ? row.share_slug : null;
 
   const { open, dismiss, rootRef, buttonProps, panelProps } = useDisclosure();
-  // Publishing swaps "Create public link" for "Copy link", taking the focused
-  // button with it. Copying is what comes next, so focus goes there.
-  const copyRef = useRef<HTMLButtonElement>(null);
-  const asked = useRef(false);
-  useEffect(() => {
-    if (slug && asked.current) copyRef.current?.focus();
-    asked.current = false;
-  }, [slug]);
+  const { copyRef, expectLink } = useFocusNewLink(slug);
 
   return (
     <li className="flex items-center gap-3.5 rounded-xl border border-border bg-card p-2.5 pr-3 shadow-sm">
@@ -418,7 +412,7 @@ function SchemeListRow({
               <button
                 type="button"
                 onClick={() => {
-                  asked.current = true;
+                  expectLink();
                   void togglePublished();
                 }}
                 disabled={busy || shareBusy}

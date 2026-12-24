@@ -23,6 +23,7 @@ import { useCallback, useId, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { EmptyCard, PageTitle, SignedInGate } from "@/components/profile/signed-in-gate";
 import { ActiveFilters } from "@/components/active-filters";
+import { CARD_GRID } from "@/components/similar-list";
 import { BAR_BUTTON, BAR_SELECT, PRIMARY_BUTTON } from "@/components/controls";
 import { REVEAL } from "@/components/reveal";
 import { ChevronIcon } from "@/components/scheme/icons";
@@ -30,14 +31,14 @@ import { MENU_PANEL } from "@/components/scheme/menu";
 import { MoreMenu } from "@/components/scheme/more-menu";
 import { Segmented } from "@/components/scheme/segmented";
 import { useDisclosure } from "@/hooks/use-disclosure";
-import { describeBrowseFilters, type ActiveFilterChip } from "@/lib/paints/active-filters";
+import { describeBrowseFilters, withoutChip } from "@/lib/paints/active-filters";
 import { AlertBanner } from "@/components/alert-banner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useCollection } from "@/components/collection/collection-provider";
 import { LISTS } from "@/components/collection/collection-toggle";
 import { useBrowseIndex } from "@/hooks/use-browse-index";
 import { PaintFacets } from "@/components/paint-facets";
-import { facetOptions, type FacetKind } from "@/lib/paints/facet-availability";
+import { allFacetOptions } from "@/lib/paints/facet-availability";
 import { makerLabel } from "@/lib/paints/maker-label";
 import { filterPaints } from "@/lib/paints/filter";
 import {
@@ -54,11 +55,8 @@ import {
   PAINT_FORMATS,
   PAINT_TYPES,
   type BrowsePaint,
-  type PaintBinder,
-  type PaintFormat,
-  type PaintType,
 } from "@/lib/paints/types";
-import type { MetallicFilter } from "@/lib/paints/filter-params";
+import { emptyBrowseParams } from "@/lib/paints/filter-params";
 import type { PaintStatus } from "@/lib/supabase/types";
 import { importCollection, removePaints } from "@/lib/data/paint-collection";
 import {
@@ -107,8 +105,6 @@ const SORT_LABELS: Record<CollectionSort, string> = {
   lightness: "Sort: lightness",
 };
 
-const CARD_GRID = "grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3";
-
 /**
  * A paint's row. `group/card` is what its actions wait for; they overlay the end
  * of the name rather than taking width from every name on the page, except where
@@ -124,14 +120,7 @@ function CollectionManager() {
   const { entries, ready, phase, setStatus, remove, reload } = useCollection();
   const { paints, loading: indexLoading, loadError } = useBrowseIndex();
 
-  const [search, setSearch] = useState("");
-  const [brands, setBrands] = useState<Set<string>>(new Set());
-  const [ranges, setRanges] = useState<Set<string>>(new Set());
-  const [types, setTypes] = useState<Set<PaintType>>(new Set());
-  const [formats, setFormats] = useState<Set<PaintFormat>>(new Set());
-  const [binders, setBinders] = useState<Set<PaintBinder>>(new Set());
-  const [families, setFamilies] = useState<Set<string>>(new Set());
-  const [metallic, setMetallic] = useState<MetallicFilter>("");
+  const [filters, setFilters] = useState(emptyBrowseParams);
   // Display options, not filters: they say how to present the page rather than
   // which paints you want, so "Clear all" leaves them alone — the same split
   // browse makes between its facets and its `sort`.
@@ -152,6 +141,9 @@ function CollectionManager() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersId = useId();
 
+  // One map rather than a `find` per entry: both lists can run to thousands.
+  const byId = useMemo(() => new Map((paints ?? []).map((p) => [p.id, p])), [paints]);
+
   /**
    * The collection joined against the catalogue, split by list.
    *
@@ -164,7 +156,6 @@ function CollectionManager() {
   const { owned, wishlist, total } = useMemo(() => {
     if (!paints) return { owned: EMPTY_BUCKET, wishlist: EMPTY_BUCKET, total: 0 };
 
-    const byId = new Map(paints.map((p) => [p.id, p]));
     const raw: Record<PaintStatus, { paints: BrowsePaint[]; stale: string[] }> = {
       owned: { paints: [], stale: [] },
       wishlist: { paints: [], stale: [] },
@@ -179,17 +170,7 @@ function CollectionManager() {
     // Filter first, then arrange: `filterPaints` decides which paints you want,
     // `groupCollection` decides how they're laid out.
     const apply = ({ paints: mine, stale }: { paints: BrowsePaint[]; stale: string[] }): Bucket => {
-      const kept = filterPaints(mine, {
-        search,
-        brands: [...brands],
-        ranges: [...ranges],
-        types: [...types],
-        formats: [...formats],
-        binders: [...binders],
-        families: [...families],
-        includeDiscontinued: true,
-        metallic: metallic || undefined,
-      });
+      const kept = filterPaints(mine, { ...filters, includeDiscontinued: true });
       return { groups: groupCollection(kept, groupAxes, sort), count: kept.length, stale };
     };
 
@@ -198,7 +179,7 @@ function CollectionManager() {
       wishlist: apply(raw.wishlist),
       total: entries.size,
     };
-  }, [paints, entries, search, brands, ranges, types, formats, binders, families, metallic, groupAxes, sort]);
+  }, [paints, byId, entries, filters, groupAxes, sort]);
 
   /** Tick appends (so tick order is nesting order); untick removes. */
   const toggleAxis = useCallback((axis: GroupAxis) => {
@@ -212,79 +193,32 @@ function CollectionManager() {
    * set is already small enough to show whole.
    */
   const options = useMemo(() => {
-    // One map rather than a `find` per entry: that was catalogue × collection
-    // work on every facet toggle, and both can run to thousands.
-    const byId = new Map((paints ?? []).map((p) => [p.id, p]));
     const mine = [...entries.keys()]
       .map((id) => byId.get(id))
       .filter((p): p is BrowsePaint => Boolean(p));
     const uniq = (vs: string[]) => [...new Set(vs)].sort((a, b) => a.localeCompare(b));
-    const present = new Set(mine.map((p) => p.type));
-    const presentFormats = new Set(mine.map((p) => p.format));
-    const presentBinders = new Set(mine.map((p) => p.binder));
-    return {
-      brands: facetOptions(uniq(mine.map((p) => p.brand)), null, brands, "brands"),
-      ranges: facetOptions(uniq(mine.map((p) => p.range)), null, ranges, "ranges"),
-      types: facetOptions(
-        PAINT_TYPES.filter((t) => present.has(t)),
-        null,
-        types,
-        "types",
-      ),
-      formats: facetOptions(PAINT_FORMATS.filter((f) => presentFormats.has(f)), null, formats, "formats"),
-      binders: facetOptions(PAINT_BINDERS.filter((b) => presentBinders.has(b)), null, binders, "binders"),
-      families: facetOptions(uniq(mine.map((p) => p.family)), null, families, "families"),
+    /** Keeps the canonical order rather than A–Z. */
+    const present = (vocab: readonly string[], vs: string[]) => {
+      const seen = new Set(vs);
+      return vocab.filter((v) => seen.has(v));
     };
-  }, [paints, entries, brands, ranges, types, formats, binders, families]);
+    return allFacetOptions(
+      {
+        brands: uniq(mine.map((p) => p.brand)),
+        ranges: uniq(mine.map((p) => p.range)),
+        types: present(PAINT_TYPES, mine.map((p) => p.type)),
+        formats: present(PAINT_FORMATS, mine.map((p) => p.format)),
+        binders: present(PAINT_BINDERS, mine.map((p) => p.binder)),
+        families: uniq(mine.map((p) => p.family)),
+      },
+      null,
+      filters,
+    );
+  }, [byId, entries, filters]);
 
-  const toggleFacet = useCallback(
-    (key: FacetKind, value: string) => {
-      const setter = {
-        brands: setBrands,
-        ranges: setRanges,
-        types: setTypes,
-        formats: setFormats,
-        binders: setBinders,
-        families: setFamilies,
-      }[key];
-      // One generic updater over six sets of different element types; the cast
-      // is contained to this line rather than spread across six handlers.
-      (setter as (fn: (prev: Set<string>) => Set<string>) => void)((prev) => {
-        const next = new Set(prev);
-        if (next.has(value)) next.delete(value);
-        else next.add(value);
-        return next;
-      });
-    },
-    [],
-  );
-
-  const clearFilters = useCallback(() => {
-    setSearch("");
-    setBrands(new Set());
-    setRanges(new Set());
-    setTypes(new Set());
-    setFormats(new Set());
-    setBinders(new Set());
-    setFamilies(new Set());
-    setMetallic("");
-  }, []);
-
-  const facets = { brands, ranges, types, formats, binders, families, metallic };
-  // The same chips browse shows, from the same function. `sort` is only there to
-  // complete the shape: it's never a chip.
-  const chips = describeBrowseFilters({
-    ...facets,
-    search: search.trim(),
-    includeDiscontinued: false,
-    mine: "",
-    sort: "name",
-  });
-  const removeChip = (c: ActiveFilterChip) => {
-    if (c.kind === "search") setSearch("");
-    else if (c.kind === "metallic") setMetallic("");
-    else if (c.value) toggleFacet(c.kind as FacetKind, c.value);
-  };
+  const change = (patch: Partial<typeof filters>) => setFilters((prev) => ({ ...prev, ...patch }));
+  // The same chips browse shows, from the same function.
+  const chips = describeBrowseFilters({ ...filters, search: filters.search.trim() });
 
   const doExport = useCallback(() => {
     downloadJSON(
@@ -424,18 +358,10 @@ function CollectionManager() {
       >
         <PaintFacets
           options={options}
-          selected={{
-            ...facets,
-            // Never applied here — see the `includeDiscontinued` note above —
-            // and the control is hidden, so this value is inert.
-            includeDiscontinued: true,
-            // The page *is* the collection, and never passes the control.
-            mine: "",
-          }}
-          onToggle={toggleFacet}
-          onMetallic={setMetallic}
-          onDiscontinued={() => {}}
-          show={{ discontinued: false }}
+          selected={filters}
+          onChange={change}
+          // The page *is* the collection, and it always shows discontinued paints.
+          show={{ family: true, discontinued: false, collection: false }}
         />
       </aside>
 
@@ -443,8 +369,8 @@ function CollectionManager() {
         <input
           type="search"
           aria-label="Search your paints"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          value={filters.search}
+          onChange={(e) => change({ search: e.target.value })}
           placeholder="Search"
           className="h-9 min-w-0 flex-[1_0_100%] rounded-lg border border-border bg-card px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-1 sm:text-sm"
         />
@@ -476,8 +402,8 @@ function CollectionManager() {
       <div className="order-3 min-w-0 md:order-none">
         <ActiveFilters
           chips={chips}
-          onRemove={removeChip}
-          onClear={clearFilters}
+          onRemove={(chip) => setFilters((prev) => withoutChip(prev, chip))}
+          onClear={() => setFilters(emptyBrowseParams())}
           className="mb-4"
         />
         <PaintSection

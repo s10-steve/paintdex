@@ -215,7 +215,7 @@ beforeEach(() => {
   // Carries both a queued rejection and its call count into the next test
   // otherwise — the publish suites assert on both.
   publishScheme.mockReset();
-  createScheme.mockImplementation(async (_uid: string, data: unknown, title: string) =>
+  createScheme.mockImplementation(async (_uid: string, _data: unknown, title: string) =>
     row("new-row", title, scheme(title), "2026-01-03T00:00:00.000Z"),
   );
   // The server's side of the version check: a save lands, and moves the row on.
@@ -356,7 +356,7 @@ describe("SchemeVisualiser multi-device reconciliation", () => {
 
   /**
    * A publish that matches no row has something specific to say, and the
-   * visualiser used to say none of it: `useSchemeShare` dropped the message and
+   * visualiser used to say none of it: the share hook dropped the message and
    * set `syncState: "error"`, a small `aria-live` span the next keystroke
    * overwrites with "Saving…". It goes to `notice` now, which stays until read.
    */

@@ -120,9 +120,9 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   `active-filters` (the removable chips summarising what's applied, rendered once
   above the results on both pages — see "The applied-filter chips" below),
   `alert-banner` (the app's one notice format — see "Notices" below),
-  `paint-search-box` + `paint-suggestions` (the browse combobox and the
-  autocomplete listbox the homepage search shares — they were two copies of the
-  same markup, which is why one ARIA defect had to be fixed twice),
+  `paint-search-box` + `paint-suggestions` (the combobox and its listbox, on
+  browse and the homepage alike — they were two copies once, which is why one
+  ARIA defect had to be fixed twice),
   `back-to-browse` (the paint page's "back" link, which carries the live filters),
   `scheme-visualiser`, `scheme-bars` (the shared bar visualisation + hover/
   tooltip, used by the editor and the read-only `scheme-view`), `site-header`,
@@ -158,9 +158,9 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   availability, the re-ranked ΔE list, and the plot's own candidate set — in one
   place with the reasons they differ), `use-scheme-editor` (the visualiser's
   seventeen immutable document updates), `use-share-actions` (publish / unpublish /
-  copy link, shared by the visualiser's share card and `/my-schemes`;
-  `use-scheme-share` is a thin adapter over it for the sync-indicator error
-  sink), `use-modal-dialog` (scroll lock, focus trap, Escape, focus restore —
+  copy link, shared by the visualiser's Share menu and
+  `/my-schemes`), `use-collection-filter` (what `?mine=` comes to on either paint
+  page: the *effective* facets and the id set), `use-modal-dialog` (scroll lock, focus trap, Escape, focus restore —
   used by `PosterStudio` and browse's filter drawer), `use-disclosure` (the
   header's two drop-downs and the visualiser's three — they are disclosures, not ARIA menus: they claimed
   `role="menu"` without the menu keyboard model, so what they keep now is
@@ -169,10 +169,9 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   close-on-blur timer — a bare `setTimeout` there outlives the component, and
   failed CI at random with every test green),
   and `use-element-width` (a `ResizeObserver` wrapper; the alternatives plot lays
-  out in real pixels, so it needs a measured width), and the visualiser's three
-  state layers — `use-local-scheme`
-  (`localStorage`), `use-scheme-sync` (accounts, reconciliation, autosave,
-  tab-focus refetch), `use-scheme-share` (publishing a share link),
+  out in real pixels, so it needs a measured width), and the visualiser's state
+  layers — `use-local-scheme` (`localStorage`), `use-scheme-sync` (accounts,
+  reconciliation, autosave, tab-focus refetch),
   `use-scheme-preset` (loads an example scheme from `?preset=<slug>`) and
   `use-scheme-new` (`?new=1`, a blank scheme). `use-initial-search` snapshots the
   query string at mount, which is what lets those three deep links agree on
@@ -418,7 +417,7 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
     dropped. `match` especially: it used to be `Number()`d straight from state,
     and `?match=abc` would have produced `distance < NaN` — an empty list with no
     error. Brands and ranges can't be validated in the pure module (it must not
-    import the catalogue), so the component runs `sanitiseSimilarParams` against
+    import the catalogue), so the component runs `sanitiseSharedFacets` against
     its facet props and heals the URL, otherwise a brand that has left the
     catalogue is an invisible active filter with no checkbox to untick.
 - Keep everything **static** — no server components that read request-time data,
@@ -885,9 +884,9 @@ results on both pages, with "Clear all" as the last item. They exist because fil
 you can arrive with four applied and no way to see them — several groups down a
 scrolling sidebar, or behind a closed drawer on a phone.
 
-- **A chip is a second *view* of the filter state, never a second writer.** Every
-  `removeChip` branch routes through the `commit`/`toggle`/`toggleFacet` the page
-  already owns, so the URL stays the single source of truth and there's one write
+- **A chip is a second *view* of the filter state, never a second writer.** `withoutChip`
+  returns the state with one chip undone, and the page hands that to the
+  `commit` it already owns, so the URL stays the single source of truth and there's one write
   path to audit.
 - **What counts as a chip is what counts as a filter**, so the chips, the
   `Filters N` badge and "Clear all" can't disagree: `sort` and `view` never

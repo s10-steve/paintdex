@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useDisclosure } from "@/hooks/use-disclosure";
+import { useFocusNewLink } from "@/hooks/use-share-actions";
 import { shareUrl } from "@/lib/scheme/share";
 import type { SchemeRow } from "@/lib/supabase/types";
 import { ImageIcon, LinkIcon, ShareIcon } from "./icons";
@@ -44,15 +44,7 @@ export function ShareMenu({
 }) {
   const { open, dismiss, rootRef, buttonProps, panelProps } = useDisclosure();
   const slug = activeRow?.is_public ? activeRow.share_slug : null;
-
-  // Publishing swaps "Create public link" for the link itself, taking the
-  // focused button with it. Copying is what comes next, so focus goes there.
-  const copyRef = useRef<HTMLButtonElement>(null);
-  const asked = useRef(false);
-  useEffect(() => {
-    if (slug && asked.current) copyRef.current?.focus();
-    asked.current = false;
-  }, [slug]);
+  const { copyRef, expectLink } = useFocusNewLink(slug);
 
   return (
     <div ref={rootRef} className="relative flex-none">
@@ -121,7 +113,7 @@ export function ShareMenu({
             <button
               type="button"
               onClick={() => {
-                asked.current = true;
+                expectLink();
                 onTogglePublished();
               }}
               disabled={!activeRow || shareBusy}

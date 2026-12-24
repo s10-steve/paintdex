@@ -228,7 +228,6 @@ describe("usePoster storage failures", () => {
 
     // No throw escaping the effect, and the studio is usable with no photo.
     expect(seen.current?.photo).toBeNull();
-    expect(seen.current?.mounted).toBe(true);
   });
 
   it("tells the user when a photo is too large to keep", async () => {

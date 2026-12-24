@@ -133,7 +133,7 @@ const GROUP_KEY: Record<GroupAxis, (p: BrowsePaint) => string> = {
  * How an axis's headings are ordered, and how its keys are labelled.
  *
  * `type` and `family` are closed vocabularies whose declared order means
- * something — base → layer → shade, red → … → neutral — so they follow it
+ * something — opaque → contrast → wash, red → … → neutral — so they follow it
  * rather than the alphabet, which would put Blue before Red and Wash before
  * Base. Brands and ranges have no such order and sort by label.
  *

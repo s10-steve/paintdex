@@ -169,7 +169,7 @@ export interface PosterRemote {
   onPhotoPath: (path: string | null) => void;
 }
 
-export const defaultFraming = (): Omit<PhotoFraming, "naturalWidth" | "naturalHeight"> => ({
+const defaultFraming = (): Omit<PhotoFraming, "naturalWidth" | "naturalHeight"> => ({
   zoom: 1,
   offsetX: 0,
   offsetY: 0,
@@ -200,6 +200,13 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+/** Decode a persisted photo into what the studio holds. */
+async function decodePhoto(dataUrl: string): Promise<LoadedPhoto> {
+  const image = await loadImage(dataUrl);
+  const { naturalWidth, naturalHeight } = image;
+  return { image, naturalWidth, naturalHeight, dataUrl };
+}
+
 /**
  * Re-encode `img` as a JPEG whose long edge is at most `max` px, or null if the
  * canvas is unavailable. Deliberately not falling back to `img.src`: for a fresh
@@ -218,6 +225,16 @@ function downscale(img: HTMLImageElement, max: number, quality: number): string 
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", quality);
 }
+
+/**
+ * The encodings to try storing, best first: the working image, then a smaller
+ * one. Thunks, not values, because the second is a full canvas pass on the main
+ * thread and most saves never need it.
+ */
+const encodings = (photo: LoadedPhoto): Array<() => string | null> => [
+  () => photo.dataUrl,
+  () => downscale(photo.image, FALLBACK_MAX, 0.8),
+];
 
 /**
  * A JPEG data URL as a `Blob`, for upload.
@@ -347,15 +364,9 @@ export function usePoster(
       // was never copied to the new key — while the settings write dropped it
       // from the old one. The photo survived exactly one session.
       if (current) savedPhotoRef.current = current;
-      void loadImage(dataUrl).then(
-        (image) => {
-          if (cancelled) return;
-          setPhoto({
-            image,
-            naturalWidth: image.naturalWidth,
-            naturalHeight: image.naturalHeight,
-            dataUrl,
-          });
+      void decodePhoto(dataUrl).then(
+        (loaded) => {
+          if (!cancelled) setPhoto(loaded);
         },
         () => {
           // A truncated data URL is exactly what a partial quota write leaves
@@ -398,7 +409,7 @@ export function usePoster(
         // needs to see.
         if (!blob || cancelled) return;
         const dataUrl = await blobToDataUrl(blob);
-        const image = await loadImage(dataUrl);
+        const loaded = await decodePhoto(dataUrl);
         if (cancelled) return;
         loadedPathRef.current = remotePath;
         // These bytes came *from* the bucket, so record that — otherwise the
@@ -407,12 +418,7 @@ export function usePoster(
         // seeding `savedPhotoRef` would claim a `localStorage` entry that
         // doesn't exist.
         remoteUrlRef.current = dataUrl;
-        setPhoto({
-          image,
-          naturalWidth: image.naturalWidth,
-          naturalHeight: image.naturalHeight,
-          dataUrl,
-        });
+        setPhoto(loaded);
       } catch {
         if (!cancelled) setError("Couldn't load the photo saved with this scheme.");
       } finally {
@@ -485,13 +491,7 @@ export function usePoster(
         setError("Couldn't process that image in this browser.");
         return;
       }
-      const image = await loadImage(dataUrl);
-      setPhoto({
-        image,
-        naturalWidth: image.naturalWidth,
-        naturalHeight: image.naturalHeight,
-        dataUrl,
-      });
+      setPhoto(await decodePhoto(dataUrl));
       setFraming(defaultFraming());
     } catch {
       setError("Couldn't read that image.");
@@ -585,17 +585,11 @@ export function usePoster(
 
     void (async () => {
       try {
-        // Same shape as the quota ladder below, against the bucket's size limit
-        // rather than localStorage's: the working image, then a smaller
-        // re-encode. Thunks so the fallback's canvas pass only happens if the
-        // first one is actually too big.
-        const candidates = [
-          () => photo.dataUrl,
-          () => downscale(photo.image, FALLBACK_MAX, 0.8),
-        ];
+        // Same ladder as the local save below, against the bucket's size limit
+        // rather than the quota.
         let blob: Blob | null = null;
-        for (const candidate of candidates) {
-          const value = candidate();
+        for (const encode of encodings(photo)) {
+          const value = encode();
           const encoded = value ? dataUrlToBlob(value) : null;
           if (encoded && encoded.size <= MAX_UPLOAD_BYTES) {
             blob = encoded;
@@ -655,15 +649,8 @@ export function usePoster(
     if (!photo) return;
     if (savedPhotoRef.current === photo.dataUrl) return;
 
-    // Thunks, not values: an array literal evaluates both entries up front, so
-    // the fallback re-encode — a full canvas pass on the main thread — ran on
-    // every photo save, including the ones where the first `setItem` succeeded.
-    const candidates = [
-      () => photo.dataUrl,
-      () => downscale(photo.image, FALLBACK_MAX, 0.8),
-    ];
-    for (const candidate of candidates) {
-      const value = candidate();
+    for (const encode of encodings(photo)) {
+      const value = encode();
       if (!value) continue;
       try {
         localStorage.setItem(key, value);
@@ -702,7 +689,6 @@ export function usePoster(
     loadPhoto,
     clearPhoto,
     error,
-    mounted,
     photoBusy,
     /** Whether the photo is being kept in the user's account rather than the browser. */
     photoRemote: Boolean(remoteUserId),

@@ -104,7 +104,7 @@ export type MatchValue = (typeof MATCH_VALUES)[number];
  * list is `/my-paints`' job — but the vocabulary is closed and validated, so one
  * can be added later without breaking old links.
  */
-export const COLLECTION_FILTERS = ["owned", "collection"] as const;
+const COLLECTION_FILTERS = ["owned", "collection"] as const;
 export type CollectionFilter = "" | (typeof COLLECTION_FILTERS)[number];
 
 /**
@@ -231,23 +231,8 @@ export function parseList(v: string | null): string[] {
  * importing the catalogue (which would drag ~4,900 paints into the client bundle);
  * `sanitiseSharedFacets` does that job in the component, against its facet props.
  */
-export function parseTypes(v: string | null): PaintType[] {
-  return parseList(v).filter((t): t is PaintType =>
-    (PAINT_TYPES as readonly string[]).includes(t),
-  );
-}
-
-export function parseFormats(v: string | null): PaintFormat[] {
-  return parseList(v).filter((f): f is PaintFormat =>
-    (PAINT_FORMATS as readonly string[]).includes(f),
-  );
-}
-
-export function parseBinders(v: string | null): PaintBinder[] {
-  return parseList(v).filter((b): b is PaintBinder =>
-    (PAINT_BINDERS as readonly string[]).includes(b),
-  );
-}
+const parseVocab = <T extends string>(v: string | null, vocab: readonly T[]): T[] =>
+  parseList(v).filter((x): x is T => (vocab as readonly string[]).includes(x));
 
 /**
  * Where each value of the **old** `type` vocabulary went, so a bookmarked or
@@ -282,13 +267,10 @@ export const LEGACY_TYPES: Readonly<
   other: {},
 };
 
-export function parseFamilies(v: string | null): ColourFamily[] {
-  return parseList(v).filter((f): f is ColourFamily =>
-    (COLOUR_FAMILIES as readonly string[]).includes(f),
-  );
-}
+export const parseFamilies = (v: string | null): ColourFamily[] =>
+  parseVocab(v, COLOUR_FAMILIES);
 
-export function parseMetallic(v: string | null): MetallicFilter {
+function parseMetallic(v: string | null): MetallicFilter {
   return v === "1" ? "only" : v === "0" ? "exclude" : "";
 }
 
@@ -308,7 +290,7 @@ export function parseSort(v: string | null): SortKey {
     : DEFAULT_SORT;
 }
 
-export function parseMatch(v: string | null): MatchValue {
+function parseMatch(v: string | null): MatchValue {
   return (MATCH_VALUES as readonly string[]).includes(v ?? "")
     ? (v as MatchValue)
     : DEFAULT_MATCH;
@@ -320,9 +302,9 @@ export function readSharedFacets(params: ParamReader): SharedFacets {
   const facets: SharedFacets = {
     brands: new Set(parseList(params.get(FILTER_PARAMS.brand))),
     ranges: new Set(parseList(params.get(FILTER_PARAMS.range))),
-    types: new Set<string>(parseTypes(params.get(FILTER_PARAMS.type))),
-    formats: new Set<string>(parseFormats(params.get(FILTER_PARAMS.format))),
-    binders: new Set<string>(parseBinders(params.get(FILTER_PARAMS.binder))),
+    types: new Set<string>(parseVocab(params.get(FILTER_PARAMS.type), PAINT_TYPES)),
+    formats: new Set<string>(parseVocab(params.get(FILTER_PARAMS.format), PAINT_FORMATS)),
+    binders: new Set<string>(parseVocab(params.get(FILTER_PARAMS.binder), PAINT_BINDERS)),
     metallic: parseMetallic(params.get(FILTER_PARAMS.metal)),
     includeDiscontinued: parseDisc(params.get(FILTER_PARAMS.disc)),
     mine: parseMine(params.get(FILTER_PARAMS.mine)),
@@ -381,7 +363,7 @@ const setFlag = (params: URLSearchParams, key: string, on: boolean) =>
  * `family` and `sort` survive a detour through a paint page (and `match`/`view`
  * survive a detour through browse).
  */
-export function writeSharedFacets(
+function writeSharedFacets(
   params: URLSearchParams,
   facets: SharedFacets,
 ): URLSearchParams {
@@ -538,9 +520,6 @@ export function effectiveFacets<T extends SharedFacets>(state: T, collectionOn: 
   return { ...state, includeDiscontinued: false };
 }
 
-/** Back-compat alias; the panel reads better calling this one. */
-export const hasFacetFilter = hasSharedFacet;
-
 /** True when nothing the panel applies is set and the default view is showing. */
 export function isDefaultSimilarParams(state: SimilarParamState): boolean {
   return (
@@ -568,7 +547,7 @@ export function clearParams(
  * doesn't destroy an inbound `q`/`family` the user has no control for and would
  * have no way to restore.
  */
-export const BROWSE_CLEARABLE: readonly string[] = [
+const SHARED_CLEARABLE: readonly string[] = [
   FILTER_PARAMS.brand,
   FILTER_PARAMS.range,
   FILTER_PARAMS.type,
@@ -577,21 +556,16 @@ export const BROWSE_CLEARABLE: readonly string[] = [
   FILTER_PARAMS.metal,
   FILTER_PARAMS.disc,
   FILTER_PARAMS.mine,
-  FILTER_PARAMS.family,
-  FILTER_PARAMS.q,
 ];
+export const BROWSE_CLEARABLE = [...SHARED_CLEARABLE, FILTER_PARAMS.family, FILTER_PARAMS.q];
+export const SIMILAR_CLEARABLE = [...SHARED_CLEARABLE, FILTER_PARAMS.match];
 
-export const SIMILAR_CLEARABLE: readonly string[] = [
-  FILTER_PARAMS.brand,
-  FILTER_PARAMS.range,
-  FILTER_PARAMS.type,
-  FILTER_PARAMS.format,
-  FILTER_PARAMS.binder,
-  FILTER_PARAMS.metal,
-  FILTER_PARAMS.disc,
-  FILTER_PARAMS.mine,
-  FILTER_PARAMS.match,
-];
+/** A copy of a multi-select facet with `value` ticked, or unticked if it was. */
+export function toggled(values: ReadonlySet<string>, value: string): Set<string> {
+  const next = new Set(values);
+  if (!next.delete(value)) next.add(value);
+  return next;
+}
 
 const keepKnown = (values: Set<string>, known: readonly string[]): Set<string> => {
   const allowed = new Set(known);
@@ -625,6 +599,3 @@ export function sanitiseSharedFacets<T extends SharedFacets>(
     ranges: keepKnown(state.ranges, known.ranges),
   };
 }
-
-/** Back-compat alias used by the alternatives panel. */
-export const sanitiseSimilarParams = sanitiseSharedFacets<SimilarParamState>;

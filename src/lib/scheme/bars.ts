@@ -61,7 +61,7 @@ export const cssRatio = (n: number): number =>
  * that keeps a bounded first-vs-last ratio no matter how many elements there
  * are. Used as a flex-grow, so only the ratios between values matter.
  */
-export const ELEMENT_SIZE_DECAY = 0.8;
+const ELEMENT_SIZE_DECAY = 0.8;
 export const elementSize = (index: number): number =>
   cssRatio(Math.pow(ELEMENT_SIZE_DECAY, Math.max(0, index)));
 

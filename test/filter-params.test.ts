@@ -22,12 +22,11 @@ import {
   writeBrowseParams,
   type BrowseParamState,
   emptySimilarParams,
-  hasFacetFilter,
   isDefaultSimilarParams,
   matchCutoff,
   parseList,
   readSimilarParams,
-  sanitiseSimilarParams,
+  sanitiseSharedFacets,
   similarLinkQuery,
   writeSimilarParams,
   LEGACY_TYPES,
@@ -218,17 +217,17 @@ describe("similarLinkQuery", () => {
   });
 });
 
-describe("hasFacetFilter", () => {
+describe("hasSharedFacet on the panel", () => {
   it("ignores the match cutoff, which post-filters rather than re-ranking", () => {
-    expect(hasFacetFilter(state({ minMatch: "2" }))).toBe(false);
-    expect(hasFacetFilter(state({ view: "plot" }))).toBe(false);
+    expect(hasSharedFacet(state({ minMatch: "2" }))).toBe(false);
+    expect(hasSharedFacet(state({ view: "plot" }))).toBe(false);
   });
 
   it("is true for any facet", () => {
-    expect(hasFacetFilter(state({ brands: new Set(["Citadel"]) }))).toBe(true);
-    expect(hasFacetFilter(state({ types: new Set(["opaque"]) }))).toBe(true);
-    expect(hasFacetFilter(state({ ranges: new Set(["Base"]) }))).toBe(true);
-    expect(hasFacetFilter(state({ metallic: "only" }))).toBe(true);
+    expect(hasSharedFacet(state({ brands: new Set(["Citadel"]) }))).toBe(true);
+    expect(hasSharedFacet(state({ types: new Set(["opaque"]) }))).toBe(true);
+    expect(hasSharedFacet(state({ ranges: new Set(["Base"]) }))).toBe(true);
+    expect(hasSharedFacet(state({ metallic: "only" }))).toBe(true);
   });
 });
 
@@ -259,11 +258,11 @@ describe("isDefaultSimilarParams", () => {
   });
 });
 
-describe("sanitiseSimilarParams", () => {
+describe("sanitiseSharedFacets", () => {
   const known = { brands: ["Warhammer", "Vallejo"], ranges: ["Base", "Layer"] };
 
   it("keeps values that still exist", () => {
-    const s = sanitiseSimilarParams(
+    const s = sanitiseSharedFacets(
       state({ brands: new Set(["Warhammer"]), ranges: new Set(["Base"]) }),
       known,
     );
@@ -274,7 +273,7 @@ describe("sanitiseSimilarParams", () => {
   it("drops a brand that has left the catalogue", () => {
     // Otherwise it's an invisible active filter: no checkbox to untick, zero
     // results, and no explanation.
-    const s = sanitiseSimilarParams(
+    const s = sanitiseSharedFacets(
       state({ brands: new Set(["Warhammer", "Gone Paints Ltd"]) }),
       known,
     );
@@ -283,18 +282,18 @@ describe("sanitiseSimilarParams", () => {
 
   it("maps a former brand name to the current one rather than dropping it", () => {
     // An old `?brand=Citadel` link should still filter, not silently show all.
-    const s = sanitiseSimilarParams(state({ brands: new Set(["Citadel", "Vallejo"]) }), known);
+    const s = sanitiseSharedFacets(state({ brands: new Set(["Citadel", "Vallejo"]) }), known);
     expect([...s.brands].sort()).toEqual(["Vallejo", "Warhammer"]);
   });
 
   it("drops an unknown range and can empty the filter entirely", () => {
-    const s = sanitiseSimilarParams(state({ ranges: new Set(["Discontinued"]) }), known);
+    const s = sanitiseSharedFacets(state({ ranges: new Set(["Discontinued"]) }), known);
     expect([...s.ranges]).toEqual([]);
     expect(isDefaultSimilarParams(s)).toBe(true);
   });
 
   it("leaves the other fields alone", () => {
-    const s = sanitiseSimilarParams(
+    const s = sanitiseSharedFacets(
       state({ metallic: "only", minMatch: "2", view: "plot", types: new Set(["opaque"]) }),
       known,
     );
@@ -625,7 +624,7 @@ describe("clearParams — clear the controls in front of you", () => {
 describe("sanitiseSharedFacets", () => {
   it("preserves every non-facet field on both state shapes", () => {
     const known = { brands: ["Citadel"], ranges: ["Base"] };
-    const panel = sanitiseSimilarParams(
+    const panel = sanitiseSharedFacets(
       state({ brands: new Set(["Gone"]), minMatch: "2", view: "plot", includeDiscontinued: true }),
       known,
     );

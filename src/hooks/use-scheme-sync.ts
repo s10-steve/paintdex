@@ -13,15 +13,16 @@ import { toExportShape } from "@/lib/scheme/io";
 import { SCHEME_STORE_KEY, type SchemeBinding } from "@/lib/scheme/local-store";
 import { canonicalScheme, copyTitle, planReload, rowScheme, type ReloadPlan } from "@/lib/scheme/sync";
 import { hasLiveSession } from "@/lib/supabase/session";
+import { stripParam } from "@/lib/url";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
 import type { SchemeRow } from "@/lib/supabase/types";
 
 // No "limit" member: the scheme cap goes through `notice`, which persists until
 // dismissed, rather than a transient indicator state. See `adoptScheme`.
-export type SyncState = "idle" | "saving" | "saved" | "error";
+type SyncState = "idle" | "saving" | "saved" | "error";
 
 /** `?scheme=<uuid>` — open one of the signed-in user's saved rows. */
-export const SCHEME_PARAM = "scheme";
+const SCHEME_PARAM = "scheme";
 
 /**
  * Whether a query string asks for a specific saved scheme.
@@ -1016,9 +1017,7 @@ export function useSchemeSync({
     if (row && row.id !== activeSchemeId && mayLeave()) openRow(row, user.id);
     // Drop the param so a later reload doesn't force-reselect over the user's
     // subsequent picks.
-    const url = new URL(window.location.href);
-    url.searchParams.delete(SCHEME_PARAM);
-    window.history.replaceState(null, "", url.pathname + url.search);
+    stripParam(SCHEME_PARAM);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, ready, savedSchemes]);
 

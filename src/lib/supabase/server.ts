@@ -16,9 +16,6 @@ import type { Database, PublicSchemeRow } from "./types";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-/** True when Supabase is configured (mirrors the browser client). */
-export const isSupabaseConfigured = Boolean(url && anonKey);
-
 /** A fresh anon Supabase client for server use, or null when unconfigured. */
 export function getServerSupabase(): SupabaseClient<Database> | null {
   if (!url || !anonKey) return null;

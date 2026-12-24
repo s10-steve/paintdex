@@ -3,10 +3,11 @@
 import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { hasSchemeParam } from "@/hooks/use-scheme-sync";
 import { useInitialSearch } from "@/hooks/use-initial-search";
+import { stripParam } from "@/lib/url";
 import { emptyScheme, type Scheme } from "@/lib/scheme/types";
 
 /** Query parameter asking the visualiser to start a blank scheme. */
-export const NEW_PARAM = "new";
+const NEW_PARAM = "new";
 
 /**
  * Starts a blank scheme from `/visualiser?new=1` — the "+ New scheme" button on
@@ -58,17 +59,12 @@ export function useSchemeNew({
   useEffect(() => {
     if (handledRef.current || !mounted || !ready) return;
 
-    const arrived = initialSearch();
-    const params = new URLSearchParams(arrived);
-    if (params.get(NEW_PARAM) === null) {
-      handledRef.current = true;
-      return;
-    }
     handledRef.current = true;
+    const arrived = initialSearch();
+    if (!hasNewParam(arrived)) return;
 
     // `?scheme=` names a specific row and wins; `useSchemeSync` handles it.
-    const deferring = hasSchemeParam(arrived);
-    if (!deferring) {
+    if (!hasSchemeParam(arrived)) {
       if (signedIn) {
         void newSchemeRef.current();
       } else {
@@ -82,9 +78,7 @@ export function useSchemeNew({
     }
 
     // Strip the param either way, so a reload doesn't blank the editor again.
-    const url = new URL(window.location.href);
-    url.searchParams.delete(NEW_PARAM);
-    window.history.replaceState(null, "", url.pathname + url.search);
+    stripParam(NEW_PARAM);
     // `setScheme` is stable; the refs above cover the rest.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, ready, signedIn]);

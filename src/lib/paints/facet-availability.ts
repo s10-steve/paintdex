@@ -38,14 +38,7 @@ export interface Facetable {
   discontinued?: boolean;
 }
 
-export interface FacetAvailability {
-  brands: Set<string>;
-  ranges: Set<string>;
-  types: Set<string>;
-  formats: Set<string>;
-  binders: Set<string>;
-  families: Set<string>;
-}
+export type FacetAvailability = Record<FacetKind, Set<string>>;
 
 /**
  * The selection the pass narrows by. `families` is browse-only; empty elsewhere.
@@ -59,7 +52,7 @@ export type FacetSelection = SharedFacets & {
   inCollection?: ReadonlySet<string> | null;
 };
 
-export const matchesMetallic = (p: { metallic?: boolean }, m: MetallicFilter) =>
+const matchesMetallic = (p: { metallic?: boolean }, m: MetallicFilter) =>
   m === "" ? true : m === "only" ? !!p.metallic : !p.metallic;
 
 /** Which facet a caller wants left out of the test. */
@@ -147,6 +140,24 @@ export function facetOptions(
   return values
     .filter((v) => !available || available.has(v) || selected.has(v))
     .map((v) => ({ value: v, label: facetLabel(kind, v) }));
+}
+
+/** `facetOptions` for every group a sidebar shows. */
+export function allFacetOptions(
+  values: Record<FacetKind, readonly string[]>,
+  available: FacetAvailability | null,
+  selected: Record<FacetKind, Set<string>>,
+): Record<FacetKind, FacetOption[]> {
+  const of = (kind: FacetKind) =>
+    facetOptions(values[kind], available?.[kind] ?? null, selected[kind], kind);
+  return {
+    brands: of("brands"),
+    ranges: of("ranges"),
+    types: of("types"),
+    formats: of("formats"),
+    binders: of("binders"),
+    families: of("families"),
+  };
 }
 
 /** The multi-select facets, named as they are in the URL state. */
