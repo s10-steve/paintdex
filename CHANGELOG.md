@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-24
+
+### Fixed
+
+- **The gap above a short list in *My paints*.** With only a few paints in a
+  list, they sat a long way below the search box. They now start right under it.
+
 ## [0.23.0] - 2026-12-24
 
 A tidy-up of every page except the scheme designer, which had its own last time.

@@ -413,7 +413,9 @@ function CollectionManager() {
   const count = (b: Bucket) => b.count + b.stale.length;
 
   return page(
-    <div className="grid gap-x-8 gap-y-5 md:grid-cols-[216px_minmax(0,1fr)]">
+    // The second row takes the sidebar's spare height: with auto rows it's shared
+    // out, and a short list sat far below the search.
+    <div className="grid gap-x-8 gap-y-5 md:grid-cols-[216px_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
       <aside
         id={filtersId}
         aria-label="Filters"
