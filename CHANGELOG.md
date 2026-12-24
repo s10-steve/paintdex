@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.23.0] - 2026-12-23
+## [0.23.0] - 2026-12-24
 
 A tidy-up of every page except the scheme designer, which had its own last time.
 Mostly it's less to read, and the thing you came for nearer the top.
