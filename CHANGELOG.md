@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-24
+
+### Added
+
+- **Warhammer's two Tech Pro mediums.** Blending Medium slows drying so you have
+  longer to wet blend, and Shading Medium thins a paint into a wash or glaze.
+  Both are made to mix with Tone Pro, so they're listed in that range, though
+  the pots say "Tech Pro". You can add them to *My paints* or to a
+  mix in a scheme. They're shown near-white, like the other mediums here, so
+  tick "thins" in a mix to keep them from paling its colour.
+
 ## [0.23.1] - 2026-12-24
 
 ### Fixed

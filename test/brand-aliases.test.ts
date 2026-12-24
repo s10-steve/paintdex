@@ -42,7 +42,11 @@ describe("the real catalogue", () => {
   });
 
   it("carries all of Tone Pro: thirty colours, five tones each", () => {
-    const tones = getAllPaints().filter((p) => p.range === "Tone Pro");
+    // The range also holds its two mediums, sold as "Tech Pro".
+    const range = getAllPaints().filter((p) => p.range === "Tone Pro");
+    const mediums = range.filter((p) => p.type === "medium");
+    expect(mediums.map((p) => p.name).sort()).toEqual(["Blending Medium", "Shading Medium"]);
+    const tones = range.filter((p) => p.type !== "medium");
     expect(tones).toHaveLength(150);
     expect(tones.every((p) => p.type === "opaque" && p.brand === "Warhammer")).toBe(true);
     for (const n of [1, 2, 3, 4, 5]) {
