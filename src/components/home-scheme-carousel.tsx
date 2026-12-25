@@ -195,7 +195,6 @@ export function HomeSchemeCarousel({ presets }: { presets: ResolvedPreset[] }) {
                     heightPx={BAR_HEIGHT_PX}
                     hovered={hovered}
                     hover={hover}
-                    showCount={false}
                   />
                 ))}
               </div>

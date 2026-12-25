@@ -90,7 +90,7 @@ export const GAP_TIGHT = 16;
  * Paint-list lengths tried, in order, when callouts won't fit. `Infinity` means
  * "show every paint"; the finite tiers truncate and add a `+N more` row.
  */
-export const PAINT_TIERS = [Infinity, 4, 3, 2] as const;
+const PAINT_TIERS = [Infinity, 4, 3, 2] as const;
 
 export type PosterSide = "left" | "right";
 
@@ -312,7 +312,7 @@ export interface CalloutLayout {
   overlays: Overlay[];
 }
 
-export type PosterOmissionReason = "unplaced" | "no-paints" | "no-space" | "off-frame";
+type PosterOmissionReason = "unplaced" | "no-paints" | "no-space" | "off-frame";
 
 export interface PosterOmission {
   elementIndex: number;

@@ -20,8 +20,8 @@ import { hasLocalPosterPhoto, LOCAL_POSTER_SCOPE } from "@/hooks/use-poster";
 import { useSchemeEditor } from "@/hooks/use-scheme-editor";
 import { useSchemeNew } from "@/hooks/use-scheme-new";
 import { useSchemePreset } from "@/hooks/use-scheme-preset";
-import { useSchemeShare } from "@/hooks/use-scheme-share";
 import { useSchemeSync } from "@/hooks/use-scheme-sync";
+import { useShareActions } from "@/hooks/use-share-actions";
 import { setSchemePhotoPath } from "@/lib/data/schemes";
 import { downloadJSON } from "@/lib/download";
 import { emptyScheme, MAX_SCHEME_TITLE, type Scheme } from "@/lib/scheme/types";
@@ -55,7 +55,7 @@ const GHOST_BARS = [1.6, 1.3, 1, 0.8, 0.6];
  *   subtlest code in the feature; its own doc comment has the details, and
  *   `test/scheme-visualiser.test.tsx` pins the behaviour that must not regress
  *   (work built while signed out is adopted as a NEW scheme, never overwritten).
- * - `useSchemeShare()` — publishing the active scheme under an unguessable link.
+ * - `useShareActions()` — publishing the active scheme under an unguessable link.
  *
  * Everything left in this file is either a `setScheme` wrapper (the immutable
  * element/paint updates, grouped into `elementHandlers`), the JSON import/export
@@ -72,7 +72,7 @@ const GHOST_BARS = [1.6, 1.3, 1, 0.8, 0.6];
  * `ElementCard` (one element and its paint rows; it declares the
  * `ElementHandlers` type this file fills in), `LayerRow` (a single paint within
  * an element), `AddPaint` (the paint search / custom-colour entry form),
- * `IconBtn`, and `RoleTag` (shared with the read-only `scheme-view`).
+ * and `IconBtn`.
  *
  * **About the `eslint-disable`s.** They live in the hooks now, not here, and
  * they're deliberate: this feature reads client-only sources — `localStorage`,
@@ -111,14 +111,15 @@ export function SchemeVisualiser() {
     resolveConflict,
   } = useSchemeSync({ scheme, setScheme, binding, setBinding, mounted });
   // Publishing the active scheme under an unguessable share link.
-  const { shareBusy, copied, togglePublished, copyShareLink } = useSchemeShare({
-    activeRow,
-    patchRow,
+  const { shareBusy, copied, togglePublished, copyShareLink } = useShareActions({
+    row: activeRow,
+    onPatch: patchRow,
     // The indicator reflects that something failed; the banner carries what.
     // A publish failure can be "deleted on another device" or "your session may
     // have expired" — both need acting on, and `syncState` is overwritten by
     // "Saving…" a second after the next keystroke.
     onError: (message) => {
+      if (message === null) return; // An attempt is starting; nothing to clear.
       setSyncState("error");
       showNotice(message);
     },
@@ -450,7 +451,6 @@ export function SchemeVisualiser() {
                         blend={blend}
                         hovered={hovered}
                         hover={hover}
-                        showCount={false}
                       />
                     ))}
               </div>

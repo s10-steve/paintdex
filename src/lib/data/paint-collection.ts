@@ -10,17 +10,10 @@
  * second SELECT policy. The feature is accounts-only by design; with Supabase
  * unconfigured the UI never calls any of this.
  */
-import { getSupabase } from "@/lib/supabase/client";
+import { client } from "./client";
+import type { CollectionEntry } from "@/lib/paints/collection-io";
+import type { WriteResult } from "./schemes";
 import type { PaintCollectionRow, PaintStatus } from "@/lib/supabase/types";
-
-function client() {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase is not configured.");
-  return supabase;
-}
-
-/** A paint and the list it belongs in — the collection's unit of work. */
-export type CollectionEntry = { paintId: string; status: PaintStatus };
 
 /**
  * Every paint in the given user's collection, both lists, oldest first.
@@ -72,12 +65,6 @@ export async function setPaintStatus(
   if (error) throw error;
   return data;
 }
-
-/**
- * Whether a write actually hit a row — see `./schemes.ts` for why this is
- * `.select("id")` and never `.single()`.
- */
-export type WriteResult = { matched: boolean };
 
 /**
  * Take a paint out of the collection entirely.

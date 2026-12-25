@@ -117,7 +117,7 @@ export function ElementCard({
           spellCheck={false}
           className="min-w-0 flex-1 rounded-md bg-transparent px-1.5 py-1 text-[15px] font-semibold tracking-tight outline-none hover:bg-muted focus:bg-background focus:ring-1 focus:ring-inset focus:ring-input"
         />
-        <IconBtn label="Remove element" danger onClick={() => handlers.remove(id)}>
+        <IconBtn label="Remove element" onClick={() => handlers.remove(id)}>
           ✕
         </IconBtn>
       </div>

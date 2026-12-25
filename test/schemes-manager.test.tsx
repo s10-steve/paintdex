@@ -48,7 +48,7 @@ vi.mock("@/lib/data/schemes", () => ({
   listSchemes: (...args: unknown[]) => listSchemes(...(args as [string])),
   deleteScheme: (...args: unknown[]) => deleteScheme(...(args as [string])),
   renameScheme: (...args: unknown[]) => renameScheme(...(args as [string, string])),
-  duplicateScheme: vi.fn(),
+  createScheme: vi.fn(),
   publishScheme: vi.fn(),
   unpublishScheme: vi.fn(),
 }));

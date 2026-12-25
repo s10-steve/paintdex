@@ -2,9 +2,6 @@
 
 import { useState } from "react";
 import { ChevronIcon } from "./scheme/icons";
-// Declared alongside the availability maths that produces these; re-exported here
-// because every consumer imports it next to <FacetGroup>.
-export type { FacetOption } from "@/lib/paints/facet-availability";
 import type { FacetOption } from "@/lib/paints/facet-availability";
 
 interface FacetGroupProps {
@@ -12,8 +9,6 @@ interface FacetGroupProps {
   options: FacetOption[];
   selected: Set<string>;
   onToggle: (value: string) => void;
-  /** Collapse the list behind a scroll area beyond this many options. */
-  scrollAfter?: number;
   defaultOpen?: boolean;
   /** A colour dot per option value. Dotted groups are short, so they run two across. */
   dots?: Readonly<Record<string, string>>;
@@ -25,13 +20,11 @@ export function FacetGroup({
   options,
   selected,
   onToggle,
-  scrollAfter = 8,
   defaultOpen = true,
   dots,
 }: FacetGroupProps) {
   const [open, setOpen] = useState(defaultOpen);
   if (options.length === 0) return null;
-  const scroll = options.length > scrollAfter;
   const activeCount = options.filter((o) => selected.has(o.value)).length;
 
   return (
@@ -54,8 +47,8 @@ export function FacetGroup({
       </button>
       {open ? (
         <ul
-          className={`mt-2 ${dots ? "grid grid-cols-2" : ""} ${
-            scroll && !dots ? "max-h-72 overflow-y-auto pr-1" : ""
+          className={`mt-2 ${
+            dots ? "grid grid-cols-2" : options.length > 8 ? "max-h-72 overflow-y-auto pr-1" : ""
           }`}
         >
           {options.map((o) => (

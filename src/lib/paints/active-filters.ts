@@ -22,6 +22,7 @@ import {
   DEFAULT_MATCH,
   collectionFilterLabel,
   matchOptionLabel,
+  toggled,
   type BrowseParamState,
   type MatchValue,
   type SharedFacets,
@@ -29,18 +30,10 @@ import {
 } from "./filter-params";
 import { facetLabel, type FacetKind } from "./facet-availability";
 
-/**
- * The facet a chip belongs to. Doubles as the discriminator a page switches on
- * to undo it, so these names match the `onToggle` keys `PaintFacets` uses.
- */
-export type ChipKind =
+/** The facet a chip belongs to, named as in the URL state so `withoutChip` can undo it. */
+type ChipKind =
+  | FacetKind
   | "mine"
-  | "brands"
-  | "ranges"
-  | "types"
-  | "formats"
-  | "binders"
-  | "families"
   | "metallic"
   | "discontinued"
   | "search"
@@ -49,9 +42,8 @@ export type ChipKind =
 export interface ActiveFilterChip {
   kind: ChipKind;
   /**
-   * The facet value for the multi-select kinds (`brands`/`ranges`/`types`/
-   * `families`), so a page can hand it straight back to its toggle. Empty for
-   * the single-valued kinds, which have nothing to identify.
+   * The facet value for the multi-select kinds. Empty for the single-valued
+   * ones, which have nothing to identify.
    */
   value: string;
   /** Stable React key and test handle, e.g. `types:oil`. */
@@ -131,8 +123,30 @@ function describeFilters(
 }
 
 /**
+ * The state with one chip's filter undone. Hand it to the page's own writer, so
+ * the chips stay a second view of the filters and never a second way to set them.
+ */
+export function withoutChip<T extends SharedFacets & { families?: Set<string> }>(
+  state: T,
+  { kind, value }: ActiveFilterChip,
+): T {
+  switch (kind) {
+    case "mine":
+    case "metallic":
+    case "search":
+      return { ...state, [kind]: "" };
+    case "discontinued":
+      return { ...state, includeDiscontinued: false };
+    case "minMatch":
+      return { ...state, minMatch: DEFAULT_MATCH };
+    default:
+      return { ...state, [kind]: toggled(state[kind] ?? new Set(), value) };
+  }
+}
+
+/**
  * Browse's chips. It owns the colour-family group and the search box, so both
- * get chips — `activeFilterCount` already counts them.
+ * get chips.
  */
 export function describeBrowseFilters(s: BrowseParamState): ActiveFilterChip[] {
   return describeFilters(s, { families: s.families, search: s.search });

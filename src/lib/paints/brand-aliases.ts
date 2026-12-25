@@ -13,7 +13,7 @@
  */
 
 /** Former brand name → the current one. */
-export const LEGACY_BRANDS: Readonly<Record<string, string>> = {
+const LEGACY_BRANDS: Readonly<Record<string, string>> = {
   Citadel: "Warhammer",
 };
 

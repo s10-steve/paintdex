@@ -6,15 +6,9 @@
  * throws — callers decide how to surface errors. When Supabase isn't configured
  * these are effectively unreachable (the UI never calls them).
  */
-import { getSupabase } from "@/lib/supabase/client";
+import { client } from "./client";
 import { hasLiveSession } from "@/lib/supabase/session";
 import type { SchemeRow, StoredScheme } from "@/lib/supabase/types";
-
-function client() {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase is not configured.");
-  return supabase;
-}
 
 /**
  * All of the given user's schemes, most recently updated first.
@@ -69,6 +63,23 @@ export async function createScheme(
  */
 export type WriteResult = { matched: boolean };
 
+/**
+ * Write some columns of one row, whatever its version. The type leaves `data`
+ * out on purpose: a scheme's content only ever goes through `updateScheme`.
+ */
+async function updateColumns(
+  id: string,
+  patch: Partial<Pick<SchemeRow, "title" | "photo_path" | "is_public">>,
+): Promise<WriteResult> {
+  const { data: rows, error } = await client()
+    .from("schemes")
+    .update(patch)
+    .eq("id", id)
+    .select("id");
+  if (error) throw error;
+  return { matched: (rows?.length ?? 0) > 0 };
+}
+
 /** What a content write reports: whether it landed, and the row's new version. */
 export type SaveResult = { matched: true; version: number } | { matched: false };
 
@@ -118,15 +129,7 @@ export async function updateScheme(
  * a visualiser holding the old title finds out on its next save and merges the
  * new one in rather than writing the old one back over it.
  */
-export async function renameScheme(id: string, title: string): Promise<WriteResult> {
-  const { data: rows, error } = await client()
-    .from("schemes")
-    .update({ title })
-    .eq("id", id)
-    .select("id");
-  if (error) throw error;
-  return { matched: (rows?.length ?? 0) > 0 };
-}
+export const renameScheme = (id: string, title: string) => updateColumns(id, { title });
 
 /**
  * Point a scheme at its photo in Storage, or clear the pointer.
@@ -137,18 +140,8 @@ export async function renameScheme(id: string, title: string): Promise<WriteResu
  * `{ data, title }`, so an autosave can never blank a photo the studio just set.
  * Not content, so it doesn't move the row's `version` either.
  */
-export async function setSchemePhotoPath(
-  id: string,
-  photoPath: string | null,
-): Promise<WriteResult> {
-  const { data: rows, error } = await client()
-    .from("schemes")
-    .update({ photo_path: photoPath })
-    .eq("id", id)
-    .select("id");
-  if (error) throw error;
-  return { matched: (rows?.length ?? 0) > 0 };
-}
+export const setSchemePhotoPath = (id: string, photoPath: string | null) =>
+  updateColumns(id, { photo_path: photoPath });
 
 /**
  * Delete a scheme by id. `matched: false` means it was already gone — for a
@@ -188,19 +181,6 @@ export async function fetchScheme(id: string): Promise<SchemeRow | null> {
     .maybeSingle();
   if (error) throw error;
   return data;
-}
-
-/**
- * Duplicate a scheme into a new row for the same user. Thin wrapper over
- * `createScheme` — the caller passes the source scheme's stored data and a
- * title (typically "<title> (copy)"). Returns the inserted row.
- */
-export async function duplicateScheme(
-  userId: string,
-  data: StoredScheme,
-  title: string,
-): Promise<SchemeRow> {
-  return createScheme(userId, data, title);
 }
 
 /**
@@ -298,12 +278,4 @@ async function trySetSlug(id: string, slug: string): Promise<"ok" | "taken" | "g
  * this doesn't throw: a row that can't be found is already not shared, which is
  * the end state the caller asked for.
  */
-export async function unpublishScheme(id: string): Promise<WriteResult> {
-  const { data: rows, error } = await client()
-    .from("schemes")
-    .update({ is_public: false })
-    .eq("id", id)
-    .select("id");
-  if (error) throw error;
-  return { matched: (rows?.length ?? 0) > 0 };
-}
+export const unpublishScheme = (id: string) => updateColumns(id, { is_public: false });

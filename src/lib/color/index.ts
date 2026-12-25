@@ -43,7 +43,7 @@ export function normalizeHex(hex: string): string {
 }
 
 /** sRGB (0-255) -> CIE XYZ (D65). */
-export function rgbToXyz([r, g, b]: Rgb): Lab {
+function rgbToXyz([r, g, b]: Rgb): Lab {
   const toLinear = (c: number) => {
     const cs = c / 255;
     return cs <= 0.04045 ? cs / 12.92 : Math.pow((cs + 0.055) / 1.055, 2.4);
@@ -59,7 +59,7 @@ export function rgbToXyz([r, g, b]: Rgb): Lab {
 }
 
 /** CIE XYZ (D65) -> CIE-Lab. */
-export function xyzToLab([x, y, z]: Lab): Lab {
+function xyzToLab([x, y, z]: Lab): Lab {
   // D65 reference white
   const xn = 0.95047;
   const yn = 1.0;
@@ -85,7 +85,7 @@ export function hexToLab(hex: string): Lab {
  */
 
 /** CIE-Lab -> CIE XYZ (D65). Exact inverse of `xyzToLab`. */
-export function labToXyz([l, a, b]: Lab): Lab {
+function labToXyz([l, a, b]: Lab): Lab {
   const xn = 0.95047;
   const yn = 1.0;
   const zn = 1.08883;
@@ -105,7 +105,7 @@ export function labToXyz([l, a, b]: Lab): Lab {
  * unclamped negative survives `Math.round` into `(-3).toString(16) === "-3"` —
  * a malformed hex, which is what eventually throws from canvas `addColorStop`.
  */
-export function xyzToRgb([x, y, z]: Lab): Rgb {
+function xyzToRgb([x, y, z]: Lab): Rgb {
   const rl = x * 3.2404542 + y * -1.5371385 + z * -0.4985314;
   const gl = x * -0.969266 + y * 1.8760108 + z * 0.041556;
   const bl = x * 0.0556434 + y * -0.2040259 + z * 1.0572252;
@@ -117,7 +117,7 @@ export function xyzToRgb([x, y, z]: Lab): Rgb {
 }
 
 /** sRGB (0-255) -> canonical uppercase "#RRGGBB". */
-export function rgbToHex([r, g, b]: Rgb): string {
+function rgbToHex([r, g, b]: Rgb): string {
   return (
     "#" +
     [r, g, b]
@@ -321,7 +321,7 @@ export function hueDelta(from: number, to: number): number {
 }
 
 /** WCAG relative luminance (0-1) of a hex colour. */
-export function relativeLuminance(hex: string): number {
+function relativeLuminance(hex: string): number {
   const [r, g, b] = hexToRgb(hex);
   const [, y] = rgbToXyz([r, g, b]);
   return y;
@@ -351,7 +351,7 @@ export const COLOUR_FAMILIES = [
 export type ColourFamily = (typeof COLOUR_FAMILIES)[number];
 
 /** Convert RGB to HSL (h in 0-360, s/l in 0-1). */
-export function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
+function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
   const rn = r / 255;
   const gn = g / 255;
   const bn = b / 255;

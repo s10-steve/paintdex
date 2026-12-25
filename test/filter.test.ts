@@ -111,11 +111,6 @@ describe("findSimilar", () => {
     expect(r.find((s) => s.paint.id === target.id)).toBeUndefined();
   });
 
-  it("can exclude same-brand paints", () => {
-    const r = findSimilar(paints, paints[1], { excludeSameBrand: true });
-    expect(r.every((s) => s.paint.brand !== "Citadel")).toBe(true);
-  });
-
   it("excludes discontinued by default", () => {
     const r = findSimilar(paints, paints[1]);
     expect(r.find((s) => s.paint.discontinued)).toBeUndefined();

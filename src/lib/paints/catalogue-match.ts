@@ -141,7 +141,7 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
  * whose name or brand has changed since the scheme was saved. All three fail in the safe
  * direction — a missing button, never a wrong one.
  */
-export function cataloguePaint(
+function cataloguePaint(
   paint: CatalogueQuery,
   paints: readonly BrowsePaint[] | null,
 ): BrowsePaint | null {

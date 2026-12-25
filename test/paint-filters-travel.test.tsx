@@ -122,21 +122,18 @@ describe("PaintFacets", () => {
     families: [{ value: "red", label: "red" }],
   };
   const selected = { ...emptySharedFacets(), families: new Set<string>() };
-  const noop = () => {};
 
-  const renderFacets = (show?: { family?: boolean; discontinued?: boolean }) =>
+  const renderFacets = (show: { family?: boolean } = {}, onChange = vi.fn()) =>
     render(
       <PaintFacets
         options={options}
         selected={selected}
-        onToggle={noop}
-        onMetallic={noop}
-        onDiscontinued={noop}
-        show={show}
+        onChange={onChange}
+        show={{ family: true, discontinued: true, collection: false, ...show }}
       />,
     );
 
-  it("shows every group by default", () => {
+  it("shows every group a page has", () => {
     renderFacets();
     for (const t of ["Brand", "Colour", "Type", "Range", "Format", "Binder", "Finish"]) {
       expect(screen.getByText(t)).toBeTruthy();
@@ -153,18 +150,10 @@ describe("PaintFacets", () => {
   });
 
   it("reports the finish the user picked, in the shared vocabulary", () => {
-    const onMetallic = vi.fn();
-    render(
-      <PaintFacets
-        options={options}
-        selected={selected}
-        onToggle={noop}
-        onMetallic={onMetallic}
-        onDiscontinued={noop}
-      />,
-    );
+    const onChange = vi.fn();
+    renderFacets({}, onChange);
     fireEvent.click(screen.getByLabelText("Metallic only"));
-    expect(onMetallic).toHaveBeenCalledWith("only");
+    expect(onChange).toHaveBeenCalledWith({ metallic: "only" });
   });
 
   it("uses browse's wording for the metallic option on both pages", () => {

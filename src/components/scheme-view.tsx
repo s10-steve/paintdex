@@ -16,7 +16,8 @@ import { useAuth } from "./auth/auth-provider";
 import { components, displayHex, mixName, ratioLabel } from "@/lib/scheme/mix";
 import { paintMeta, roleOf, type Scheme } from "@/lib/scheme/types";
 import { toExportShape } from "@/lib/scheme/io";
-import { duplicateScheme } from "@/lib/data/schemes";
+import { copyTitle } from "@/lib/scheme/sync";
+import { createScheme } from "@/lib/data/schemes";
 
 export function SchemeView({
   scheme,
@@ -189,10 +190,10 @@ function SaveCopyButton({ scheme }: { scheme: Scheme }) {
     if (state === "saving") return;
     setState("saving");
     try {
-      const row = await duplicateScheme(
+      const row = await createScheme(
         user.id,
         toExportShape(scheme),
-        `${scheme.title || "Untitled scheme"} (copy)`,
+        copyTitle(scheme.title),
       );
       router.push(`/visualiser?scheme=${row.id}`);
     } catch {

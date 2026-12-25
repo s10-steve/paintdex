@@ -48,7 +48,7 @@ export type HoverHandlers = {
  * bar — the tooltip beside it is pointer-only. A plain, unnoted paint keeps
  * exactly the string it had before mixes existed.
  */
-export function paintLabel(p: SchemePaint): string {
+function paintLabel(p: SchemePaint): string {
   const base = `${roleOf(p).label}: ${mixTitle(p)} (${displayHex(p).toUpperCase()})`;
   return p.note ? `${base}. Note: ${p.note}` : base;
 }
@@ -169,7 +169,6 @@ export function Bar({
   hovered,
   hover,
   heightPx,
-  showCount = true,
 }: {
   element: SchemeElement;
   index: number;
@@ -182,8 +181,6 @@ export function Bar({
    * over the `h-[340px]` class.
    */
   heightPx?: number;
-  /** The "4 paints" caption. Dropped wherever the paints themselves are listed. */
-  showCount?: boolean;
 }) {
   const { segs, overlays } = useMemo(() => barModel(element.paints), [element.paints]);
   const empty = element.paints.length === 0;
@@ -272,14 +269,9 @@ export function Bar({
           into the next bar's label. It splits mid-word with no hyphen, which is
           ugly — `hyphens: auto` does NOT rescue it (hyphenation doesn't apply to
           an emergency break, and headless Chromium has no dictionary anyway), so
-          the fix is the bar's min-width below, not anything here. */}
+          the fix is the bar's min-width above, not anything here. */}
       <div className="w-full break-words text-center text-xs font-medium leading-tight [text-wrap:balance]">
         {element.name}
-        {showCount && (
-          <span className="mt-0.5 block text-[10.5px] font-normal text-muted-foreground">
-            {element.paints.length} {element.paints.length === 1 ? "paint" : "paints"}
-          </span>
-        )}
       </div>
     </div>
   );
@@ -310,7 +302,6 @@ export function SchemeBars({
               blend={blend}
               hovered={hovered}
               hover={hover}
-              showCount={false}
             />
           ))}
         </div>

@@ -31,7 +31,7 @@ export interface PresetPaintData {
 /** Resolves a catalogue id to its paint, or `undefined` if it's gone. */
 export type PaintLookup = (id: string) => PresetPaintData | undefined;
 
-export interface PresetPaintRef {
+interface PresetPaintRef {
   /** Catalogue id, e.g. "citadel-macragge-blue-base". */
   id: string;
   /** Hand-picked: how this paint reads in the bar. */
@@ -51,7 +51,7 @@ export interface PresetPaintRef {
   hexOverride?: string;
 }
 
-export interface PresetElementSpec {
+interface PresetElementSpec {
   name: string;
   paints: PresetPaintRef[];
 }

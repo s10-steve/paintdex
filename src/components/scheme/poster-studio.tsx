@@ -307,7 +307,7 @@ export function PosterStudio({
                   step={0.01}
                   value={framing.zoom}
                   onChange={(e) => setFraming((f) => ({ ...f, zoom: Number(e.target.value) }))}
-                  className="sv-weight min-w-0 flex-1"
+                  className="sv-range min-w-0 flex-1"
                 />
                 <button
                   type="button"

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Enable class-based dark mode (driven by next-themes) instead of the
-   media-query default, so the theme toggle works. */
+   media-query default, so everything styles off next-themes' one answer. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -96,7 +96,7 @@ body {
    Matching the embedded document's scheme on the iframe element restores the
    transparent canvas, so our own background shows through. This only affects
    the iframe's backdrop: the button inside is still drawn with the
-   `filled_black`/`outline` theme we ask for in `sign-in-button.tsx`, which is
+   `filled_black`/`outline` theme we ask for in `google-button.tsx`, which is
    also where `.gsi-host` is set. It's a no-op in light mode (the schemes
    already match), so it's applied unconditionally rather than under `.dark`. */
 .gsi-host iframe {
@@ -121,17 +121,15 @@ body {
   color: var(--foreground);
   background: var(--card);
 }
-.sv-weight {
+.sv-range {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
   border-radius: 999px;
-  /* Translucent grey tints whatever's behind it, so the track stays visible on
-     the card, the muted element header, and a row's muted hover state alike. */
   background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
   outline: none;
 }
-.sv-weight::-webkit-slider-thumb {
+.sv-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 13px;
@@ -141,7 +139,7 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
-.sv-weight::-moz-range-thumb {
+.sv-range::-moz-range-thumb {
   width: 13px;
   height: 13px;
   border: none;

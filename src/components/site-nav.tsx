@@ -10,12 +10,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "./auth/auth-provider";
 
-export const SITE_LINKS = [
+const SITE_LINKS = [
   { href: "/paints", label: "Paints" },
   { href: "/visualiser", label: "Visualiser" },
 ];
 
-export const PROFILE_LINKS = [
+const PROFILE_LINKS = [
   { href: "/my-schemes", label: "My schemes" },
   { href: "/my-paints", label: "My paints" },
 ];

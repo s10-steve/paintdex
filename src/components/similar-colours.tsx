@@ -8,32 +8,27 @@ import {
   type ScatterCandidate,
 } from "@/lib/paints/scatter";
 import {
-  DEFAULT_MATCH,
   MATCH_OPTIONS,
   SIMILAR_CLEARABLE,
   clearParams,
   collectionFilterLabel,
-  effectiveFacets,
   emptySimilarParams,
-  hasFacetFilter,
+  hasSharedFacet,
   isDefaultSimilarParams,
   matchCutoff,
   readSimilarParams,
-  sanitiseSimilarParams,
+  sanitiseSharedFacets,
   similarLinkQuery,
   writeSimilarParams,
   type MatchValue,
   type SimilarParamState,
   type SimilarView,
 } from "@/lib/paints/filter-params";
-import { facetOptions } from "@/lib/paints/facet-availability";
-import { collectionIds } from "@/lib/paints/collection-filter";
-import { useCollection } from "@/components/collection/collection-provider";
-import {
-  describeSimilarFilters,
-  type ActiveFilterChip,
-} from "@/lib/paints/active-filters";
-import { useSimilarCandidates, NO_FAMILIES } from "@/hooks/use-similar-candidates";
+import { allFacetOptions } from "@/lib/paints/facet-availability";
+import { describeSimilarFilters, withoutChip } from "@/lib/paints/active-filters";
+import { replaceQuery } from "@/lib/url";
+import { useCollectionFilter } from "@/hooks/use-collection-filter";
+import { useSimilarCandidates, toMatchItem, NO_FAMILIES } from "@/hooks/use-similar-candidates";
 import { PAINT_BINDERS, PAINT_FORMATS, type Paint, type PaintType } from "@/lib/paints/types";
 import { ActiveFilters } from "./active-filters";
 import { BAR_BUTTON, BAR_SELECT } from "./controls";
@@ -60,16 +55,6 @@ interface SimilarColoursProps {
   /** Product ranges present in the catalogue. */
   ranges: string[];
 }
-
-const toRenderItems = (items: SimilarItem[]): MatchItem[] =>
-  items.map(({ paint, distance }) => ({
-    id: paint.id,
-    hex: paint.hex,
-    name: paint.name,
-    brand: paint.brand,
-    range: paint.range,
-    distance,
-  }));
 
 /**
  * Stable empty array for the plot's `candidates` prop. A fresh `[]` literal is a
@@ -116,23 +101,8 @@ export function SimilarColours({
    */
   const [liveParams, setLiveParams] = useState<URLSearchParams | null>(null);
 
-  /**
-   * What's actually applied, as opposed to what the URL says: `?mine=` only
-   * takes part once there's a collection to take part — see `effectiveFacets`.
-   * Everything that *reads* the filters (chips, counts, the pipeline) uses this;
-   * everything that *writes* them uses `filters`, so nothing is lost from the URL.
-   */
-  const collection = useCollection();
-  const collectionOn = collection.phase !== "off";
-  const applied = useMemo(() => effectiveFacets(filters, collectionOn), [filters, collectionOn]);
-  const inCollection =
-    applied.mine && collection.phase === "ready"
-      ? collectionIds(collection.entries, applied.mine)
-      : null;
-  const collectionPending = !!applied.mine && collection.phase === "loading";
-  const collectionFailed = !!applied.mine && collection.phase === "failed";
-
-  const { brands: selBrands, types: selTypes, ranges: selRanges } = applied;
+  const { applied, inCollection, pending, failed, enabled, reload } =
+    useCollectionFilter(filters);
   const { minMatch, view } = applied;
 
   const targetLab = useMemo(() => hexToLab(target.hex), [target.hex]);
@@ -154,10 +124,10 @@ export function SimilarColours({
     // out of the prerendered HTML on all 4,961 pages — costing every visitor the
     // documented instant, fetch-free first render, and the crawlable ΔE list with
     // it — to spare one frame for the few arriving with params.
-    const url = new URL(window.location.href);
-    setLiveParams(url.searchParams);
-    const raw = readSimilarParams(url.searchParams);
-    const fromUrl = sanitiseSimilarParams(raw, { brands, ranges });
+    const params = new URLSearchParams(window.location.search);
+    setLiveParams(params);
+    const raw = readSimilarParams(params);
+    const fromUrl = sanitiseSharedFacets(raw, { brands, ranges });
     // Skip the write entirely for a param-free page, which is nearly all of them:
     // that path then renders exactly as it did before filters were shareable.
     if (!isDefaultSimilarParams(fromUrl)) setFilters(fromUrl);
@@ -166,14 +136,8 @@ export function SimilarColours({
     // catalogue, say. Without this the address bar keeps advertising a filter that
     // isn't applied and that the outgoing links don't carry, so re-sharing the
     // page would pass on a dead param.
-    const healed = writeSimilarParams(url.searchParams, fromUrl).toString();
-    if (healed !== url.searchParams.toString()) {
-      window.history.replaceState(
-        null,
-        "",
-        healed ? `${url.pathname}?${healed}` : url.pathname,
-      );
-    }
+    const healed = writeSimilarParams(params, fromUrl);
+    if (healed.toString() !== params.toString()) replaceQuery(healed);
     /* eslint-enable react-hooks/set-state-in-effect */
     // Mount-only. `brands`/`ranges` come from the static build and never change
     // for a given paint page.
@@ -184,28 +148,14 @@ export function SimilarColours({
    * The single place filter state reaches the URL. Every control goes through it,
    * so the address bar can never disagree with the sidebar.
    *
-   * `replaceState`, never `router.replace` — the latter is a no-op on a page that
-   * was hard-loaded with query params. And replace rather than push so ticking
-   * four facets doesn't cost four Back presses; moving between paints still
-   * pushes history, because that's a real <Link>.
+   * Replace rather than push so ticking four facets doesn't cost four Back
+   * presses; moving between paints still pushes history, because that's a real
+   * <Link>.
    */
-  /** Set the state and mirror it into the URL. The one path from control to URL. */
-  const writeUrl = (next: SimilarParamState) => {
+  const commit = (patch: Partial<SimilarParamState>) => {
+    const next = { ...filters, ...patch };
     setFilters(next);
-    const url = new URL(window.location.href);
-    const qs = writeSimilarParams(url.searchParams, next).toString();
-    window.history.replaceState(
-      null,
-      "",
-      qs ? `${url.pathname}?${qs}` : url.pathname,
-    );
-  };
-
-  const commit = (mut: (prev: SimilarParamState) => SimilarParamState) => {
-    // Computed outside the updater on purpose. `replaceState` is a side effect, and
-    // updaters must stay pure — StrictMode double-invokes them and a concurrent
-    // re-base can re-run them. `paints-browser`'s commit has the same shape.
-    writeUrl(mut(filters));
+    replaceQuery(writeSimilarParams(new URLSearchParams(window.location.search), next));
   };
 
   /** Query string appended to every match's href so the filters follow the click. */
@@ -213,7 +163,7 @@ export function SimilarColours({
 
   // Facet filters drive the re-rank; the match cutoff is a cheap post-filter on
   // distance, so it never triggers a fetch/re-rank.
-  const anyFilter = hasFacetFilter(applied);
+  const anyFilter = hasSharedFacet(applied);
   const cutoff = matchCutoff(minMatch);
 
   // The three derivations of "which paints count" — sidebar availability, the
@@ -226,90 +176,38 @@ export function SimilarColours({
       cutoff,
       anyFilter,
       inCollection,
-      collectionPending,
+      collectionPending: pending,
     });
 
   const items: MatchItem[] = useMemo(
     () =>
-      (anyFilter ? (computed ?? []) : toRenderItems(all)).filter(
+      (anyFilter ? (computed ?? []) : all.map(toMatchItem)).filter(
         (i) => i.distance < cutoff,
       ),
     [anyFilter, computed, all, cutoff],
   );
-  const toggle =
-    (key: "brands" | "types" | "formats" | "binders" | "ranges") =>
-    (value: string) =>
-      commit((prev) => {
-        const next = new Set(prev[key]);
-        if (next.has(value)) next.delete(value);
-        else next.add(value);
-        return { ...prev, [key]: next };
-      });
 
-  /**
-   * The applied filters as chips, and the undo for one. Every branch reuses a
-   * writer that already exists, so the summary is a second view of the filter
-   * state and never a second way to write it.
-   */
   const chips = describeSimilarFilters(applied);
-  // The badge and the Clear-all gate are the chip list's length rather than
-  // separate tallies, so the three can't disagree about what's applied.
-  const activeCount = chips.length;
-  const removeChip = (c: ActiveFilterChip) => {
-    switch (c.kind) {
-      case "mine":
-        commit((prev) => ({ ...prev, mine: "" }));
-        break;
-      case "brands":
-      case "ranges":
-      case "types":
-      case "formats":
-      case "binders":
-        toggle(c.kind)(c.value);
-        break;
-      case "metallic":
-        commit((prev) => ({ ...prev, metallic: "" }));
-        break;
-      case "discontinued":
-        commit((prev) => ({ ...prev, includeDiscontinued: false }));
-        break;
-      case "minMatch":
-        commit((prev) => ({ ...prev, minMatch: DEFAULT_MATCH }));
-        break;
-      // Browse-only, and the panel has a control for neither — `q` and `family`
-      // are carried in the URL but never applied here, so
-      // `describeSimilarFilters` emits no chip the user couldn't act on.
-      case "search":
-      case "families":
-        break;
-    }
-  };
 
-  // Clears the URL too — the point of the escape hatch is that the filter stops
-  // following you, which it wouldn't if the params outlived the sidebar state.
   /**
    * Clear the controls in front of you, preserve everything else.
    *
-   * Goes through the same `SIMILAR_CLEARABLE` key list browse uses, rather than
-   * writing an empty state: one documented rule, one mechanism. `view` survives
-   * because it isn't in the list — exactly how `sort` survives on browse — and so
-   * does an inbound `q`/`family` the panel gives the user no way to restore.
+   * Clears the URL too, or the filters would keep following you. It goes through
+   * the same `SIMILAR_CLEARABLE` key list browse uses, rather than writing an
+   * empty state: one documented rule, one mechanism. `view` survives because it
+   * isn't in the list — exactly how `sort` survives on browse — and so does an
+   * inbound `q`/`family` the panel gives the user no way to restore.
    */
   const clearAll = () => {
-    const url = new URL(window.location.href);
-    const cleared = clearParams(url.searchParams, SIMILAR_CLEARABLE);
-    // Sanitised like every other write. Nothing survives clearing that could
-    // name a dead brand today, but this was the one state-write path skipping
-    // the healing the mount effect treats as mandatory.
-    setFilters(sanitiseSimilarParams(readSimilarParams(cleared), { brands, ranges }));
-    const qs = cleared.toString();
-    window.history.replaceState(
-      null,
-      "",
-      qs ? `${url.pathname}?${qs}` : url.pathname,
+    const cleared = clearParams(
+      new URLSearchParams(window.location.search),
+      SIMILAR_CLEARABLE,
     );
+    setFilters(readSimilarParams(cleared));
+    replaceQuery(cleared);
   };
 
+  const selected = { ...applied, families: NO_FAMILIES };
   // One copy, which a phone's Filters button shows and hides in place — unlike
   // browse, whose drawer mounts a second one.
   const sidebar = (
@@ -325,12 +223,7 @@ export function SimilarColours({
         <select
           id={matchId}
           value={minMatch}
-          onChange={(e) =>
-            commit((prev) => ({
-              ...prev,
-              minMatch: e.target.value as MatchValue,
-            }))
-          }
+          onChange={(e) => commit({ minMatch: e.target.value as MatchValue })}
           className={`${BAR_SELECT} w-full`}
         >
           {MATCH_OPTIONS.map((o) => (
@@ -341,34 +234,14 @@ export function SimilarColours({
         </select>
       </div>
       <PaintFacets
-        options={{
-          brands: facetOptions(brands, availability?.brands ?? null, selBrands, "brands"),
-          ranges: facetOptions(ranges, availability?.ranges ?? null, selRanges, "ranges"),
-          types: facetOptions(types, availability?.types ?? null, selTypes, "types"),
-          formats: facetOptions(PAINT_FORMATS, availability?.formats ?? null, applied.formats, "formats"),
-          binders: facetOptions(PAINT_BINDERS, availability?.binders ?? null, applied.binders, "binders"),
-          families: [],
-        }}
-        selected={{ ...applied, families: NO_FAMILIES }}
-        onToggle={(key, value) => {
-          // The panel has no family group, so that key can never arrive.
-          if (key !== "families") toggle(key)(value);
-        }}
-        onMetallic={(value) => commit((prev) => ({ ...prev, metallic: value }))}
-        onDiscontinued={(value) =>
-          commit((prev) => ({ ...prev, includeDiscontinued: value }))
-        }
-        // Hidden while "only paints I own" is on: your discontinued paints are
-        // shown regardless, so the box would do nothing.
-        show={{ family: false, discontinued: !applied.mine }}
-        collection={
-          collection.enabled
-            ? {
-                value: applied.mine,
-                onChange: (value) => commit((prev) => ({ ...prev, mine: value })),
-              }
-            : undefined
-        }
+        options={allFacetOptions(
+          { brands, ranges, types, formats: PAINT_FORMATS, binders: PAINT_BINDERS, families: [] },
+          availability,
+          selected,
+        )}
+        selected={selected}
+        onChange={commit}
+        show={{ family: false, discontinued: true, collection: enabled }}
       />
     </aside>
   );
@@ -387,13 +260,13 @@ export function SimilarColours({
           aria-controls={filtersId}
         >
           Filters{" "}
-          {activeCount > 0 ? <span className="text-primary">{activeCount}</span> : null}
+          {chips.length > 0 ? <span className="text-primary">{chips.length}</span> : null}
         </button>
         <Segmented<SimilarView>
           label="View"
           value={view}
           options={VIEWS}
-          onChange={(next) => commit((prev) => ({ ...prev, view: next }))}
+          onChange={(next) => commit({ view: next })}
         />
       </div>
 
@@ -403,11 +276,11 @@ export function SimilarColours({
         <div className="min-w-0">
           <ActiveFilters
             chips={chips}
-            onRemove={removeChip}
+            onRemove={(chip) => commit(withoutChip(filters, chip))}
             onClear={clearAll}
             className="mb-3.5"
           />
-          {collectionFailed ? (
+          {failed ? (
             <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
               <p>
                 Couldn’t load your paints to filter by them. Remove the “
@@ -416,7 +289,7 @@ export function SimilarColours({
               </p>
               <button
                 type="button"
-                onClick={() => void collection.reload()}
+                onClick={() => void reload()}
                 className="mt-3 rounded-md border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted"
               >
                 Try again
