@@ -277,6 +277,10 @@ Still open:
 - [ ] Restore an earlier copy of a scheme from *My schemes*. The history is
       already kept (the last 20 copies per scheme), but restoring one is still
       done by hand on the server. *Needs a read policy on `scheme_revisions`.*
+- [ ] Next time syncing is worked on: `use-scheme-sync.ts` has the same save
+      sequence twice (send, and if refused check the session, fetch and merge) —
+      in the autosave and in `pushDrafts`. Share it, so a rule can't change in
+      one and be missed in the other. Not visible on the site.
 
 ## License
 
