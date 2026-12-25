@@ -12,7 +12,7 @@ file is a JSON array of paint records for one brand:
 - `duncan-rhodes.json` — Duncan Rhodes Painting Academy
 - `green-stuff-world.json` — Green Stuff World
 - `liquitex.json` — Liquitex
-- `mig.json` — AMMO by Mig Jimenez
+- `mig.json` — AMMO by Mig Jimenez (incl. ATOM)
 - `p3.json` — Privateer Press Formula P3
 - `scale-75.json` — Scale 75
 - `tamiya.json` — Tamiya
@@ -121,6 +121,22 @@ Further right, dark paints like Garaghak's Sewer come out almost black; further
 left, the colour is the pale over-white tone that v0.17.0 briefly used and that
 read far too light in the scheme designer. A re-import would bring back
 upstream's older Contrast values and drop the 2022 paints.
+
+The 180 Mig ATOM hexes are sampled from the product artwork embedded in AMMO's
+[ATOM user guide](https://www.migjimenez.com/img/cms/PDF/acrylic-colors-conversion-chart.pdf)
+(October 2024, pages 7–9): the median over each paint's round swatch. Three
+things to know before correcting one:
+
+- The images are tagged Adobe RGB, but the values are used as they are. Read
+  that way, the paints the guide pairs with an existing AMMO acrylic land much
+  nearer to it (median Lab distance 8, against 13 after converting to sRGB).
+- Metallic swatches are shaded to look shiny, so their medians are rougher.
+- Sand Yellow and Mustard share one swatch colour in the guide, as do Zinc
+  Chromate Green and Hellgrün / Chromate Green.
+
+Names follow AMMO's shop without the FS numbers. "Phtalo", "Fucsia" and
+"Schwartzgrün" are spelled correctly here so a search finds them. Upstream has
+no ATOM paints, so a re-import would drop them.
 
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.

@@ -2934,5 +2934,1818 @@
     "code": "AMIG3539",
     "discontinued": false,
     "metallic": true
+  },
+  {
+    "id": "mig-matt-white-atom",
+    "name": "Matt White",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "ATOM-20000",
+    "discontinued": false
+  },
+  {
+    "id": "mig-satin-white-atom",
+    "name": "Satin White",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "ATOM-20001",
+    "discontinued": false
+  },
+  {
+    "id": "mig-cremeweiss-ral-9001",
+    "name": "Cremeweiss RAL 9001",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F1F1B3",
+    "code": "ATOM-20002",
+    "discontinued": false
+  },
+  {
+    "id": "mig-midgrey",
+    "name": "Midgrey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A79F99",
+    "code": "ATOM-20003",
+    "discontinued": false
+  },
+  {
+    "id": "mig-wood",
+    "name": "Wood",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C3A681",
+    "code": "ATOM-20004",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dunkelgelb-dg-iii",
+    "name": "Dunkelgelb DG III",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D8CE98",
+    "code": "ATOM-20005",
+    "discontinued": false
+  },
+  {
+    "id": "mig-german-sand-beige-ral-8031",
+    "name": "German Sand Beige RAL 8031",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#CBAE66",
+    "code": "ATOM-20006",
+    "discontinued": false
+  },
+  {
+    "id": "mig-desert-sand",
+    "name": "Desert Sand",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#CDAC69",
+    "code": "ATOM-20007",
+    "discontinued": false
+  },
+  {
+    "id": "mig-idf-sand-grey-73",
+    "name": "IDF Sand Grey '73",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BBA279",
+    "code": "ATOM-20008",
+    "discontinued": false
+  },
+  {
+    "id": "mig-us-desert-tan",
+    "name": "US Desert Tan",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D1A277",
+    "code": "ATOM-20009",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dunkelgelb-dg-i",
+    "name": "Dunkelgelb DG I",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#CABF7B",
+    "code": "ATOM-20010",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sand-grey",
+    "name": "Sand Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#847841",
+    "code": "ATOM-20011",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dunkelgelb",
+    "name": "Dunkelgelb",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9D8761",
+    "code": "ATOM-20012",
+    "discontinued": false
+  },
+  {
+    "id": "mig-zinc-chromate-yellow",
+    "name": "Zinc Chromate Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B39939",
+    "code": "ATOM-20013",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ochre",
+    "name": "Ochre",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B8B185",
+    "code": "ATOM-20014",
+    "discontinued": false
+  },
+  {
+    "id": "mig-gelbbraun-ral-8020",
+    "name": "Gelbbraun RAL 8020",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#EFC868",
+    "code": "ATOM-20015",
+    "discontinued": false
+  },
+  {
+    "id": "mig-faded-yellow-atom",
+    "name": "Faded Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D4D161",
+    "code": "ATOM-20016",
+    "discontinued": false
+  },
+  {
+    "id": "mig-lemon-yellow",
+    "name": "Lemon Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FAC12A",
+    "code": "ATOM-20017",
+    "discontinued": false
+  },
+  {
+    "id": "mig-yellow-atom",
+    "name": "Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FCD10D",
+    "code": "ATOM-20018",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sunny-yellow",
+    "name": "Sunny Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FDD91B",
+    "code": "ATOM-20019",
+    "discontinued": false
+  },
+  {
+    "id": "mig-gold-yellow",
+    "name": "Gold Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FAB714",
+    "code": "ATOM-20020",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sand-yellow-atom",
+    "name": "Sand Yellow",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#E8A23F",
+    "code": "ATOM-20021",
+    "discontinued": false
+  },
+  {
+    "id": "mig-mustard",
+    "name": "Mustard",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#E8A23F",
+    "code": "ATOM-20022",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-rust-atom",
+    "name": "Light Rust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F79619",
+    "code": "ATOM-20023",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sandgelb-rlm-79",
+    "name": "Sandgelb RLM 79",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D39B2F",
+    "code": "ATOM-20024",
+    "discontinued": false
+  },
+  {
+    "id": "mig-khaki-green",
+    "name": "Khaki Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BBC464",
+    "code": "ATOM-20025",
+    "discontinued": false
+  },
+  {
+    "id": "mig-bright-orange",
+    "name": "Bright Orange",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F68833",
+    "code": "ATOM-20026",
+    "discontinued": false
+  },
+  {
+    "id": "mig-orange-atom",
+    "name": "Orange",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F46D24",
+    "code": "ATOM-20027",
+    "discontinued": false
+  },
+  {
+    "id": "mig-scarlet-red",
+    "name": "Scarlet Red",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#EB2824",
+    "code": "ATOM-20028",
+    "discontinued": false
+  },
+  {
+    "id": "mig-red-atom",
+    "name": "Red",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#EE2A2A",
+    "code": "ATOM-20029",
+    "discontinued": false
+  },
+  {
+    "id": "mig-imperial-red",
+    "name": "Imperial Red",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F14850",
+    "code": "ATOM-20030",
+    "discontinued": false
+  },
+  {
+    "id": "mig-blood-red-atom",
+    "name": "Blood Red",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D6282D",
+    "code": "ATOM-20031",
+    "discontinued": false
+  },
+  {
+    "id": "mig-carmine",
+    "name": "Carmine",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BC2623",
+    "code": "ATOM-20032",
+    "discontinued": false
+  },
+  {
+    "id": "mig-magenta",
+    "name": "Magenta",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F038A5",
+    "code": "ATOM-20033",
+    "discontinued": false
+  },
+  {
+    "id": "mig-fuchsia",
+    "name": "Fuchsia",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#E91896",
+    "code": "ATOM-20034",
+    "discontinued": false
+  },
+  {
+    "id": "mig-coral-pink",
+    "name": "Coral Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#CD1E27",
+    "code": "ATOM-20035",
+    "discontinued": false
+  },
+  {
+    "id": "mig-vintage-pink",
+    "name": "Vintage Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C94963",
+    "code": "ATOM-20036",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-nude-pink",
+    "name": "Dark Nude Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C27783",
+    "code": "ATOM-20037",
+    "discontinued": false
+  },
+  {
+    "id": "mig-glacier-pink",
+    "name": "Glacier Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#E7B6B5",
+    "code": "ATOM-20038",
+    "discontinued": false
+  },
+  {
+    "id": "mig-pink-flesh",
+    "name": "Pink Flesh",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F9AFC0",
+    "code": "ATOM-20039",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-pink-flesh",
+    "name": "Light Pink Flesh",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FCD4CC",
+    "code": "ATOM-20040",
+    "discontinued": false
+  },
+  {
+    "id": "mig-basic-skin",
+    "name": "Basic Skin",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F9B1A5",
+    "code": "ATOM-20041",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-skin",
+    "name": "Light Skin",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F2C5A1",
+    "code": "ATOM-20042",
+    "discontinued": false
+  },
+  {
+    "id": "mig-warm-skin",
+    "name": "Warm Skin",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C3876B",
+    "code": "ATOM-20043",
+    "discontinued": false
+  },
+  {
+    "id": "mig-beige-pink",
+    "name": "Beige Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F7986A",
+    "code": "ATOM-20044",
+    "discontinued": false
+  },
+  {
+    "id": "mig-rust",
+    "name": "Rust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#DD4F2F",
+    "code": "ATOM-20045",
+    "discontinued": false
+  },
+  {
+    "id": "mig-rotbraun-ral-8012",
+    "name": "Rotbraun RAL 8012",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A22E1F",
+    "code": "ATOM-20046",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-rust-atom",
+    "name": "Dark Rust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#92231E",
+    "code": "ATOM-20047",
+    "discontinued": false
+  },
+  {
+    "id": "mig-clay-brown-atom",
+    "name": "Clay Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#703017",
+    "code": "ATOM-20048",
+    "discontinued": false
+  },
+  {
+    "id": "mig-british-uniform",
+    "name": "British Uniform",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#927118",
+    "code": "ATOM-20049",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-wood",
+    "name": "Dark Wood",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#684E31",
+    "code": "ATOM-20050",
+    "discontinued": false
+  },
+  {
+    "id": "mig-earth-atom",
+    "name": "Earth",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7B5033",
+    "code": "ATOM-20051",
+    "discontinued": false
+  },
+  {
+    "id": "mig-earth-brown-atom",
+    "name": "Earth Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#973F27",
+    "code": "ATOM-20052",
+    "discontinued": false
+  },
+  {
+    "id": "mig-red-brick",
+    "name": "Red Brick",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9A3A1D",
+    "code": "ATOM-20053",
+    "discontinued": false
+  },
+  {
+    "id": "mig-old-rust-atom",
+    "name": "Old Rust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7C422F",
+    "code": "ATOM-20054",
+    "discontinued": false
+  },
+  {
+    "id": "mig-umber-brown",
+    "name": "Umber Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7A3C3B",
+    "code": "ATOM-20055",
+    "discontinued": false
+  },
+  {
+    "id": "mig-burnt-brown",
+    "name": "Burnt Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#372113",
+    "code": "ATOM-20056",
+    "discontinued": false
+  },
+  {
+    "id": "mig-brown",
+    "name": "Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#542C22",
+    "code": "ATOM-20057",
+    "discontinued": false
+  },
+  {
+    "id": "mig-leather",
+    "name": "Leather",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#46201B",
+    "code": "ATOM-20058",
+    "discontinued": false
+  },
+  {
+    "id": "mig-braunviolett-rlm-81",
+    "name": "Braunviolett RLM 81",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#763C3F",
+    "code": "ATOM-20059",
+    "discontinued": false
+  },
+  {
+    "id": "mig-coffee-brown",
+    "name": "Coffee Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#572F2F",
+    "code": "ATOM-20060",
+    "discontinued": false
+  },
+  {
+    "id": "mig-nato-brown-atom",
+    "name": "NATO Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#40211F",
+    "code": "ATOM-20061",
+    "discontinued": false
+  },
+  {
+    "id": "mig-schokobraun-ral-8017",
+    "name": "Schokobraun RAL 8017",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#532525",
+    "code": "ATOM-20062",
+    "discontinued": false
+  },
+  {
+    "id": "mig-black-brown",
+    "name": "Black Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2E1513",
+    "code": "ATOM-20063",
+    "discontinued": false
+  },
+  {
+    "id": "mig-chipping-atom",
+    "name": "Chipping",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#1F0B0F",
+    "code": "ATOM-20064",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-olive-drab",
+    "name": "Dark Olive Drab",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#383419",
+    "code": "ATOM-20065",
+    "discontinued": false
+  },
+  {
+    "id": "mig-nato-green-atom",
+    "name": "NATO Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#38432D",
+    "code": "ATOM-20066",
+    "discontinued": false
+  },
+  {
+    "id": "mig-olivgrun-dark",
+    "name": "Olivgrün Dark",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2A3721",
+    "code": "ATOM-20067",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ija-kawasaki-green",
+    "name": "IJA Kawasaki Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2E4028",
+    "code": "ATOM-20068",
+    "discontinued": false
+  },
+  {
+    "id": "mig-olive-drab",
+    "name": "Olive Drab",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#4B4927",
+    "code": "ATOM-20069",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sinai-grey",
+    "name": "Sinai Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#615F2C",
+    "code": "ATOM-20070",
+    "discontinued": false
+  },
+  {
+    "id": "mig-russian-green-4bo",
+    "name": "Russian Green 4BO",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#464F22",
+    "code": "ATOM-20071",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-olive-green",
+    "name": "Dark Olive Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#555D1E",
+    "code": "ATOM-20072",
+    "discontinued": false
+  },
+  {
+    "id": "mig-yellow-green",
+    "name": "Yellow Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#788A24",
+    "code": "ATOM-20073",
+    "discontinued": false
+  },
+  {
+    "id": "mig-zinc-chromate-green",
+    "name": "Zinc Chromate Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#335428",
+    "code": "ATOM-20074",
+    "discontinued": false
+  },
+  {
+    "id": "mig-hellgrun-chromate-green",
+    "name": "Hellgrün / Chromate Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#335428",
+    "code": "ATOM-20075",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ija-nakajima-green",
+    "name": "IJA Nakajima Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#446B55",
+    "code": "ATOM-20076",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dunkelgrun-rlm-81",
+    "name": "Dunkelgrün RLM 81",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3A5025",
+    "code": "ATOM-20077",
+    "discontinued": false
+  },
+  {
+    "id": "mig-grau-rlm-02",
+    "name": "Grau RLM 02",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#6F6D66",
+    "code": "ATOM-20078",
+    "discontinued": false
+  },
+  {
+    "id": "mig-olivgrun",
+    "name": "Olivgrün",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#435231",
+    "code": "ATOM-20079",
+    "discontinued": false
+  },
+  {
+    "id": "mig-field-grey",
+    "name": "Field Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#536C56",
+    "code": "ATOM-20080",
+    "discontinued": false
+  },
+  {
+    "id": "mig-resedagrun-ral-6011",
+    "name": "Resedagrün RAL 6011",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#507D37",
+    "code": "ATOM-20081",
+    "discontinued": false
+  },
+  {
+    "id": "mig-pacific-green",
+    "name": "Pacific Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#82C059",
+    "code": "ATOM-20082",
+    "discontinued": false
+  },
+  {
+    "id": "mig-green-base-atom",
+    "name": "Green Base",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3F6A36",
+    "code": "ATOM-20083",
+    "discontinued": false
+  },
+  {
+    "id": "mig-bright-green",
+    "name": "Bright Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#4C8D36",
+    "code": "ATOM-20084",
+    "discontinued": false
+  },
+  {
+    "id": "mig-faded-green",
+    "name": "Faded Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9BD072",
+    "code": "ATOM-20085",
+    "discontinued": false
+  },
+  {
+    "id": "mig-duck-egg-green",
+    "name": "Duck Egg Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A6C080",
+    "code": "ATOM-20086",
+    "discontinued": false
+  },
+  {
+    "id": "mig-bile-green",
+    "name": "Bile Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#CAD253",
+    "code": "ATOM-20087",
+    "discontinued": false
+  },
+  {
+    "id": "mig-pistachio",
+    "name": "Pistachio",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B5C919",
+    "code": "ATOM-20088",
+    "discontinued": false
+  },
+  {
+    "id": "mig-lime-green-atom",
+    "name": "Lime Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B4DD29",
+    "code": "ATOM-20089",
+    "discontinued": false
+  },
+  {
+    "id": "mig-troll-green",
+    "name": "Troll Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#109849",
+    "code": "ATOM-20090",
+    "discontinued": false
+  },
+  {
+    "id": "mig-fern-green",
+    "name": "Fern Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#0C6133",
+    "code": "ATOM-20091",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-green",
+    "name": "Dark Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#0B432C",
+    "code": "ATOM-20092",
+    "discontinued": false
+  },
+  {
+    "id": "mig-forest-green-atom",
+    "name": "Forest Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#0C5837",
+    "code": "ATOM-20093",
+    "discontinued": false
+  },
+  {
+    "id": "mig-phthalo-green",
+    "name": "Phthalo Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2C513E",
+    "code": "ATOM-20094",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ijn-mitsubishi-green",
+    "name": "IJN Mitsubishi Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#477931",
+    "code": "ATOM-20095",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ijn-nakajima-dark-green",
+    "name": "IJN Nakajima Dark Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#1E5E43",
+    "code": "ATOM-20096",
+    "discontinued": false
+  },
+  {
+    "id": "mig-atlantic-green",
+    "name": "Atlantic Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#576C5B",
+    "code": "ATOM-20097",
+    "discontinued": false
+  },
+  {
+    "id": "mig-deep-green-atom",
+    "name": "Deep Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#142923",
+    "code": "ATOM-20098",
+    "discontinued": false
+  },
+  {
+    "id": "mig-russian-green-uniform",
+    "name": "Russian Green Uniform",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#224B3E",
+    "code": "ATOM-20099",
+    "discontinued": false
+  },
+  {
+    "id": "mig-green-grey",
+    "name": "Green Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#40635B",
+    "code": "ATOM-20100",
+    "discontinued": false
+  },
+  {
+    "id": "mig-schwarzgrun-rlm-70",
+    "name": "Schwarzgrün RLM 70",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#505738",
+    "code": "ATOM-20101",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ocean-blue",
+    "name": "Ocean Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#1B203A",
+    "code": "ATOM-20102",
+    "discontinued": false
+  },
+  {
+    "id": "mig-marine-blue-atom",
+    "name": "Marine Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#183856",
+    "code": "ATOM-20103",
+    "discontinued": false
+  },
+  {
+    "id": "mig-bluish-grey",
+    "name": "Bluish Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3E4865",
+    "code": "ATOM-20104",
+    "discontinued": false
+  },
+  {
+    "id": "mig-french-blue-atom",
+    "name": "French Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#266875",
+    "code": "ATOM-20105",
+    "discontinued": false
+  },
+  {
+    "id": "mig-navy-blue",
+    "name": "Navy Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#54759F",
+    "code": "ATOM-20106",
+    "discontinued": false
+  },
+  {
+    "id": "mig-uniform-blue",
+    "name": "Uniform Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#396DA3",
+    "code": "ATOM-20107",
+    "discontinued": false
+  },
+  {
+    "id": "mig-prussian-blue",
+    "name": "Prussian Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#304479",
+    "code": "ATOM-20108",
+    "discontinued": false
+  },
+  {
+    "id": "mig-deep-cyan",
+    "name": "Deep Cyan",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#18A9E9",
+    "code": "ATOM-20109",
+    "discontinued": false
+  },
+  {
+    "id": "mig-blue",
+    "name": "Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2781CC",
+    "code": "ATOM-20110",
+    "discontinued": false
+  },
+  {
+    "id": "mig-cyan-atom",
+    "name": "Cyan",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#70CDE1",
+    "code": "ATOM-20111",
+    "discontinued": false
+  },
+  {
+    "id": "mig-bright-blue",
+    "name": "Bright Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#22B7E4",
+    "code": "ATOM-20112",
+    "discontinued": false
+  },
+  {
+    "id": "mig-green-blue",
+    "name": "Green Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2BA2AF",
+    "code": "ATOM-20113",
+    "discontinued": false
+  },
+  {
+    "id": "mig-turquoise-green",
+    "name": "Turquoise Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#08AB8F",
+    "code": "ATOM-20114",
+    "discontinued": false
+  },
+  {
+    "id": "mig-jade-green",
+    "name": "Jade Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#13B0A6",
+    "code": "ATOM-20115",
+    "discontinued": false
+  },
+  {
+    "id": "mig-aquamarine",
+    "name": "Aquamarine",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#42BFB6",
+    "code": "ATOM-20116",
+    "discontinued": false
+  },
+  {
+    "id": "mig-duck-blue",
+    "name": "Duck Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#0E7E9D",
+    "code": "ATOM-20117",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sapphire-blue",
+    "name": "Sapphire Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B0C5E6",
+    "code": "ATOM-20118",
+    "discontinued": false
+  },
+  {
+    "id": "mig-azure-blue",
+    "name": "Azure Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#6585B7",
+    "code": "ATOM-20119",
+    "discontinued": false
+  },
+  {
+    "id": "mig-baby-blue",
+    "name": "Baby Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#15A6B3",
+    "code": "ATOM-20120",
+    "discontinued": false
+  },
+  {
+    "id": "mig-air-superiority-blue",
+    "name": "Air Superiority Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#95CDD4",
+    "code": "ATOM-20121",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-blue-atom",
+    "name": "Light Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BBDEE2",
+    "code": "ATOM-20122",
+    "discontinued": false
+  },
+  {
+    "id": "mig-cold-gray-atom",
+    "name": "Cold Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D7D6D2",
+    "code": "ATOM-20123",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-gray",
+    "name": "Light Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C5C4C1",
+    "code": "ATOM-20124",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-gray-green",
+    "name": "Light Gray Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A2CDA1",
+    "code": "ATOM-20125",
+    "discontinued": false
+  },
+  {
+    "id": "mig-hellblau-rlm-78",
+    "name": "Hellblau RLM 78",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#77A39F",
+    "code": "ATOM-20126",
+    "discontinued": false
+  },
+  {
+    "id": "mig-hellblau-rlm-65",
+    "name": "Hellblau RLM 65",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BDDFDF",
+    "code": "ATOM-20127",
+    "discontinued": false
+  },
+  {
+    "id": "mig-interior-light-green",
+    "name": "Interior Light Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7AA585",
+    "code": "ATOM-20128",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-ghost-gray",
+    "name": "Light Ghost Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9DBEBA",
+    "code": "ATOM-20129",
+    "discontinued": false
+  },
+  {
+    "id": "mig-pale-grey",
+    "name": "Pale Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A2C8B8",
+    "code": "ATOM-20130",
+    "discontinued": false
+  },
+  {
+    "id": "mig-seal-grey",
+    "name": "Seal Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#909795",
+    "code": "ATOM-20131",
+    "discontinued": false
+  },
+  {
+    "id": "mig-stone-grey-atom",
+    "name": "Stone Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#ADAEAE",
+    "code": "ATOM-20132",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-ghost-gray",
+    "name": "Dark Ghost Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#707675",
+    "code": "ATOM-20133",
+    "discontinued": false
+  },
+  {
+    "id": "mig-blue-gray",
+    "name": "Blue Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#5F7E8D",
+    "code": "ATOM-20134",
+    "discontinued": false
+  },
+  {
+    "id": "mig-grey-atom",
+    "name": "Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7F858B",
+    "code": "ATOM-20135",
+    "discontinued": false
+  },
+  {
+    "id": "mig-intermediate-blue",
+    "name": "Intermediate Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#4C536E",
+    "code": "ATOM-20136",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ocean-grey",
+    "name": "Ocean Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#61737A",
+    "code": "ATOM-20137",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ija-light-grey-green",
+    "name": "IJA Light Grey Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#629490",
+    "code": "ATOM-20138",
+    "discontinued": false
+  },
+  {
+    "id": "mig-nakajima-interior-green",
+    "name": "Nakajima Interior Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9D977F",
+    "code": "ATOM-20139",
+    "discontinued": false
+  },
+  {
+    "id": "mig-sky-green",
+    "name": "Sky Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9BBB97",
+    "code": "ATOM-20140",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ijn-ash-grey",
+    "name": "IJN Ash Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#B2B380",
+    "code": "ATOM-20141",
+    "discontinued": false
+  },
+  {
+    "id": "mig-ija-grey-green",
+    "name": "IJA Grey Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#999C93",
+    "code": "ATOM-20142",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dust-atom",
+    "name": "Dust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#938967",
+    "code": "ATOM-20143",
+    "discontinued": false
+  },
+  {
+    "id": "mig-zimmerit",
+    "name": "Zimmerit",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9B876F",
+    "code": "ATOM-20144",
+    "discontinued": false
+  },
+  {
+    "id": "mig-neutral-gray",
+    "name": "Neutral Gray",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#6E7071",
+    "code": "ATOM-20145",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dark-grey",
+    "name": "Dark Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#585E6A",
+    "code": "ATOM-20146",
+    "discontinued": false
+  },
+  {
+    "id": "mig-grauviolett-rlm-75",
+    "name": "Grauviolett RLM 75",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#84838A",
+    "code": "ATOM-20147",
+    "discontinued": false
+  },
+  {
+    "id": "mig-shadow-grey",
+    "name": "Shadow Grey",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3E3E4F",
+    "code": "ATOM-20148",
+    "discontinued": false
+  },
+  {
+    "id": "mig-grey-brown",
+    "name": "Grey Brown",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#948485",
+    "code": "ATOM-20149",
+    "discontinued": false
+  },
+  {
+    "id": "mig-violet-atom",
+    "name": "Violet",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#52399D",
+    "code": "ATOM-20150",
+    "discontinued": false
+  },
+  {
+    "id": "mig-purple-atom",
+    "name": "Purple",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A149AB",
+    "code": "ATOM-20151",
+    "discontinued": false
+  },
+  {
+    "id": "mig-amethyst",
+    "name": "Amethyst",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#9E45A8",
+    "code": "ATOM-20152",
+    "discontinued": false
+  },
+  {
+    "id": "mig-orchid",
+    "name": "Orchid",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#AF479C",
+    "code": "ATOM-20153",
+    "discontinued": false
+  },
+  {
+    "id": "mig-light-plum",
+    "name": "Light Plum",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C16ABB",
+    "code": "ATOM-20154",
+    "discontinued": false
+  },
+  {
+    "id": "mig-mauve",
+    "name": "Mauve",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#887AB1",
+    "code": "ATOM-20155",
+    "discontinued": false
+  },
+  {
+    "id": "mig-putrid-flesh",
+    "name": "Putrid Flesh",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#8E7D84",
+    "code": "ATOM-20156",
+    "discontinued": false
+  },
+  {
+    "id": "mig-graugrun-rlm-74",
+    "name": "Graugrün RLM 74",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3C4846",
+    "code": "ATOM-20157",
+    "discontinued": false
+  },
+  {
+    "id": "mig-schwarzgrau-rlm-66",
+    "name": "Schwarzgrau RLM 66",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2E252D",
+    "code": "ATOM-20158",
+    "discontinued": false
+  },
+  {
+    "id": "mig-rubber-tires",
+    "name": "Rubber & Tires",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#3D2E39",
+    "code": "ATOM-20159",
+    "discontinued": false
+  },
+  {
+    "id": "mig-dunkelgrau-ral-7021",
+    "name": "Dunkelgrau RAL 7021",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#2B2735",
+    "code": "ATOM-20160",
+    "discontinued": false
+  },
+  {
+    "id": "mig-nato-black",
+    "name": "NATO Black",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#262325",
+    "code": "ATOM-20161",
+    "discontinued": false
+  },
+  {
+    "id": "mig-satin-black-atom",
+    "name": "Satin Black",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#121011",
+    "code": "ATOM-20162",
+    "discontinued": false
+  },
+  {
+    "id": "mig-matt-black-atom",
+    "name": "Matt Black",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#100F0F",
+    "code": "ATOM-20163",
+    "discontinued": false
+  },
+  {
+    "id": "mig-silver-atom",
+    "name": "Silver",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#C5C6C5",
+    "code": "ATOM-20164",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-aluminium",
+    "name": "Aluminium",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#DCDAD8",
+    "code": "ATOM-20165",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-steel-atom",
+    "name": "Steel",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BEBEBB",
+    "code": "ATOM-20166",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-gun-metal-atom",
+    "name": "Gun Metal",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#7A7C7D",
+    "code": "ATOM-20167",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-metallic-black",
+    "name": "Metallic Black",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#0F0E0D",
+    "code": "ATOM-20168",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-burnt-iron",
+    "name": "Burnt Iron",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#49322A",
+    "code": "ATOM-20169",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-copper-atom",
+    "name": "Copper",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#D95827",
+    "code": "ATOM-20170",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-gold-pink",
+    "name": "Gold Pink",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FABC68",
+    "code": "ATOM-20171",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-gold-atom",
+    "name": "Gold",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BCA24F",
+    "code": "ATOM-20172",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-brass-atom",
+    "name": "Brass",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#BA9C74",
+    "code": "ATOM-20173",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-metallic-red-atom",
+    "name": "Metallic Red",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#F03B32",
+    "code": "ATOM-20174",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-aotake-green",
+    "name": "Aotake Green",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#5EAB77",
+    "code": "ATOM-20175",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-aotake-blue",
+    "name": "Aotake Blue",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#5D88CE",
+    "code": "ATOM-20176",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "mig-washable-white",
+    "name": "Washable White",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "ATOM-20177",
+    "discontinued": false
+  },
+  {
+    "id": "mig-washable-dust",
+    "name": "Washable Dust",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#A37F49",
+    "code": "ATOM-20178",
+    "discontinued": false
+  },
+  {
+    "id": "mig-washable-sand",
+    "name": "Washable Sand",
+    "brand": "Mig",
+    "range": "ATOM",
+    "type": "opaque",
+    "hex": "#E1AB61",
+    "code": "ATOM-20179",
+    "discontinued": false
   }
 ]

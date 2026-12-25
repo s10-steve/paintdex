@@ -9,11 +9,11 @@ schemes, sync them across devices, and share them by link.
 
 ## Features
 
-- **Searchable, filterable database** of 5,300+ paints across 11 brands —
+- **Searchable, filterable database** of 5,500+ paints across 11 brands —
   **Warhammer** (formerly Citadel, now including Tone Pro), **Vallejo**, **AK
   Interactive**, **The Army Painter** (including the John Blanche Masterclass
-  range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**,
-  **P3**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
+  range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**
+  (including ATOM), **P3**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
   metallic finish.
 - **Perceptual colour matching.** Every paint page lists the closest colours
   ranked by **CIEDE2000** (ΔE) — the industry-standard perceptual colour
@@ -193,8 +193,8 @@ Still open:
 ### Paint database and UI features
 
 - [ ] Add more paint brands and ranges. The biggest gaps: **Monument Pro
-      Acryl**, **Reaper** (Master Series), **Kimera**, **Turbo Dork**, **AMMO
-      ATOM**, and Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
+      Acryl**, **Reaper** (Master Series), **Kimera**, **Turbo Dork**, and
+      Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
       Worth checking whether Warhammer's Contrast and Layer ranges are complete.
 - [x] **Rethink how paints are categorised.** Shipped: `type` now says what a
       paint *does* across every brand (opaque, contrast, wash, glaze, ink,

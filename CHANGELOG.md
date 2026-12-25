@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-25
+
+### Added
+
+- **The whole AMMO ATOM range**: all 180 of Mig Jimenez's newer acrylics, with
+  their ATOM codes, including the metallics and the three washable colours. Pick
+  Mig, then **ATOM** under range, to see them on their own, or search by code.
+  The colours are read from the swatches in AMMO's own colour guide, so treat
+  them as a close guide rather than a match for the paint in the bottle. The
+  metallics are the roughest. The guide prints the same colour for Sand Yellow
+  and Mustard, and for Zinc Chromate Green and Hellgrün, so those pairs look
+  identical here too.
+
 ## [0.24.0] - 2026-12-24
 
 ### Added
