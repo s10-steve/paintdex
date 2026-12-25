@@ -417,6 +417,14 @@
       }
     },
     "Mig": {
+      "ATOM": {
+        "slug": "atom",
+        "line": "atom",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Sold for brush and airbrush alike; thinned to spray"
+      },
       "Acrylics": {
         "slug": "acrylics",
         "line": "acrylics",
