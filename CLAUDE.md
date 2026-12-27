@@ -1198,6 +1198,8 @@ before saving. The JSON backup keeps its own path (`collection-io.ts`).
   the zeros back. Excel's plain CSV isn't UTF-8 either, hence `decodeText`.
 - **In a sheet with an Owned or Wishlist column, blank means no.** Checklists of
   every paint with some ticked are common, and importing all of it would be wrong.
+- **The template's example rows start with "Example: ", and the reader skips
+  those**, or leaving them in would import them.
 - **It only adds, or moves wishlist to owned** (`planImport`). Replacing a
   collection stays with the JSON backup, which can't misread anything.
 

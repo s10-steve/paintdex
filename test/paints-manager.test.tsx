@@ -467,7 +467,7 @@ describe("import", () => {
 describe("importing a list", () => {
   const openPaste = () => {
     fireEvent.click(screen.getByRole("button", { name: "More actions" }));
-    fireEvent.click(screen.getByRole("button", { name: "Paste a list" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import list or CSV" }));
   };
   const dialog = () => screen.getByRole("dialog");
   const next = (text: string) => {
@@ -557,10 +557,25 @@ describe("importing a list", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("offers a template to download", async () => {
+    let blob: Blob | undefined;
+    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockImplementation((b) => {
+      blob = b as Blob;
+      return "blob:x";
+    });
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    render(<PaintsManager />);
+    openPaste();
+    fireEvent.click(screen.getByRole("button", { name: "Download the CSV template" }));
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect(blob?.type).toBe("text/csv");
+  });
+
   it("is offered on an empty collection, where it's needed most", () => {
     entries = new Map();
     render(<PaintsManager />);
-    fireEvent.click(screen.getByRole("button", { name: "Import a list or CSV" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import list or CSV" }));
     expect(dialog()).toBeTruthy();
   });
 });

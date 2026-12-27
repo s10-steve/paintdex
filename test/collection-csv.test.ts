@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  LIST_TEMPLATE,
   matchPaintList,
   planImport,
   readPaintList,
@@ -71,6 +72,18 @@ describe("columns", () => {
     ]);
     expect(list.notOwned).toBe(2);
     expect(read("Name,Qty\nA,0\nB,2\nC,").rows.map((r) => r.name)).toEqual(["B", "C"]);
+  });
+});
+
+describe("the template", () => {
+  it("skips its examples and reads what's added under them", () => {
+    expect(read(LIST_TEMPLATE).rows).toEqual([]);
+    const { rows } = read(`${LIST_TEMPLATE}Nuln Oil,Citadel,Shade,,wishlist\r\n`);
+    expect(rows.map((r) => [r.name, r.status])).toEqual([["Nuln Oil", "wishlist"]]);
+  });
+
+  it("has examples that would match, so copying one works", () => {
+    expect(ids(LIST_TEMPLATE.replaceAll("Example: ", ""))).toEqual(["nuln", "mc-black"]);
   });
 });
 

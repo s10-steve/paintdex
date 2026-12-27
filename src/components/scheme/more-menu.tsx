@@ -23,7 +23,7 @@ export function MoreMenu({
   onImportFile?: (file: File) => void;
   /** What "Import file" lets you choose. */
   accept?: string;
-  /** `/my-paints` only: a list typed or pasted in, rather than a file. */
+  /** `/my-paints` only: the list importer, for paints typed, pasted or in a CSV. */
   onImportList?: () => void;
   onExport?: () => void;
   onNew?: () => void;
@@ -79,7 +79,7 @@ export function MoreMenu({
               className={MENU_ITEM}
             >
               <ListIcon />
-              Paste a list
+              Import list or CSV
             </button>
           )}
           {onExport && (

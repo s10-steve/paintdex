@@ -24,6 +24,10 @@ export function downloadBlob(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
+export function downloadCSV(csv: string, filename: string): void {
+  downloadBlob(new Blob([csv], { type: "text/csv" }), filename);
+}
+
 /** Convenience for the two JSON exports: schemes and the paint collection. */
 export function downloadJSON(json: string, filename: string): void {
   downloadBlob(new Blob([json], { type: "application/json" }), filename);

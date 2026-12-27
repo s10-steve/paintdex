@@ -384,7 +384,7 @@ function CollectionManager() {
             Browse paints
           </Link>
           <button type="button" onClick={openList} className={BAR_BUTTON}>
-            Import a list or CSV
+            Import list or CSV
           </button>
         </div>
       </EmptyCard>,

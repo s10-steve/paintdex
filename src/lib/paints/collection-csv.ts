@@ -116,6 +116,22 @@ const COLUMN_OF = new Map(
   ),
 );
 
+export const TEMPLATE_FILENAME = "paintdex-template.csv";
+
+/**
+ * What the examples in the template start with. Rows that still do are skipped,
+ * or everyone who left them in would be told they own a Nuln Oil.
+ */
+const EXAMPLE = "Example: ";
+
+/** A CSV to fill in. Only Name and Brand, or a Code, are needed on a row. */
+export const LIST_TEMPLATE = [
+  "Name,Brand,Range,Code,List",
+  `${EXAMPLE}Nuln Oil,Citadel,Shade,,owned`,
+  `${EXAMPLE}Black,Vallejo,Model Color,70.950,wishlist`,
+  "",
+].join("\r\n");
+
 const OWNED_WORDS = new Set(["owned", "own", "have", "got"]);
 const WISHLIST_WORDS = new Set(["wishlist", "wish", "want", "wanted", "tobuy", "buy", "need", "needed"]);
 const NO_WORDS = new Set(["", "no", "n", "false", "0", "none"]);
@@ -182,7 +198,7 @@ export function readPaintList(text: string, paints: readonly BrowsePaint[]): Pai
       code: get("code"),
       status: statusWord(get("list")),
     };
-    if (!row.name && !row.code) continue;
+    if ((!row.name && !row.code) || row.name.startsWith(EXAMPLE)) continue;
 
     if (ticked(get("owned"))) row.status = "owned";
     else if (ticked(get("wishlist"))) row.status = "wishlist";

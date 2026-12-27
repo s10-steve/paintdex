@@ -16,7 +16,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { BAR_BUTTON, BAR_SELECT, PRIMARY_BUTTON } from "@/components/controls";
 import { Segmented } from "@/components/scheme/segmented";
 import { useModalDialog } from "@/hooks/use-modal-dialog";
+import { downloadCSV } from "@/lib/download";
 import {
+  LIST_TEMPLATE,
+  TEMPLATE_FILENAME,
   matchPaintList,
   planImport,
   readPaintList,
@@ -179,8 +182,18 @@ export function ImportListDialog({
                 className="w-full resize-y rounded-lg border border-border bg-card p-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
               />
               <p id={helpId} className="mt-2 text-[13px] text-muted-foreground">
-                One paint per line, with its maker. Add the code or range if you have it. A CSV can
-                have headings: Name, Brand, Range, Code and List (owned or wishlist).
+                One paint per line, with its maker. Add the code or range if you have it.
+              </p>
+              <p className="mt-2 text-[13px] text-muted-foreground">
+                Using a spreadsheet?{" "}
+                <button
+                  type="button"
+                  onClick={() => downloadCSV(LIST_TEMPLATE, TEMPLATE_FILENAME)}
+                  className="rounded font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Download the CSV template
+                </button>
+                , fill it in, then choose it below.
               </p>
             </>
           )}
