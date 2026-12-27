@@ -103,10 +103,11 @@ schemes, sync them across devices, and share them by link.
 
 The core site (paint database, matching, visualiser) needs no backend — it's
 statically generated and the paint data ships in the repo. **Accounts are
-optional**: the browser talks to Supabase directly, so the site stays static and
-free to host. There are two Supabase projects, production and staging, and
-development runs against staging — see
-[`supabase/README.md`](supabase/README.md).
+optional**: the browser talks to Supabase directly, so the site stays free to
+host. The one server-rendered route is `/scheme/[slug]`, the public page for a
+shared scheme, so that links get a preview of that scheme. There are two
+Supabase projects, production and staging, and development runs against
+staging — see [`supabase/README.md`](supabase/README.md).
 
 ## Getting started
 
@@ -139,11 +140,13 @@ or updating a dependency (commit the resulting `package.json` **and**
 
 ## Deploying
 
-This is a standard Next.js project that deploys with zero configuration —
-nothing to configure for the core site, and no server to keep warm since
-everything is static. The public instance at
-[paintdex.app](https://paintdex.app) is hosted on [Vercel](https://vercel.com/),
-but any host that runs Next.js — or serves a static export — works just as well.
+This is a standard Next.js project, and the core site deploys with zero
+configuration. The public instance at [paintdex.app](https://paintdex.app) is
+hosted on [Vercel](https://vercel.com/), but any host that runs Next.js works
+just as well. A static-only host won't do as the project stands: almost every
+page is static, but shared schemes (`/scheme/[slug]`) are rendered on the server.
+Accounts and share links also need a Supabase project and the environment variables
+in [`.env.example`](.env.example); without them those features stay hidden.
 
 ## Contributing to the paint data
 
@@ -195,7 +198,8 @@ Still open:
 - [ ] Add more paint brands and ranges. The biggest gaps: **Monument Pro
       Acryl**, **Reaper** (Master Series), **Kimera**, **Turbo Dork**, and
       Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
-      Worth checking whether Warhammer's Contrast and Layer ranges are complete.
+      Worth checking whether Warhammer's Layer range is complete (Contrast now
+      is).
 - [x] **Rethink how paints are categorised.** Shipped: `type` now says what a
       paint *does* across every brand (opaque, contrast, wash, glaze, ink,
       primer, varnish, medium, texture & effect), with no `other` left. How
@@ -204,10 +208,12 @@ Still open:
       `data/ranges.json`. Old `?type=` links still work. Along the way, 90
       records that had merged different products — a pot and its airbrush
       version, Vallejo's old and new Game Air — were split, so *My paints* can
-      tell them apart. See "Paint categories" in `CLAUDE.md`. Still open from
-      the same audit: product codes are missing for all of Warhammer, Scale 75,
-      Green Stuff World, P3 and Duncan Rhodes, and the metallic flags added by
-      name want a painter's eye.
+      tell them apart. See "Paint categories" in `CLAUDE.md`.
+- [ ] **Fill in the missing product codes.** There are none for Warhammer,
+      Scale 75, Green Stuff World, P3 or Duncan Rhodes, and only about a quarter
+      of The Army Painter's paints have one.
+- [ ] Check the metallic flags that were added by name — they want a painter's
+      eye.
 - [ ] **Match any colour.** Type a hex (or pick one) and see the closest paints
       from every brand — the visualiser's custom colours would get the same
       suggestions.
@@ -216,7 +222,7 @@ Still open:
       Color chart").
 - [ ] **If the catalogue grows a lot, revisit how the browse index is delivered.**
       `public/browse-index.json` is a single file covering the whole catalogue
-      (~1.3MB uncompressed at 5,379 paints, ~155KB gzipped) and it's
+      (~1.3MB uncompressed at 5,585 paints, ~160KB gzipped) and it's
       fetched by four views: browse, the homepage search, the visualiser's paint
       picker and the alternatives panel. Both the download and the client-side
       CIEDE2000 re-rank scale linearly with the catalogue, so adding brands in
@@ -241,10 +247,10 @@ Still open:
       wants *absolute* polar hue/chroma over the whole catalogue, not one paint's
       ΔE neighbourhood, so it needs its own scales rather than `scatter.ts`'s.
 - [x] Hue and luminance relationships between paints — shipped as the
-      **alternatives plot** on each paint page (see Features above). Still open:
-      the same treatment for the whole catalogue on `/paints`, which needs a
-      different axis model (absolute rather than relative to one paint) and has to
-      cope with ~5,400 points instead of ~120.
+      **alternatives plot** on each paint page (see Features above).
+- [ ] The same plot for the whole catalogue on `/paints`. It needs a different
+      axis model (absolute rather than relative to one paint) and has to cope
+      with ~5,600 points instead of ~120.
 
 ### My paints feature
 

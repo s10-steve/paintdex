@@ -39,7 +39,7 @@ get from reading the SQL.
    table, which not every project grants the SQL editor).
 
    ```sql
-   select filename from public.schema_migrations order by filename;    -- 3 rows
+   select filename from public.schema_migrations order by filename;    -- one row per file in migrations/
    select public, file_size_limit from storage.buckets
      where id = 'scheme-photos';                                       -- false, 2097152
    select count(*) from pg_policies
@@ -53,10 +53,10 @@ get from reading the SQL.
    specifically a permissions error, create them through Storage → Policies in
    the dashboard instead — matching the SQL exactly.
 
-   **Three rows in `schema_migrations` means you do not apply anything from
-   `migrations/`.** `schema.sql` already contains everything those deltas do and
-   records them as applied, so a freshly bootstrapped project is current by
-   construction. Deltas are only for a project that existed before they were
+   **Once every file in `migrations/` has a row in `schema_migrations`, you do
+   not apply anything from that directory.** `schema.sql` already contains
+   everything those deltas do and records them as applied, so a freshly
+   bootstrapped project is current by construction. Deltas are only for a project that existed before they were
    written — which, in practice, means production.
 
 4. **Supabase → your staging project → Authentication → Providers → Google.**
