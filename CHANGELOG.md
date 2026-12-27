@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-27
+
+### Added
+
+- **Import your paints from a CSV or a pasted list.** If you already keep a
+  spreadsheet, or can type a list, you no longer have to add your paints to
+  *My paints* one at a time. Choose **Import list or CSV** from the menu there,
+  and download the CSV template if you're starting from scratch. Each line needs
+  a name and a brand, or the paint's code. Common column headings are recognised,
+  and so are other names for the brands, like Citadel or GW.
+- **You check the list before anything is saved.** Where a line could be more
+  than one paint, such as Vallejo's Black in Model Color and Game Color, you pick
+  which. Lines we can't find are listed with the reason. Adding the range or code
+  to your list saves most of the picking. Importing a list never removes
+  anything, and never moves a paint you own to your wishlist. It reads CSV, not
+  Excel files, so save those as CSV first.
+
 ## [0.25.0] - 2026-12-25
 
 ### Added

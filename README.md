@@ -62,7 +62,8 @@ schemes, sync them across devices, and share them by link.
   on any paint page; the **My paints** page (`/my-paints`) shows both lists, lets
   you move paints between them, groups them by brand, range, type or colour
   family and sorts them round the colour wheel, and can export and re-import
-  the whole collection as JSON. Product codes show beside the maker where we
+  the whole collection as JSON. To get started, import a CSV or paste a list:
+  you check what each line was matched to before it's saved. Product codes show beside the maker where we
   have them, here and in the designer, for finding a paint in a shop.
   Needs an account — a collection is worth too much to leave in one browser.
   Signed in, both the browse grid and every paint's alternatives can be
@@ -266,9 +267,8 @@ Still open:
       go, and shows the closest colour you already own for each missing paint.
 - [ ] Swap a scheme paint for the closest one you own in one click, rather
       than only being shown it.
-- [ ] Import a collection from a pasted list or a CSV (name + brand), rather
-      than only from Paintdex's own JSON export — typing in a few hundred pots
-      one at a time is the barrier to starting.
+- [x] Import a collection from a pasted list or a CSV (name + brand), rather
+      than only from Paintdex's own JSON export.
 - [ ] Remember My paints' grouping and sort between visits.
 - [ ] Raise the 5,000-paint collection cap: the catalogue is now bigger than
       that, so "I own everything" doesn't fit. *Needs a database migration.*

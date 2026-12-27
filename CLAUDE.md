@@ -1179,6 +1179,30 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
   validate ids against the catalogue for the same reason, and because that
   module must not import the paint data (the `presets.ts` rule).
 
+### Importing a list or CSV
+
+`paints/delimited.ts` turns text into rows, `paints/collection-csv.ts` turns rows
+into paints, and `profile/import-list-dialog.tsx` is the paste box and the check
+before saving. The JSON backup keeps its own path (`collection-io.ts`).
+
+- **A wrong paint is worse than a missing one.** A row is `matched` only when
+  exactly one paint fits; otherwise it's `check` (the user picks) or `missing`.
+  Misspellings are suggested, never picked, and a maker we don't stock never
+  falls back to another maker's paint of the same name.
+  `test/collection-csv.test.ts` runs the whole catalogue through it four ways and
+  fails if any paint comes back as a different one; keep that when loosening a
+  rule.
+- **Not `catalogue-match.ts`**: that reads names our own picker wrote and breaks
+  ties on colour. Here the spelling is anybody's and there's no colour.
+- **Spreadsheets damage codes**: "70.950" becomes "70.95", so `squashCode` puts
+  the zeros back. Excel's plain CSV isn't UTF-8 either, hence `decodeText`.
+- **In a sheet with an Owned or Wishlist column, blank means no.** Checklists of
+  every paint with some ticked are common, and importing all of it would be wrong.
+- **The template's example rows start with "Example: ", and the reader skips
+  those**, or leaving them in would import them.
+- **It only adds, or moves wishlist to owned** (`planImport`). Replacing a
+  collection stays with the JSON backup, which can't misread anything.
+
 ## Share images (the poster)
 
 The visualiser's **Share image** button opens a studio that renders the scheme
