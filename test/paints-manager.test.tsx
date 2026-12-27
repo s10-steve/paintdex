@@ -70,6 +70,7 @@ const CATALOGUE: BrowsePaint[] = [
     family: "red",
     l: 30,
   }),
+  paint("vallejo-scarlet", "Scarlet Red", "Vallejo"),
   paint("citadel-boltgun", "Boltgun Metal", "Citadel", { discontinued: true }),
 ];
 
@@ -460,6 +461,107 @@ describe("import", () => {
 
     expect(importCollection).toHaveBeenCalledTimes(1);
     expect(removePaints).not.toHaveBeenCalled();
+  });
+});
+
+describe("importing a list", () => {
+  const openPaste = () => {
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    fireEvent.click(screen.getByRole("button", { name: "Paste a list" }));
+  };
+  const dialog = () => screen.getByRole("dialog");
+  const next = (text: string) => {
+    fireEvent.change(screen.getByLabelText("Your list"), { target: { value: text } });
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  };
+  const importButton = () =>
+    within(dialog()).getByRole("button", { name: /^Import / }) as HTMLButtonElement;
+  const choose = async (name: string, content: string | Uint8Array<ArrayBuffer>, type = "text/csv") => {
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    const f = new File([content], name, { type });
+    const bytes = typeof content === "string" ? new TextEncoder().encode(content) : content;
+    Object.defineProperty(f, "arrayBuffer", { value: async () => bytes.buffer });
+    await act(async () => {
+      fireEvent.change(input, { target: { files: [f] } });
+    });
+  };
+
+  beforeEach(() => {
+    entries = new Map([["vallejo-white", "owned"]]);
+  });
+
+  it("goes from a CSV to the check, and saves only what was matched", async () => {
+    render(<PaintsManager />);
+    await choose("paints.csv", "Name,Brand\nScarlet Red,Vallejo\nZork,Vallejo\nRed,Reaper");
+
+    expect(within(dialog()).getByRole("region", { name: "Not found" }).textContent).toContain("Zork");
+    expect(dialog().textContent).toContain("We don\u2019t have this maker");
+    expect(importCollection).not.toHaveBeenCalled();
+
+    await act(async () => fireEvent.click(importButton()));
+    expect(importCollection).toHaveBeenCalledWith("user-1", [
+      { paintId: "vallejo-scarlet", status: "owned" },
+    ]);
+    // A list only adds: the paint it doesn't mention stays.
+    expect(removePaints).not.toHaveBeenCalled();
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("Imported 1 paint")).toBeTruthy();
+  });
+
+  it("leaves an uncertain row out until one is chosen", async () => {
+    render(<PaintsManager />);
+    openPaste();
+    next("Scarlet Redd, Vallejo");
+    expect(importButton().disabled).toBe(true);
+
+    fireEvent.change(screen.getByLabelText("Paint for Scarlet Redd, Vallejo"), {
+      target: { value: "vallejo-scarlet" },
+    });
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Wishlist" }));
+    await act(async () => fireEvent.click(importButton()));
+    expect(importCollection).toHaveBeenCalledWith("user-1", [
+      { paintId: "vallejo-scarlet", status: "wishlist" },
+    ]);
+  });
+
+  it("says what's already there rather than counting it", () => {
+    render(<PaintsManager />);
+    openPaste();
+    next("Vallejo White, Vallejo");
+    expect(dialog().textContent).toContain("1 paint already in your collection");
+    expect(importButton().disabled).toBe(true);
+  });
+
+  it("keeps the dialog and the choices when the save fails", async () => {
+    importCollection.mockRejectedValue(new Error("network"));
+    render(<PaintsManager />);
+    openPaste();
+    next("Scarlet Red, Vallejo");
+    await act(async () => fireEvent.click(importButton()));
+    expect(within(dialog()).getByRole("alert").textContent).toContain("Couldn't save");
+    expect(importButton().disabled).toBe(false);
+  });
+
+  it("moves focus to the new step, whose button took it away", () => {
+    render(<PaintsManager />);
+    openPaste();
+    next("Scarlet Red, Vallejo");
+    expect(document.activeElement?.textContent).toBe("Check your list");
+  });
+
+  it("asks for a CSV when given the spreadsheet itself", async () => {
+    render(<PaintsManager />);
+    await choose("paints.xlsx", new Uint8Array([0x50, 0x4b, 3, 4]), "");
+    expect(screen.getByRole("alert").textContent).toContain("CSV");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("is offered on an empty collection, where it's needed most", () => {
+    entries = new Map();
+    render(<PaintsManager />);
+    fireEvent.click(screen.getByRole("button", { name: "Import a list or CSV" }));
+    expect(dialog()).toBeTruthy();
   });
 });
 

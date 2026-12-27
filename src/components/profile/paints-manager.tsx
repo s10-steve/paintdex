@@ -63,7 +63,10 @@ import {
   COLLECTION_FILENAME,
   exportCollectionJSON,
   parseCollectionJSON,
+  type CollectionEntry,
 } from "@/lib/paints/collection-io";
+import { ImportListDialog } from "@/components/profile/import-list-dialog";
+import { LIST_ACCEPT, isBackupFile, readListFile } from "@/lib/paints/list-file";
 import { downloadJSON } from "@/lib/download";
 
 export function PaintsManager() {
@@ -136,6 +139,10 @@ function CollectionManager() {
   const [sort, setSort] = useState<CollectionSort>("hue");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The list importer: null when closed, "" to paste one, or a file's text. */
+  const [listText, setListText] = useState<string | null>(null);
+  /** What the last list import did, beside the menu it came from. */
+  const [imported, setImported] = useState("");
   /** Null until a list is picked: then it's whichever one has something in it. */
   const [picked, setPicked] = useState<PaintStatus | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -230,8 +237,17 @@ function CollectionManager() {
   const doImport = useCallback(
     async (file: File) => {
       if (!user) return;
-      setBusy(true);
       setError(null);
+      setImported("");
+      if (!isBackupFile(file)) {
+        try {
+          setListText(await readListFile(file));
+        } catch (e) {
+          setError(e instanceof Error ? e.message : "Couldn't read that file.");
+        }
+        return;
+      }
+      setBusy(true);
       let wrote = false;
       try {
         const parsed = parseCollectionJSON(await file.text());
@@ -278,6 +294,25 @@ function CollectionManager() {
     [entries, reload, user],
   );
 
+  /** Only ever adds or moves, so unlike the backup there's nothing to confirm. */
+  const importList = async (list: CollectionEntry[]) => {
+    if (!user) return;
+    try {
+      await importCollection(user.id, list);
+    } finally {
+      // Even on a failure: a long list goes in pieces, and some may have landed.
+      await reload();
+    }
+    setListText(null);
+    setImported(`Imported ${list.length.toLocaleString()} ${list.length === 1 ? "paint" : "paints"}`);
+  };
+
+  const openList = () => {
+    setError(null);
+    setImported("");
+    setListText("");
+  };
+
   if (!user) return null; // Guard keeps TypeScript happy; the gate handles it.
 
   const page = (body: ReactNode, controls?: ReactNode) => (
@@ -288,6 +323,15 @@ function CollectionManager() {
       </div>
       {body}
       {error ? <AlertBanner message={error} onDismiss={() => setError(null)} /> : null}
+      {listText !== null && paints ? (
+        <ImportListDialog
+          initialText={listText}
+          paints={paints}
+          current={entries}
+          onImport={importList}
+          onClose={() => setListText(null)}
+        />
+      ) : null}
     </>
   );
 
@@ -321,10 +365,12 @@ function CollectionManager() {
   const more = (
     <div className="ml-auto flex items-center gap-3">
       <span role="status" className="text-[13px] text-muted-foreground">
-        {busy ? "Importing…" : ""}
+        {busy ? "Importing…" : imported}
       </span>
       <MoreMenu
         onImportFile={busy ? undefined : (file) => void doImport(file)}
+        accept={`application/json,.json,${LIST_ACCEPT}`}
+        onImportList={busy ? undefined : openList}
         onExport={total > 0 ? doExport : undefined}
       />
     </div>
@@ -333,9 +379,14 @@ function CollectionManager() {
   if (total === 0) {
     return page(
       <EmptyCard title="No paints yet">
-        <Link href="/paints" className={PRIMARY_BUTTON}>
-          Browse paints
-        </Link>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link href="/paints" className={PRIMARY_BUTTON}>
+            Browse paints
+          </Link>
+          <button type="button" onClick={openList} className={BAR_BUTTON}>
+            Import a list or CSV
+          </button>
+        </div>
       </EmptyCard>,
       more,
     );

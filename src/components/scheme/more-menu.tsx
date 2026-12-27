@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useDisclosure } from "@/hooks/use-disclosure";
-import { ExportIcon, ImportIcon, MoreIcon, PlusIcon } from "./icons";
+import { ExportIcon, ImportIcon, ListIcon, MoreIcon, PlusIcon } from "./icons";
 import { BAR_ICON_BUTTON, MENU_ITEM, MENU_PANEL } from "./menu";
 
 /**
@@ -14,11 +14,17 @@ import { BAR_ICON_BUTTON, MENU_ITEM, MENU_PANEL } from "./menu";
  */
 export function MoreMenu({
   onImportFile,
+  accept = "application/json,.json",
+  onImportList,
   onExport,
   onNew,
 }: {
   /** Left out when there's nothing to do it with, like exporting an empty list. */
   onImportFile?: (file: File) => void;
+  /** What "Import file" lets you choose. */
+  accept?: string;
+  /** `/my-paints` only: a list typed or pasted in, rather than a file. */
+  onImportList?: () => void;
   onExport?: () => void;
   onNew?: () => void;
 }) {
@@ -63,6 +69,19 @@ export function MoreMenu({
               Import file
             </button>
           )}
+          {onImportList && (
+            <button
+              type="button"
+              onClick={() => {
+                dismiss();
+                onImportList();
+              }}
+              className={MENU_ITEM}
+            >
+              <ListIcon />
+              Paste a list
+            </button>
+          )}
           {onExport && (
             <button
               type="button"
@@ -81,7 +100,7 @@ export function MoreMenu({
       <input
         ref={fileRef}
         type="file"
-        accept="application/json,.json"
+        accept={accept}
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
