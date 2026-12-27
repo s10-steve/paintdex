@@ -182,7 +182,7 @@ export function ImportListDialog({
                 className="w-full resize-y rounded-lg border border-border bg-card p-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
               />
               <p id={helpId} className="mt-2 text-[13px] text-muted-foreground">
-                One paint per line, with its maker. Add the code or range if you have it.
+                One paint per line, with its brand. Add the code or range if you have it.
               </p>
               <p className="mt-2 text-[13px] text-muted-foreground">
                 Using a spreadsheet?{" "}
@@ -362,7 +362,7 @@ function Check({
                 <RowText row={match.row} />
                 <span className="text-muted-foreground">
                   {match.kind === "missing" && match.reason === "brand"
-                    ? "We don\u2019t have this maker"
+                    ? "We don\u2019t have this brand"
                     : "No paint by this name or code"}
                 </span>
               </li>

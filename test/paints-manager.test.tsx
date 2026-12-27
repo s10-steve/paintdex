@@ -495,7 +495,7 @@ describe("importing a list", () => {
     await choose("paints.csv", "Name,Brand\nScarlet Red,Vallejo\nZork,Vallejo\nRed,Reaper");
 
     expect(within(dialog()).getByRole("region", { name: "Not found" }).textContent).toContain("Zork");
-    expect(dialog().textContent).toContain("We don\u2019t have this maker");
+    expect(dialog().textContent).toContain("We don\u2019t have this brand");
     expect(importCollection).not.toHaveBeenCalled();
 
     await act(async () => fireEvent.click(importButton()));

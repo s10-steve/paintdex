@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   spreadsheet, or can type a list, you no longer have to add your paints to
   *My paints* one at a time. Choose **Import list or CSV** from the menu there,
   and download the CSV template if you're starting from scratch. Each line needs
-  a name and a maker, or the maker's code. Common column headings are recognised,
-  and so are other names for the makers, like Citadel or GW.
+  a name and a brand, or the paint's code. Common column headings are recognised,
+  and so are other names for the brands, like Citadel or GW.
 - **You check the list before anything is saved.** Where a line could be more
   than one paint, such as Vallejo's Black in Model Color and Game Color, you pick
   which. Lines we can't find are listed with the reason. Adding the range or code
