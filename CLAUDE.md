@@ -105,7 +105,8 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
 ## Layout
 
 - `src/app/` — routes: `/` (home), `/paints` (browse), `/paints/[id]` (paint
-  detail, SSG with `dynamicParams = false`), `/visualiser`, `/my-schemes`
+  detail, SSG with `dynamicParams = false`), `/brands`, `/brands/[brand]` and
+  `/brands/[brand]/[range]` (SSG the same way), `/visualiser`, `/my-schemes`
   (static shell → client scheme manager) and `/my-paints` (static shell → client
   collection manager — see "My paints" below), `/scheme/[slug]`
   (**server-rendered** public shared-scheme viewer + `opengraph-image.tsx`), plus
@@ -758,13 +759,33 @@ importer used Citadel's words, and so filed 60% of the catalogue as `other`.
   exactly (`test/filter-params.test.ts` pins `layer` → 93 and `base` → 143 —
   `base` also needs `type: opaque`, because the old Foundation range holds inks).
   Don't add a legacy key that equals a current type; the test forbids it.
-- `ranges.json` also carries each range's `slug` (for the planned range pages),
+- `ranges.json` also carries each range's `slug` (its page's URL, see "Brand and
+  range pages"),
   a `defaultType` (the importer's for new paints) and range-level
   `discontinued`, which `validate:data` requires every paint in it to match.
 - **Name rules only ever propose a type.** "Medium Blue", "Basic Skin Tone",
   "Bronze Green" and "Blood Red" are all ordinary opaque colours. The migration
   (`scripts/categorise/`) records the research behind each range's call and each
   per-paint override; read it before re-litigating one.
+
+## Brand and range pages
+
+`lib/paints/brand-pages.ts` (build-time only, it reads the catalogue) is what
+the `/brands` routes, the sitemap and the homepage's brand links share.
+
+- **The URLs are permanent.** A range's is its `slug` in `data/ranges.json`, a
+  brand's comes from its name. They're indexed, so changing either needs a
+  redirect in `next.config.ts`. Don't re-derive slugs from range names: some were
+  set by hand because the source's name has a typo or repeats the brand.
+- **Each page is its own canonical**, unlike `/paints?brand=…&range=…`, which
+  canonicalises to `/paints`. That's the reason these pages exist.
+- **A paint appears under every range in its `ranges[]`**, but browse's range
+  filter reads only the primary one, so for some AK ranges "Search and filter"
+  shows fewer paints than the chart.
+- **Use `pageMetadata()` for a public page's metadata.** Next.js replaces the
+  layout's `openGraph` and `twitter` whole, so setting a title alone loses the
+  preview image and leaves the homepage's Twitter title.
+- Cards here pass `prefetch={false}`: there are up to 235 on a page.
 
 ## The alternatives plot
 

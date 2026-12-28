@@ -172,35 +172,35 @@
     },
     "Army Painter": {
       "D&D Nolzur's Marvelous Pigments": {
-        "slug": "d-d-nolzur-s-marvelous-pigments",
+        "slug": "dnd-nolzurs-marvelous-pigments",
         "line": "d-d-nolzur-s-marvelous-pigments",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "D&D Nolzur's Marvelous Pigments Primer": {
-        "slug": "d-d-nolzur-s-marvelous-pigments-primer",
+        "slug": "dnd-nolzurs-marvelous-pigments-primer",
         "line": "d-d-nolzur-s-marvelous-pigments-primer",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "primer"
       },
       "D&D Nolzur's Marvelous Pigments Wash": {
-        "slug": "d-d-nolzur-s-marvelous-pigments-wash",
+        "slug": "dnd-nolzurs-marvelous-pigments-wash",
         "line": "d-d-nolzur-s-marvelous-pigments-wash",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "wash"
       },
       "D&D Undead Set": {
-        "slug": "d-d-undead-set",
+        "slug": "dnd-undead-set",
         "line": "d-d-undead-set",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "D&D Underdark Set": {
-        "slug": "d-d-underdark-set",
+        "slug": "dnd-underdark-set",
         "line": "d-d-underdark-set",
         "format": "brush",
         "binder": "acrylic",
@@ -409,7 +409,7 @@
     },
     "Liquitex": {
       "Liquitex Heavy Body Acrylix": {
-        "slug": "liquitex-heavy-body-acrylix",
+        "slug": "heavy-body",
         "line": "liquitex-heavy-body-acrylix",
         "format": "brush",
         "binder": "acrylic",
@@ -457,14 +457,14 @@
     },
     "P3": {
       "Privateer Press Formula P3": {
-        "slug": "privateer-press-formula-p3",
+        "slug": "formula-p3",
         "line": "privateer-press-formula-p3",
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
       },
       "Privateer Press Formula P3 Wash": {
-        "slug": "privateer-press-formula-p3-wash",
+        "slug": "formula-p3-wash",
         "line": "privateer-press-formula-p3-wash",
         "format": "brush",
         "binder": "acrylic",
@@ -600,7 +600,7 @@
         "defaultType": "opaque"
       },
       "Arte Deco Colores Fluoresecents": {
-        "slug": "arte-deco-colores-fluoresecents",
+        "slug": "arte-deco-fluorescent",
         "line": "arte-deco-colores-fluoresecents",
         "format": "brush",
         "binder": "acrylic",

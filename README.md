@@ -15,6 +15,9 @@ schemes, sync them across devices, and share them by link.
   range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**
   (including ATOM), **P3**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
   metallic finish.
+- **Brand and range pages.** Every brand has a page (`/brands/vallejo`) and every
+  range a paint chart (`/brands/vallejo/model-color`): all its colours by family,
+  light to dark, with names, codes and hex values.
 - **Perceptual colour matching.** Every paint page lists the closest colours
   ranked by **CIEDE2000** (ΔE) — the industry-standard perceptual colour
   distance — with filters to narrow the matches by brand, product range, finish
@@ -218,7 +221,7 @@ Still open:
 - [ ] **Match any colour.** Type a hex (or pick one) and see the closest paints
       from every brand — the visualiser's custom colours would get the same
       suggestions.
-- [ ] Brand and range pages (e.g. `/brands/vallejo/model-color`) — a static
+- [x] Brand and range pages (e.g. `/brands/vallejo/model-color`) — a static
       page per range, which is also what people search for ("Vallejo Model
       Color chart").
 - [ ] **If the catalogue grows a lot, revisit how the browse index is delivered.**
