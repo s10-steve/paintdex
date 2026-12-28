@@ -9,11 +9,11 @@ schemes, sync them across devices, and share them by link.
 
 ## Features
 
-- **Searchable, filterable database** of 5,500+ paints across 11 brands —
+- **Searchable, filterable database** of 5,800+ paints across 12 brands —
   **Warhammer** (formerly Citadel, now including Tone Pro), **Vallejo**, **AK
   Interactive**, **The Army Painter** (including the John Blanche Masterclass
   range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**
-  (including ATOM), **P3**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
+  (including ATOM), **P3**, **Pro Acryl**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
   metallic finish.
 - **Perceptual colour matching.** Every paint page lists the closest colours
   ranked by **CIEDE2000** (ΔE) — the industry-standard perceptual colour
@@ -169,7 +169,7 @@ best-effort and community-correctable. See
 
 Paintdex is not affiliated with or endorsed by Games Workshop, Vallejo, AK
 Interactive, The Army Painter, Duncan Rhodes, Green Stuff World, Liquitex, AMMO
-by Mig Jimenez, Privateer Press, Scale 75, Tamiya, or any paint manufacturer.
+by Mig Jimenez, Privateer Press, Monument Hobbies, Scale 75, Tamiya, or any paint manufacturer.
 Brand and product names are trademarks of their respective owners.
 
 ## Roadmap
@@ -196,9 +196,8 @@ Still open:
 
 ### Paint database and UI features
 
-- [ ] Add more paint brands and ranges. The biggest gaps: **Monument Pro
-      Acryl**, **Reaper** (Master Series), **Kimera**, **Turbo Dork**, and
-      Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
+- [ ] Add more paint brands and ranges. The biggest gaps: **Reaper**
+      (Master Series), **Kimera**, **Turbo Dork**, and Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
       Worth checking whether Warhammer's Layer range is complete (Contrast now
       is).
 - [x] **Rethink how paints are categorised.** Shipped: `type` now says what a

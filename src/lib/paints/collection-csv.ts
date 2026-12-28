@@ -90,6 +90,10 @@ const BRAND_NICKNAMES: Readonly<Record<string, string>> = {
   GSW: "Green Stuff World",
   "Duncan Rhodes Painting Academy": "Duncan Rhodes",
   "Two Thin Coats": "Duncan Rhodes",
+  "Monument Hobbies": "Pro Acryl",
+  "Monument Pro Acryl": "Pro Acryl",
+  "Monument Hobbies Pro Acryl": "Pro Acryl",
+  Monument: "Pro Acryl",
   "Privateer Press": "P3",
   "Formula P3": "P3",
 };

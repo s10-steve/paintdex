@@ -29,6 +29,16 @@ export function canonicalBrand(brand: string): string {
   return byLowerName.get(brand.trim().toLowerCase()) ?? brand;
 }
 
+/**
+ * Other words people search a brand by: Pro Acryl's maker, and the name typed as
+ * one word. Search only: nothing displays or stores these.
+ */
+const SEARCH_NAMES: Readonly<Record<string, string>> = {
+  "Pro Acryl": "Monument Hobbies ProAcryl",
+};
+
+export const brandSearchNames = (brand: string): string => SEARCH_NAMES[brand] ?? "";
+
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 /**
