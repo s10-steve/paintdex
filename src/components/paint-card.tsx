@@ -7,6 +7,8 @@ export function PaintCard({
   paint,
   query = "",
   action,
+  detail = `${paint.brand} · ${paint.range}`,
+  prefetch,
 }: {
   paint: Paint;
   /**
@@ -29,6 +31,10 @@ export function PaintCard({
    * unpredictable behaviour — the click target depends on the browser.
    */
   action?: ReactNode;
+  /** The line under the name. A range's own page has no need to repeat the range. */
+  detail?: string;
+  /** `false` where hundreds of cards share a page. */
+  prefetch?: false;
 }) {
   const tags = [paint.metallic && "Metallic", paint.discontinued && "Discontinued"].filter(
     Boolean,
@@ -40,6 +46,7 @@ export function PaintCard({
     <div className="group/card grid">
       <Link
         href={`/paints/${paint.id}${query}`}
+        prefetch={prefetch}
         className="col-start-1 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span
@@ -58,9 +65,7 @@ export function PaintCard({
         </span>
         <span className="block px-3 pb-3 pt-2.5">
           <span className="line-clamp-2 text-sm font-medium leading-snug">{paint.name}</span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {paint.brand} · {paint.range}
-          </span>
+          <span className="block truncate text-xs text-muted-foreground">{detail}</span>
         </span>
       </Link>
       {action ? (

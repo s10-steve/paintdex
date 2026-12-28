@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getAllPaints, getBrands, getPaintById } from "@/lib/paints/load";
+import { brandPath } from "@/lib/paints/brand-pages";
 import { COLOUR_FAMILIES } from "@/lib/color";
 import { FAMILY_COLOURS } from "@/lib/paints/family-colours";
 import { resolvePresets } from "@/lib/scheme/presets";
@@ -127,7 +128,7 @@ export default function Home() {
           {brands.map((brand) => (
             <li key={brand}>
               <Link
-                href={`/paints?brand=${encodeURIComponent(brand)}`}
+                href={brandPath(brand)}
                 className="inline-flex min-h-7 items-center hover:text-foreground hover:underline"
               >
                 {brand}

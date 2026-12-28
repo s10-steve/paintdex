@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import {
   getAllPaints,
@@ -8,17 +10,16 @@ import {
 } from "@/lib/paints/load";
 import { BROWSE_INDEX_URL } from "@/lib/paints/browse-index";
 import { formerBrand } from "@/lib/paints/brand-aliases";
-import { makerLabel } from "@/lib/paints/maker-label";
+import { brandPath, rangePath } from "@/lib/paints/brand-pages";
 import { facetLabel } from "@/lib/paints/facet-availability";
 import { PAINT_TYPES, rangesOf, VALUE_LABELS, type Paint, type PaintWithLab } from "@/lib/paints/types";
 import { CopyHex } from "@/components/copy-hex";
 import { SimilarColours, type SimilarItem } from "@/components/similar-colours";
-import { JsonLd } from "@/components/json-ld";
+import { BreadcrumbJsonLd } from "@/components/breadcrumbs";
 import { BackToBrowse } from "@/components/back-to-browse";
 import { CollectionButtons } from "@/components/collection/collection-toggle";
 
-// Keep in sync with `metadataBase` in src/app/layout.tsx.
-const BASE_URL = "https://paintdex.app";
+const MAKER_LINK = "hover:text-foreground hover:underline";
 
 export function generateStaticParams() {
   return getAllPaints().map((p) => ({ id: p.id }));
@@ -100,34 +101,17 @@ export default async function PaintDetailPage({
     ...(paint.discontinued ? [["Status", "Discontinued"] as [string, string]] : []),
   ];
 
-  // BreadcrumbList reflects the Home → Browse → paint path. Deliberately not a
-  // Product node: these paints aren't sold on Paintdex (no offers/review/
-  // aggregateRating), and Google validates `@type: "Product"` as a real
-  // product listing regardless of intent, which Search Console was flagging
-  // as a structured-data error on every paint page.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Browse paints",
-            item: `${BASE_URL}/paints`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: paint.name,
-            item: `${BASE_URL}/paints/${paint.id}`,
-          },
-        ],
-      },
-    ],
-  };
+  // Home → Brands → brand → range → paint. Deliberately not a Product node:
+  // these paints aren't sold on Paintdex (no offers/review/aggregateRating), and
+  // Google validates `@type: "Product"` as a real product listing regardless of
+  // intent, which Search Console was flagging as a structured-data error on
+  // every paint page.
+  const trail = [
+    { name: "Brands", path: "/brands" },
+    { name: paint.brand, path: brandPath(paint.brand) },
+    { name: paint.range, path: rangePath(paint.brand, paint.range) },
+    { name: paint.name, path: `/paints/${paint.id}` },
+  ];
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
@@ -141,7 +125,7 @@ export default async function PaintDetailPage({
         href={BROWSE_INDEX_URL}
         as="fetch"
       />
-      <JsonLd data={jsonLd} />
+      <BreadcrumbJsonLd trail={trail} />
       <BackToBrowse />
 
       <section className="mb-8 grid overflow-hidden rounded-xl border border-border bg-card shadow-sm md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -159,7 +143,18 @@ export default async function PaintDetailPage({
                 {paint.name}
               </h1>
               <p className="mt-1 text-[15px] text-muted-foreground">
-                {makerLabel(paint)} · {paint.ranges ? paint.ranges.join(", ") : paint.range}
+                <Link href={brandPath(paint.brand)} className={MAKER_LINK}>
+                  {paint.brand}
+                </Link>
+                {paint.code ? ` ${paint.code}` : ""} ·{" "}
+                {rangesOf(paint).map((range, i) => (
+                  <Fragment key={range}>
+                    {i > 0 ? ", " : ""}
+                    <Link href={rangePath(paint.brand, range)} className={MAKER_LINK}>
+                      {range}
+                    </Link>
+                  </Fragment>
+                ))}
               </p>
             </div>
             {/* A client component in a server page: it renders nothing until

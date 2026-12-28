@@ -11,6 +11,7 @@
 import { describe, it, expect } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { getBrandPages } from "@/lib/paints/brand-pages";
 import { getAllPaints } from "@/lib/paints/load";
 
 const BASE_URL = "https://paintdex.app";
@@ -49,8 +50,17 @@ describe("sitemap", () => {
     expect(urls).toContain(`${BASE_URL}/visualiser`);
   });
 
-  it("lists every paint page, and nothing robots.txt disallows", () => {
-    expect(urls).toHaveLength(3 + getAllPaints().length);
+  it("lists every brand and range page", () => {
+    expect(urls).toContain(`${BASE_URL}/brands`);
+    expect(urls).toContain(`${BASE_URL}/brands/vallejo`);
+    expect(urls).toContain(`${BASE_URL}/brands/vallejo/model-color`);
+  });
+
+  it("lists every page once, and nothing robots.txt disallows", () => {
+    const brands = getBrandPages();
+    const ranges = brands.flatMap((b) => b.ranges);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toHaveLength(3 + 1 + brands.length + ranges.length + getAllPaints().length);
     const paths = urls.map((u) => new URL(u).pathname);
     for (const disallowedPath of disallowed()) {
       expect(paths.some((p) => p.startsWith(disallowedPath))).toBe(false);

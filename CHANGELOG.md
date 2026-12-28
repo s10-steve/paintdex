@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.27.1] - 2026-12-28
+## [0.28.1] - 2026-12-28
 
 ### Fixed
 
@@ -15,9 +15,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bottles under several ranges, and we only counted each one under its main
   range. Real Colors - Air showed 48 paints when it has 137. The filter now finds
   a paint under every range it's listed in, on the paint list, on a paint's
-  alternatives and in *My paints*, and so does searching by range name. A paint's
-  card still shows only its main range, so some of the cards you see will name a
+  alternatives and in *My paints*, so **Search and filter** on a range page now
+  shows everything on its chart. Searching by range name finds them all too. A
+  paint's card still shows only its main range, so some of the cards you see will name a
   different one. Its own page lists them all.
+
+## [0.28.0] - 2026-12-28
+
+### Added
+
+- **A page for every brand and every range.** Each range has its own paint
+  chart, such as [Vallejo Model Color](https://paintdex.app/brands/vallejo/model-color),
+  with every colour's name, hex value and product code where we have it. Colours
+  are grouped by family and run light to dark, with metallics, mediums and
+  varnishes kept separate. Signed in, you can mark paints as owned or wanted
+  straight from the chart. The hexes are the same best-effort values as
+  everywhere else here, so it won't replace a hand-painted chart.
+- **Ways in.** The brand names on the homepage now open that brand's page
+  instead of the filtered paint list, and a paint's own page links to its brand
+  and range. **Search and filter** on any brand or range page takes you to the
+  filtered list. A few AK Interactive paints are sold under several ranges: the
+  chart shows them under each one, but the filtered list only counts them under
+  their main range.
 
 ## [0.27.0] - 2026-12-28
 
