@@ -77,6 +77,13 @@ describe("filterPaints", () => {
     expect(filterPaints(paints, { search: "   " }).length).toBe(4);
   });
 
+  it("finds Pro Acryl by its maker, and typed as one word", () => {
+    const jade = make({ id: "pro-acryl-jade", name: "Jade", brand: "Pro Acryl", range: "Standard Colors", type: "opaque", hex: "#0D6161", discontinued: false });
+    for (const search of ["monument jade", "proacryl", "pro acryl"]) {
+      expect(filterPaints([...paints, jade], { search }).map((p) => p.id)).toEqual(["pro-acryl-jade"]);
+    }
+  });
+
   it("orders matches by relevance, not alphabetically", () => {
     // Vallejo's "Black" is the name exactly; Citadel's merely contains the word,
     // so the exact match leads despite "Abaddon Black" sorting first by name.

@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-28
+
+### Added
+
+- **Pro Acryl, by Monument Hobbies**: 219 paints, with their codes.
+  That's everything on their current swatch list that's a paint: the standard
+  colours, metallics, transparents, the Signature Series, AMP Colors,
+  fluorescents, Expert Artist Acrylics, 1-Step, primers, washes and basing
+  textures. The weathering pigments are left out because they're dry powders.
+  Searching for "Monument" finds them too, and so does importing a list that
+  uses that name.
+- The colours are read from Monument's own swatch list, so treat them as a close
+  guide rather than a match for the paint in the bottle. 1-Step paints are
+  printed there as a fade from light to dark, and we show the middle of it. The
+  list also prints a few paints in the same colour, such as Coal Black and Carbon
+  Black, so those look identical here.
+
 ## [0.26.0] - 2026-12-27
 
 ### Added

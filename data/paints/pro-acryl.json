@@ -1,0 +1,2204 @@
+[
+  {
+    "id": "pro-acryl-advanced-flesh-tone",
+    "name": "Advanced Flesh Tone",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#9A6552",
+    "code": "S17",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-alizarin-crimson-hue",
+    "name": "Alizarin Crimson Hue",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#943636",
+    "code": "E022",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-arylide-yellow-deep",
+    "name": "Arylide Yellow Deep",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#FDBC12",
+    "code": "E021",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-beige-grey",
+    "name": "Beige Grey",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#9F785D",
+    "code": "AMP-006",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-beige-red",
+    "name": "Beige Red",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#AF837B",
+    "code": "S05",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bismuth-yellow",
+    "name": "Bismuth Yellow",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#F8D866",
+    "code": "S36",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black",
+    "name": "Black",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#4C4B4D",
+    "code": "523",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-primer",
+    "name": "Black",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#0C0E0D",
+    "code": "P-002",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-brown",
+    "name": "Black Brown",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#474241",
+    "code": "040",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-brown-primer",
+    "name": "Black Brown",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#474241",
+    "code": "P-011",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-green",
+    "name": "Black Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#37413A",
+    "code": "057",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-red",
+    "name": "Black Red",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#632D28",
+    "code": "AMP-004",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-black-wash",
+    "name": "Black Wash",
+    "brand": "Pro Acryl",
+    "range": "Washes",
+    "type": "wash",
+    "hex": "#080704",
+    "code": "200",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-blue",
+    "name": "Blue",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#1C5FAD",
+    "code": "005",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-blue-1-step",
+    "name": "Blue",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#0B6EB2",
+    "code": "500",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-blue-black",
+    "name": "Blue Black",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#40464E",
+    "code": "056",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bold-pyrrole-red",
+    "name": "Bold Pyrrole Red",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#CF2030",
+    "code": "003",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bold-titanium-white",
+    "name": "Bold Titanium White",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "001",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bone",
+    "name": "Bone",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#A29891",
+    "code": "S23",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-brown-grey",
+    "name": "Bright Brown Grey",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#8B7A6C",
+    "code": "AMP-021",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-brown-grey-1-step",
+    "name": "Bright Brown Grey",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#876B57",
+    "code": "532",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-gold",
+    "name": "Bright Gold",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#C79A65",
+    "code": "031",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-bright-green",
+    "name": "Bright Green",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#22A361",
+    "code": "S33",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-green-blue",
+    "name": "Bright Green Blue",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#94A69F",
+    "code": "AMP-009",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-ivory",
+    "name": "Bright Ivory",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FAF8E3",
+    "code": "022",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-jade",
+    "name": "Bright Jade",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#3B9F8C",
+    "code": "067",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-neutral-grey",
+    "name": "Bright Neutral Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#DAD9D8",
+    "code": "045",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-pale-green",
+    "name": "Bright Pale Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#BBDDCE",
+    "code": "058",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-pale-yellow",
+    "name": "Bright Pale Yellow",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#FDF9CD",
+    "code": "S30",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-shadow-flesh",
+    "name": "Bright Shadow Flesh",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#F69B7D",
+    "code": "S41",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-slate-grey",
+    "name": "Bright Slate Grey",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#ADB6B7",
+    "code": "518",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-warm-grey",
+    "name": "Bright Warm Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#ADB4A2",
+    "code": "015",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-yellow-green",
+    "name": "Bright Yellow Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#96BB3C",
+    "code": "039",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bright-yellow-ochre",
+    "name": "Bright Yellow Ochre",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#DDA55A",
+    "code": "S29",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-bronze",
+    "name": "Bronze",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#5D4835",
+    "code": "032",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-bronze-yellow",
+    "name": "Bronze Yellow",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#A17434",
+    "code": "521",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-brown-earth-coarse",
+    "name": "Brown Earth Coarse",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#685E50",
+    "code": "T08",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-brown-earth-fine",
+    "name": "Brown Earth Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#7D7668",
+    "code": "T07",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-brown-grey",
+    "name": "Brown Grey",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#52514D",
+    "code": "S22",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-brown-grey-wash",
+    "name": "Brown Grey Wash",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "wash",
+    "hex": "#5D544B",
+    "code": "AMP-023",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-brown-wash",
+    "name": "Brown Wash",
+    "brand": "Pro Acryl",
+    "range": "Washes",
+    "type": "wash",
+    "hex": "#2A150D",
+    "code": "201",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burgundy",
+    "name": "Burgundy",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#76303B",
+    "code": "069",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-orange",
+    "name": "Burnt Orange",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#9C4539",
+    "code": "037",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-orange-1-step",
+    "name": "Burnt Orange",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#BD4E17",
+    "code": "526",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-red",
+    "name": "Burnt Red",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#7F3435",
+    "code": "008",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-sienna",
+    "name": "Burnt Sienna",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#743222",
+    "code": "059",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-sienna-expert",
+    "name": "Burnt Sienna",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#7A3420",
+    "code": "E010",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-umber",
+    "name": "Burnt Umber",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#7E4937",
+    "code": "AMP-018",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-burnt-umber-expert",
+    "name": "Burnt Umber",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#493126",
+    "code": "E007",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-camo-green",
+    "name": "Camo Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#4F5F4A",
+    "code": "020",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-camo-green-1-step",
+    "name": "Camo Green",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#899C5E",
+    "code": "527",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-caramel-brown",
+    "name": "Caramel Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#7F5F3D",
+    "code": "S28",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-carbon-black",
+    "name": "Carbon Black",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#242424",
+    "code": "E002",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-chrome-oxide-green",
+    "name": "Chrome Oxide Green",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#5A9444",
+    "code": "E017",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-coal-black",
+    "name": "Coal Black",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#242424",
+    "code": "002",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-concrete-extra-fine",
+    "name": "Concrete Extra Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#B6B6B6",
+    "code": "T05",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-cool-grey",
+    "name": "Cool Grey",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#808383",
+    "code": "AMP-002",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-copper",
+    "name": "Copper",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#915B37",
+    "code": "027",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-crimson",
+    "name": "Crimson",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#CA3034",
+    "code": "502",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-blue",
+    "name": "Dark Blue",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#121D45",
+    "code": "034",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-blue-black",
+    "name": "Dark Blue Black",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#1B2837",
+    "code": "503",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-bronze",
+    "name": "Dark Bronze",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#443025",
+    "code": "S24",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-dark-brown",
+    "name": "Dark Brown",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#7D5F4D",
+    "code": "516",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-burgundy",
+    "name": "Dark Burgundy",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#321B1B",
+    "code": "S15",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-camo-green",
+    "name": "Dark Camo Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#4E5348",
+    "code": "036",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-camo-green-primer",
+    "name": "Dark Camo Green",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#4E5348",
+    "code": "P-007",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-crimson",
+    "name": "Dark Crimson",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#431514",
+    "code": "S19",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-emerald",
+    "name": "Dark Emerald",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#17494D",
+    "code": "S20",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-flesh",
+    "name": "Dark Flesh",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#5F3B38",
+    "code": "068",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-golden-brown",
+    "name": "Dark Golden Brown",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#5E471A",
+    "code": "062",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-golden-brown-1-step",
+    "name": "Dark Golden Brown",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#99581A",
+    "code": "524",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-green",
+    "name": "Dark Green",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#0B4A1B",
+    "code": "505",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-green-blue",
+    "name": "Dark Green Blue",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#2E4A4E",
+    "code": "517",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-green-brown",
+    "name": "Dark Green Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#3E301D",
+    "code": "S25",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-green-brown-1-step",
+    "name": "Dark Green Brown",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#3B3513",
+    "code": "509",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-grey-blue",
+    "name": "Dark Grey Blue",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#133A5F",
+    "code": "014",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-grey-blue-1-step",
+    "name": "Dark Grey Blue",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#5E7E9C",
+    "code": "530",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-hot-pink",
+    "name": "Dark Hot Pink",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#C4295B",
+    "code": "S32",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-ivory",
+    "name": "Dark Ivory",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#BBB9AC",
+    "code": "S07",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-jade",
+    "name": "Dark Jade",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#29444B",
+    "code": "S01",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-magenta",
+    "name": "Dark Magenta",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#821330",
+    "code": "S10",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-navy-blue",
+    "name": "Dark Navy Blue",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#22223C",
+    "code": "AMP-005",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-neutral-grey",
+    "name": "Dark Neutral Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#424548",
+    "code": "044",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-neutral-grey-primer",
+    "name": "Dark Neutral Grey",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#424548",
+    "code": "P-005",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-orange-brown",
+    "name": "Dark Orange Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#604428",
+    "code": "S26",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-plum",
+    "name": "Dark Plum",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#42202C",
+    "code": "S11",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-plum-1-step",
+    "name": "Dark Plum",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#36091A",
+    "code": "528",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-purple",
+    "name": "Dark Purple",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#201B49",
+    "code": "035",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-purple-1-step",
+    "name": "Dark Purple",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#333570",
+    "code": "515",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-purple-primer",
+    "name": "Dark Purple",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#201337",
+    "code": "P-023",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-sea-ben",
+    "name": "Dark Sea Ben",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#072435",
+    "code": "S13",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-silver",
+    "name": "Dark Silver",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#4A4D4D",
+    "code": "030",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-dark-turquoise",
+    "name": "Dark Turquoise",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#107D95",
+    "code": "S34",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-turquoise-1-step",
+    "name": "Dark Turquoise",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#187185",
+    "code": "522",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-umber",
+    "name": "Dark Umber",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#51413B",
+    "code": "019",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-warm-flesh",
+    "name": "Dark Warm Flesh",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#DFAF6F",
+    "code": "S08",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-warm-grey",
+    "name": "Dark Warm Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#4B4E51",
+    "code": "016",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dark-yellow-green",
+    "name": "Dark Yellow Green",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#55583D",
+    "code": "S06",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-deep-blue",
+    "name": "Deep Blue",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#264989",
+    "code": "520",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-dioxazine-violet",
+    "name": "Dioxazine Violet",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#39194F",
+    "code": "E008",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-drab-brown",
+    "name": "Drab Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#4E3E27",
+    "code": "S40",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-faded-green",
+    "name": "Faded Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#98A890",
+    "code": "066",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-faded-green-1-step",
+    "name": "Faded Green",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#9FB570",
+    "code": "535",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-faded-lavender",
+    "name": "Faded Lavender",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#9CA7C3",
+    "code": "529",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-faded-plum",
+    "name": "Faded Plum",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#A08CB5",
+    "code": "063",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-faded-ultramarine",
+    "name": "Faded Ultramarine",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#6388C5",
+    "code": "013",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-flesh-wash",
+    "name": "Flesh Wash",
+    "brand": "Pro Acryl",
+    "range": "Washes",
+    "type": "wash",
+    "hex": "#724136",
+    "code": "202",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-green",
+    "name": "Fluorescent Green",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#3EB649",
+    "code": "F04",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-orange",
+    "name": "Fluorescent Orange",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#F04C25",
+    "code": "F02",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-pink",
+    "name": "Fluorescent Pink",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#EE2F7C",
+    "code": "F06",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-purple",
+    "name": "Fluorescent Purple",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#A32288",
+    "code": "F05",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-red",
+    "name": "Fluorescent Red",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#EE3536",
+    "code": "F01",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-fluorescent-yellow",
+    "name": "Fluorescent Yellow",
+    "brand": "Pro Acryl",
+    "range": "Fluorescents",
+    "type": "opaque",
+    "hex": "#F0DE1D",
+    "code": "F03",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-golden-brown",
+    "name": "Golden Brown",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#D4AD6B",
+    "code": "017",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-golden-earth-fine",
+    "name": "Golden Earth Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#D3AA69",
+    "code": "T04",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-golden-yellow",
+    "name": "Golden Yellow",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FAD706",
+    "code": "006",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-graphite-green",
+    "name": "Graphite Green",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#457E6D",
+    "code": "507",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-graphite-grey",
+    "name": "Graphite Grey",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#5C5C5C",
+    "code": "508",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-green",
+    "name": "Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#068247",
+    "code": "004",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-green-brown",
+    "name": "Green Brown",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#8F694C",
+    "code": "AMP-020",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-green-oxide",
+    "name": "Green Oxide",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#0D6D60",
+    "code": "S16",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-grey-blue",
+    "name": "Grey Blue",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#7EA1BF",
+    "code": "055",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-grey-coarse",
+    "name": "Grey Coarse",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#525655",
+    "code": "T02",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-grey-fine",
+    "name": "Grey Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#696D6B",
+    "code": "T01",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-grey-green",
+    "name": "Grey Green",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#635B52",
+    "code": "AMP-022",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-heavy-titanium-white",
+    "name": "Heavy Titanium White",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "S21",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-heavy-warm-white",
+    "name": "Heavy Warm White",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#FEDEAD",
+    "code": "S18",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-ivory",
+    "name": "Ivory",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#E6DBCA",
+    "code": "023",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-jade",
+    "name": "Jade",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#0D6161",
+    "code": "021",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-jade-1-step",
+    "name": "Jade",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#06827D",
+    "code": "531",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-khaki",
+    "name": "Khaki",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#D1C49B",
+    "code": "061",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-khaki-1-step",
+    "name": "Khaki",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#C6AD54",
+    "code": "525",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-light-bronze",
+    "name": "Light Bronze",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#9E8E71",
+    "code": "026",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-light-umber",
+    "name": "Light Umber",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#6D5548",
+    "code": "018",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-magenta",
+    "name": "Magenta",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#BF4A72",
+    "code": "011",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-magenta-1-step",
+    "name": "Magenta",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#DD409E",
+    "code": "534",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-magenta-wash",
+    "name": "Magenta Wash",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "wash",
+    "hex": "#D01C5B",
+    "code": "AMP-011",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-magnesium",
+    "name": "Magnesium",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#453D2E",
+    "code": "S42",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-mahogany",
+    "name": "Mahogany",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#4E3B38",
+    "code": "009",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-metallic-medium",
+    "name": "Metallic Medium",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "medium",
+    "hex": "#9CA6A0",
+    "code": "033",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-neutral-grey",
+    "name": "Neutral Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#575F66",
+    "code": "075",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-nickel-azo-yellow",
+    "name": "Nickel Azo Yellow",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#A4692F",
+    "code": "E011",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-nova-orange",
+    "name": "NOVA Orange",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#F37129",
+    "code": "S49",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-olive-flesh",
+    "name": "Olive Flesh",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#C7B49D",
+    "code": "041",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-olive-yellow",
+    "name": "Olive Yellow",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#A48727",
+    "code": "514",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange",
+    "name": "Orange",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#F4792A",
+    "code": "007",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange-1-step",
+    "name": "Orange",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#EE4A2E",
+    "code": "511",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange-brown",
+    "name": "Orange Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#8D5C25",
+    "code": "S27",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange-oxide",
+    "name": "Orange Oxide",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#7F4B30",
+    "code": "S38",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange-red",
+    "name": "Orange Red",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#E63440",
+    "code": "S31",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-orange-yellow",
+    "name": "Orange Yellow",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#F59A25",
+    "code": "AMP-007",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-pale-pink",
+    "name": "Pale Pink",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FAD8D5",
+    "code": "043",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-pale-yellow",
+    "name": "Pale Yellow",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FDF0B1",
+    "code": "060",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-payne-s-grey",
+    "name": "Payne's Grey",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#303952",
+    "code": "S02",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-payne-s-grey-expert",
+    "name": "Payne's Grey",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#1E2A39",
+    "code": "E013",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-payne-s-grey-wash",
+    "name": "Payne's Grey Wash",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "wash",
+    "hex": "#3B4654",
+    "code": "AMP-024",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-peach-flesh",
+    "name": "Peach Flesh",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#F5B88D",
+    "code": "AMP-008",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-permanent-green-light",
+    "name": "Permanent Green Light",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#068447",
+    "code": "E004",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-petroleum-brown",
+    "name": "Petroleum Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#452815",
+    "code": "S14",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-petroleum-brown-wash",
+    "name": "Petroleum Brown Wash",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "wash",
+    "hex": "#6A481B",
+    "code": "AMP-012",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-phthalo-turquoise-light",
+    "name": "Phthalo Turquoise Light",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#5B8F9F",
+    "code": "E019",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-pink",
+    "name": "Pink",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#F19FAC",
+    "code": "071",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-plum",
+    "name": "Plum",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#8A4E8C",
+    "code": "070",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-primary-cyan",
+    "name": "Primary Cyan",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#323D98",
+    "code": "E014",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-primary-magenta",
+    "name": "Primary Magenta",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#C0203A",
+    "code": "E015",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-primary-yellow",
+    "name": "Primary Yellow",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#FCC014",
+    "code": "E016",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-prussian-blue",
+    "name": "Prussian Blue",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#262466",
+    "code": "E005",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-purple",
+    "name": "Purple",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#7E4E7D",
+    "code": "010",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-pyrrole-orange",
+    "name": "Pyrrole Orange",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#F04D22",
+    "code": "E006",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-pyrrole-red",
+    "name": "Pyrrole Red",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#EE3831",
+    "code": "E003",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-quinacridone-magenta",
+    "name": "Quinacridone Magenta",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#9E296D",
+    "code": "E020",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-earth-fine",
+    "name": "Red Earth Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#D26437",
+    "code": "T03",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-grey",
+    "name": "Red Grey",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#715C5F",
+    "code": "S12",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-orange",
+    "name": "Red Orange",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#EE4522",
+    "code": "AMP-017",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-oxide",
+    "name": "Red Oxide",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#85332F",
+    "code": "S37",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-oxide-primer",
+    "name": "Red Oxide",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#622622",
+    "code": "P-019",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-red-oxide-tint",
+    "name": "Red Oxide Tint",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#D4A686",
+    "code": "E018",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-rich-gold",
+    "name": "Rich Gold",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#AD7634",
+    "code": "028",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-royal-purple",
+    "name": "Royal Purple",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#523560",
+    "code": "S03",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-royal-purple-1-step",
+    "name": "Royal Purple",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#7D2480",
+    "code": "501",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-rust",
+    "name": "Rust",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#9A3C14",
+    "code": "512",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-sap-green",
+    "name": "Sap Green",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#08472A",
+    "code": "E009",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-satin-black",
+    "name": "Satin Black",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#0F100F",
+    "code": "S39",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-scarlet-red",
+    "name": "Scarlet Red",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#951F1E",
+    "code": "513",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-sepia",
+    "name": "Sepia",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#3C2710",
+    "code": "E012",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-shadow-flesh",
+    "name": "Shadow Flesh",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#A06058",
+    "code": "042",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-shadow-flesh-1-step",
+    "name": "Shadow Flesh",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#D47564",
+    "code": "506",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-silver",
+    "name": "Silver",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#929797",
+    "code": "025",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-sky-blue",
+    "name": "Sky Blue",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#289FD9",
+    "code": "012",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-slate-grey",
+    "name": "Slate Grey",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#45454D",
+    "code": "AMP-013",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-snow-ultra-fine",
+    "name": "Snow Ultra Fine",
+    "brand": "Pro Acryl",
+    "range": "Basing Textures",
+    "type": "technical",
+    "hex": "#EBEAE5",
+    "code": "T06",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-steel",
+    "name": "Steel",
+    "brand": "Pro Acryl",
+    "range": "AMP Colors",
+    "type": "opaque",
+    "hex": "#646565",
+    "code": "AMP-010",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-tan-flesh",
+    "name": "Tan Flesh",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#E0B4A4",
+    "code": "024",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-tan-flesh-1-step",
+    "name": "Tan Flesh",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#EDB791",
+    "code": "533",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-taupe",
+    "name": "Taupe",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#A39585",
+    "code": "P-029",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-titanium-white",
+    "name": "Titanium White",
+    "brand": "Pro Acryl",
+    "range": "Expert Artist Acrylics",
+    "type": "opaque",
+    "hex": "#FFFFFF",
+    "code": "E001",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-black",
+    "name": "Transparent Black",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#0C0E0D",
+    "code": "053",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-blue",
+    "name": "Transparent Blue",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#2B3973",
+    "code": "046",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-brown",
+    "name": "Transparent Brown",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#41352B",
+    "code": "052",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-green",
+    "name": "Transparent Green",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#114A34",
+    "code": "048",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-orange",
+    "name": "Transparent Orange",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#A57232",
+    "code": "050",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-purple",
+    "name": "Transparent Purple",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#37294F",
+    "code": "051",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-red",
+    "name": "Transparent Red",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#952C25",
+    "code": "047",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-white",
+    "name": "Transparent White",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#D0CDCC",
+    "code": "064",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-transparent-yellow",
+    "name": "Transparent Yellow",
+    "brand": "Pro Acryl",
+    "range": "Transparents",
+    "type": "glaze",
+    "hex": "#9E9831",
+    "code": "049",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-turquoise",
+    "name": "Turquoise",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#20A1B3",
+    "code": "054",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-ultramarine",
+    "name": "Ultramarine",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#3B5FAB",
+    "code": "S35",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-brown",
+    "name": "Warm Brown",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#88503F",
+    "code": "S09",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-brown-1-step",
+    "name": "Warm Brown",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#6C2E13",
+    "code": "510",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-flesh",
+    "name": "Warm Flesh",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FDCA84",
+    "code": "073",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-grey",
+    "name": "Warm Grey",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#616769",
+    "code": "074",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-yellow",
+    "name": "Warm Yellow",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#FDC111",
+    "code": "072",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-warm-yellow-1-step",
+    "name": "Warm Yellow",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#FAC70D",
+    "code": "504",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-white",
+    "name": "White",
+    "brand": "Pro Acryl",
+    "range": "Primers",
+    "type": "primer",
+    "hex": "#F7F7F2",
+    "code": "P-003",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-white-blue",
+    "name": "White Blue",
+    "brand": "Pro Acryl",
+    "range": "Signature Series",
+    "type": "opaque",
+    "hex": "#C4E7ED",
+    "code": "S04",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-white-gold",
+    "name": "White Gold",
+    "brand": "Pro Acryl",
+    "range": "Metallics",
+    "type": "opaque",
+    "hex": "#9C9482",
+    "code": "029",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "pro-acryl-yellow-green",
+    "name": "Yellow Green",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#6C7645",
+    "code": "065",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-yellow-green-1-step",
+    "name": "Yellow Green",
+    "brand": "Pro Acryl",
+    "range": "1-Step",
+    "type": "contrast",
+    "hex": "#8DA32B",
+    "code": "519",
+    "discontinued": false
+  },
+  {
+    "id": "pro-acryl-yellow-ochre",
+    "name": "Yellow Ochre",
+    "brand": "Pro Acryl",
+    "range": "Standard Colors",
+    "type": "opaque",
+    "hex": "#CF9B49",
+    "code": "038",
+    "discontinued": false
+  }
+]

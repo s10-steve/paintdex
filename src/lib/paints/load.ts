@@ -7,6 +7,7 @@ import greenStuffWorld from "@/../data/paints/green-stuff-world.json";
 import liquitex from "@/../data/paints/liquitex.json";
 import mig from "@/../data/paints/mig.json";
 import p3 from "@/../data/paints/p3.json";
+import proAcryl from "@/../data/paints/pro-acryl.json";
 import scale75 from "@/../data/paints/scale-75.json";
 import tamiya from "@/../data/paints/tamiya.json";
 
@@ -27,6 +28,7 @@ const RAW: PaintRecord[] = [
   ...(liquitex as PaintRecord[]),
   ...(mig as PaintRecord[]),
   ...(p3 as PaintRecord[]),
+  ...(proAcryl as PaintRecord[]),
   ...(scale75 as PaintRecord[]),
   ...(tamiya as PaintRecord[]),
 ];
