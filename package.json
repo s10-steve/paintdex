@@ -44,7 +44,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^5",
