@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PaintsBrowser } from "@/components/paints-browser";
 import { BROWSE_INDEX_URL } from "@/lib/paints/browse-index";
 import { getAllPaints, getBrands } from "@/lib/paints/load";
-import { PAINT_TYPES } from "@/lib/paints/types";
+import { PAINT_TYPES, rangesOf } from "@/lib/paints/types";
 import { COLOUR_FAMILIES } from "@/lib/color";
 
 const TITLE = "Compare paints";
@@ -32,7 +32,7 @@ export default function PaintsPage() {
   // canonical PAINT_TYPES / COLOUR_FAMILIES order.
   const presentTypes = new Set(catalogue.map((p) => p.type));
   const presentFamilies = new Set(catalogue.map((p) => p.family));
-  const ranges = [...new Set(catalogue.map((p) => p.range))].sort((a, b) =>
+  const ranges = [...new Set(catalogue.flatMap(rangesOf))].sort((a, b) =>
     a.localeCompare(b),
   );
   return (

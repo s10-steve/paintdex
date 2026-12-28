@@ -10,9 +10,9 @@ import {
 } from "@/lib/paints/load";
 import { BROWSE_INDEX_URL } from "@/lib/paints/browse-index";
 import { formerBrand } from "@/lib/paints/brand-aliases";
-import { brandPath, rangePath, rangesOf } from "@/lib/paints/brand-pages";
+import { brandPath, rangePath } from "@/lib/paints/brand-pages";
 import { facetLabel } from "@/lib/paints/facet-availability";
-import { PAINT_TYPES, VALUE_LABELS, type Paint, type PaintWithLab } from "@/lib/paints/types";
+import { PAINT_TYPES, rangesOf, VALUE_LABELS, type Paint, type PaintWithLab } from "@/lib/paints/types";
 import { CopyHex } from "@/components/copy-hex";
 import { SimilarColours, type SimilarItem } from "@/components/similar-colours";
 import { BreadcrumbJsonLd } from "@/components/breadcrumbs";
@@ -88,7 +88,7 @@ export default async function PaintDetailPage({
   // Types present in the catalogue, in the canonical PAINT_TYPES order.
   const presentTypes = new Set(catalogue.map((p) => p.type));
   const types = PAINT_TYPES.filter((t) => presentTypes.has(t));
-  const ranges = [...new Set(catalogue.map((p) => p.range))].sort((a, b) =>
+  const ranges = [...new Set(catalogue.flatMap(rangesOf))].sort((a, b) =>
     a.localeCompare(b),
   );
 

@@ -10,7 +10,7 @@ import { formerBrand } from "./brand-aliases";
 import { facetLabel } from "./facet-availability";
 import { getAllPaints, getBrands } from "./load";
 import { rangeInfo } from "./ranges";
-import { VALUE_LABELS, type PaintWithLab } from "./types";
+import { rangesOf, VALUE_LABELS, type PaintWithLab } from "./types";
 
 export interface ChartGroup {
   label: string;
@@ -54,10 +54,6 @@ export function rangePath(brand: string, range: string): string {
   if (!info) throw new Error(`No entry in data/ranges.json for ${brand} / ${range}`);
   return `${brandPath(brand)}/${info.slug}`;
 }
-
-/** Every range a paint is listed under: AK sells one bottle under several. */
-export const rangesOf = (p: { range: string; ranges?: string[] }): string[] =>
-  p.ranges ?? [p.range];
 
 /** The brand goes in front unless the range already says it ("Tamiya Spray"). */
 function withBrand(brand: string, name: string): string {

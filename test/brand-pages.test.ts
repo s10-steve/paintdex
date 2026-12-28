@@ -11,13 +11,12 @@ import {
   getBrandPage,
   getBrandPages,
   getRangePage,
-  rangesOf,
   sampleColours,
 } from "@/lib/paints/brand-pages";
 import { filterPaints } from "@/lib/paints/filter";
 import { readBrowseParams } from "@/lib/paints/filter-params";
 import { getAllPaints, getBrands } from "@/lib/paints/load";
-import type { BrowsePaint } from "@/lib/paints/types";
+import { rangesOf, type BrowsePaint } from "@/lib/paints/types";
 
 const pages = getBrandPages();
 const ranges = pages.flatMap((b) => b.ranges);
@@ -57,18 +56,14 @@ describe("a range page", () => {
     expect(formerRangeBrand(getRangePage("vallejo", "model-color")!)).toBeUndefined();
   });
 
-  // Browse's range filter reads a paint's primary range only, so it shows fewer
-  // of the AK paints that are listed under several.
-  it("links to a browse view holding the range's own paints", () => {
+  it("links to a browse view holding the same paints", () => {
     const all = getAllPaints().map((p): BrowsePaint => ({ ...p, l: p.lab[0] }));
     for (const b of pages) {
       for (const r of b.ranges) {
         const params = new URL(browseHref(b.brand, r), "https://x.test").searchParams;
         const state = readBrowseParams(params);
         const shown = filterPaints(all, { ...state, inCollection: null }, state.sort);
-        const expected = r.paints.filter(
-          (p) => p.range === r.range && (r.discontinued || !p.discontinued),
-        );
+        const expected = r.paints.filter((p) => r.discontinued || !p.discontinued);
         expect(new Set(shown.map((p) => p.id)), r.path).toEqual(
           new Set(expected.map((p) => p.id)),
         );

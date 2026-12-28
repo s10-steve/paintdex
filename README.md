@@ -199,8 +199,12 @@ Still open:
 
 ### Paint database and UI features
 
-- [ ] Add more paint brands and ranges. The biggest gaps: **Reaper**
-      (Master Series), **Kimera**, **Turbo Dork**, and Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
+- [ ] **Accuracy pass on the ranges we already have**, before adding any more:
+      check each one's paints, names, codes, colours and discontinued flags
+      against the manufacturer's own list.
+- [ ] Add more paint brands and ranges, once the accuracy pass is done. The
+      biggest gaps: **Reaper** (Master Series), **Kimera**, **Turbo Dork**, and
+      Liquitex's Acrylic Ink / Soft Body (only Heavy Body is in).
       Worth checking whether Warhammer's Layer range is complete (Contrast now
       is).
 - [x] **Rethink how paints are categorised.** Shipped: `type` now says what a

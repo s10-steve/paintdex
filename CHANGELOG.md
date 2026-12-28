@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-28
+
+### Fixed
+
+- **The range filter finds every paint in a range.** AK Interactive sells some
+  bottles under several ranges, and we only counted each one under its main
+  range. Real Colors - Air showed 48 paints when it has 137. The filter now finds
+  a paint under every range it's listed in, on the paint list, on a paint's
+  alternatives and in *My paints*, so **Search and filter** on a range page now
+  shows everything on its chart. Searching by range name finds them all too. A
+  paint's card still shows only its main range, so some of the cards you see will name a
+  different one. Its own page lists them all.
+
 ## [0.28.0] - 2026-12-28
 
 ### Added

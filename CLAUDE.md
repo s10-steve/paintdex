@@ -739,8 +739,10 @@ importer used Citadel's words, and so filed 60% of the catalogue as `other`.
   listed under `exceptions` there, not on the paint record.
 - **`line` is what a bottle *is*; `range` is a heading it's listed under.** AK
   prints one Real Colors bottle under both "Air" and "WWII", and that is the
-  only thing a paint's `ranges[]` may mean. `validate:data` rejects a record
-  whose ranges span two lines. The importer used to merge any two rows with the
+  only thing a paint's `ranges[]` may mean. **Ask "is it in this range?" through
+  `rangesOf()` (`paints/types.ts`), never `p.range`**, which is only the heading
+  to show: the filter read it alone and hid 89 of Real Colors - Air's 137.
+  `validate:data` rejects a record whose ranges span two lines. The importer used to merge any two rows with the
   same name and hex, which made Game Color and Game Air one paint — so "I own
   the pot" and "I own the airbrush version" were indistinguishable in *My
   paints*, and codes landed on whichever record the importer met first. 90
@@ -779,9 +781,6 @@ the `/brands` routes, the sitemap and the homepage's brand links share.
   set by hand because the source's name has a typo or repeats the brand.
 - **Each page is its own canonical**, unlike `/paints?brand=…&range=…`, which
   canonicalises to `/paints`. That's the reason these pages exist.
-- **A paint appears under every range in its `ranges[]`**, but browse's range
-  filter reads only the primary one, so for some AK ranges "Search and filter"
-  shows fewer paints than the chart.
 - **Use `pageMetadata()` for a public page's metadata.** Next.js replaces the
   layout's `openGraph` and `twitter` whole, so setting a title alone loses the
   preview image and leaves the homepage's Twitter title.

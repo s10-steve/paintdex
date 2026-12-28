@@ -18,7 +18,7 @@
 import type { PaintStatus } from "@/lib/supabase/types";
 import { canonicalBrand } from "./brand-aliases";
 import { parseDelimited } from "./delimited";
-import type { BrowsePaint } from "./types";
+import { rangesOf, type BrowsePaint } from "./types";
 
 /** More rows than any paint list; past it the file is something else. */
 export const MAX_LIST_ROWS = 10_000;
@@ -298,7 +298,6 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
   return index;
 }
 
-const rangesOf = (p: BrowsePaint) => [p.range, ...(p.ranges ?? [])];
 
 /** Whether someone would call `range` that: "Speedpaint 2.0" is "Speedpaint Set 2.0". */
 function fitsRange(range: string, called: string): boolean {

@@ -72,6 +72,12 @@ describe("filterPaints", () => {
     expect(filterPaints(renamed, { search: "warhammer red" })).toHaveLength(2);
   });
 
+  it("searches every range a paint is listed in", () => {
+    const shared = make({ id: "ak-x", name: "X", brand: "AK Interactive", range: "Real Colors - WWII", ranges: ["Real Colors - Air", "Real Colors - WWII"], type: "opaque", hex: "#335533", discontinued: false });
+    expect(filterPaints([shared], { search: "real colors air" })).toHaveLength(1);
+    expect(filterPaints([shared], { ranges: ["Real Colors - Air"] })).toHaveLength(1);
+  });
+
   it("treats a blank or whitespace-only query as no query", () => {
     expect(filterPaints(paints, { search: "" }).length).toBe(4);
     expect(filterPaints(paints, { search: "   " }).length).toBe(4);
