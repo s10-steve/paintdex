@@ -738,8 +738,10 @@ importer used Citadel's words, and so filed 60% of the catalogue as `other`.
   listed under `exceptions` there, not on the paint record.
 - **`line` is what a bottle *is*; `range` is a heading it's listed under.** AK
   prints one Real Colors bottle under both "Air" and "WWII", and that is the
-  only thing a paint's `ranges[]` may mean. `validate:data` rejects a record
-  whose ranges span two lines. The importer used to merge any two rows with the
+  only thing a paint's `ranges[]` may mean. **Ask "is it in this range?" through
+  `rangesOf()` (`paints/types.ts`), never `p.range`**, which is only the heading
+  to show: the filter read it alone and hid 89 of Real Colors - Air's 137.
+  `validate:data` rejects a record whose ranges span two lines. The importer used to merge any two rows with the
   same name and hex, which made Game Color and Game Air one paint — so "I own
   the pot" and "I own the airbrush version" were indistinguishable in *My
   paints*, and codes landed on whichever record the importer met first. 90

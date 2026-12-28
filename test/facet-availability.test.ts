@@ -79,6 +79,11 @@ describe("computeAvailability", () => {
     expect([...a.families].sort()).toEqual(["blue", "neutral", "red"]);
   });
 
+  it("offers every range a paint is listed in", () => {
+    const shared = { ...p("AK", "WWII", "opaque", "green"), ranges: ["Air", "WWII"] };
+    expect([...computeAvailability([shared], sel()).ranges].sort()).toEqual(["Air", "WWII"]);
+  });
+
   it("returns empty sets for an empty pool rather than throwing", () => {
     const a = computeAvailability([], sel());
     expect(a.brands.size).toBe(0);
@@ -198,6 +203,13 @@ describe("matchesFacets", () => {
     expect(matchesFacets(p, sel({ binders: new Set(["enamel"]) }))).toBe(false);
     expect(matchesFacets(air, sel({ formats: new Set(["airbrush"]) }), "format")).toBe(true);
     expect(matchesFacets(p, sel({ formats: new Set(["airbrush"]) }), "format")).toBe(true);
+  });
+
+  it("finds a paint under every range it's listed in, not just its main one", () => {
+    const shared = { ...p, range: "WWII", ranges: ["Air", "WWII"] };
+    expect(matchesFacets(shared, sel({ ranges: new Set(["Air"]) }))).toBe(true);
+    expect(matchesFacets(shared, sel({ ranges: new Set(["WWII"]) }))).toBe(true);
+    expect(matchesFacets(shared, sel({ ranges: new Set(["AFV"]) }))).toBe(false);
   });
 
   it("leaves out the skipped facet, so it can't hide its own siblings", () => {

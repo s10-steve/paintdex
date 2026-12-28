@@ -16,7 +16,7 @@
  *   worse than the asymmetry.
  */
 import type { MetallicFilter, SharedFacets } from "./filter-params";
-import { VALUE_LABELS } from "./types";
+import { rangesOf, VALUE_LABELS } from "./types";
 
 /** One checkbox in a facet group. */
 export interface FacetOption {
@@ -30,6 +30,8 @@ export interface Facetable {
   id?: string;
   brand: string;
   range: string;
+  /** Every range it's listed under, when more than one. */
+  ranges?: string[];
   type: string;
   format: string;
   binder: string;
@@ -84,7 +86,7 @@ export function matchesFacets(
     (sel.includeDiscontinued || !p.discontinued || inCollection !== null) &&
     matchesMetallic(p, sel.metallic) &&
     (skip === "brand" || !sel.brands.size || sel.brands.has(p.brand)) &&
-    (skip === "range" || !sel.ranges.size || sel.ranges.has(p.range)) &&
+    (skip === "range" || !sel.ranges.size || rangesOf(p).some((r) => sel.ranges.has(r))) &&
     (skip === "type" || !sel.types.size || sel.types.has(p.type)) &&
     (skip === "format" || !sel.formats.size || sel.formats.has(p.format)) &&
     (skip === "binder" || !sel.binders.size || sel.binders.has(p.binder)) &&
@@ -111,7 +113,7 @@ export function computeAvailability(
   const families = new Set<string>();
   for (const p of pool) {
     if (match(p, "brand")) brands.add(p.brand);
-    if (match(p, "range")) ranges.add(p.range);
+    if (match(p, "range")) for (const r of rangesOf(p)) ranges.add(r);
     if (match(p, "type")) types.add(p.type);
     if (match(p, "format")) formats.add(p.format);
     if (match(p, "binder")) binders.add(p.binder);

@@ -55,6 +55,7 @@ import {
   PAINT_FORMATS,
   PAINT_TYPES,
   type BrowsePaint,
+  rangesOf,
 } from "@/lib/paints/types";
 import { emptyBrowseParams } from "@/lib/paints/filter-params";
 import type { PaintStatus } from "@/lib/supabase/types";
@@ -212,7 +213,7 @@ function CollectionManager() {
     return allFacetOptions(
       {
         brands: uniq(mine.map((p) => p.brand)),
-        ranges: uniq(mine.map((p) => p.range)),
+        ranges: uniq(mine.flatMap(rangesOf)),
         types: present(PAINT_TYPES, mine.map((p) => p.type)),
         formats: present(PAINT_FORMATS, mine.map((p) => p.format)),
         binders: present(PAINT_BINDERS, mine.map((p) => p.binder)),

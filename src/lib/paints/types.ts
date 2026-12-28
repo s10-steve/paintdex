@@ -84,6 +84,14 @@ export interface PaintRecord {
 }
 
 /**
+ * Every range a paint is listed under, its primary one included: AK sells one
+ * bottle under several headings. Anything asking "is this paint in that range?"
+ * reads this, never `range` alone, which is only the heading to show.
+ */
+export const rangesOf = (p: { range: string; ranges?: string[] }): string[] =>
+  p.ranges ?? [p.range];
+
+/**
  * A paint as the app sees it: the stored record plus its range's `format` and
  * `binder`, resolved by `withRangeInfo` (`ranges.ts`) when it's loaded.
  */
