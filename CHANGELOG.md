@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-28
+
+### Added
+
+- **A page for every brand and every range.** Each range has its own paint
+  chart, such as [Vallejo Model Color](https://paintdex.app/brands/vallejo/model-color),
+  with every colour's name, hex value and product code where we have it. Colours
+  are grouped by family and run light to dark, with metallics, mediums and
+  varnishes kept separate. Signed in, you can mark paints as owned or wanted
+  straight from the chart. The hexes are the same best-effort values as
+  everywhere else here, so it won't replace a hand-painted chart.
+- **Ways in.** The brand names on the homepage now open that brand's page
+  instead of the filtered paint list, and a paint's own page links to its brand
+  and range. **Search and filter** on any brand or range page takes you to the
+  filtered list. A few AK Interactive paints are sold under several ranges: the
+  chart shows them under each one, but the filtered list only counts them under
+  their main range.
+
 ## [0.27.0] - 2026-12-28
 
 ### Added
