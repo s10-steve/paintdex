@@ -25,7 +25,16 @@ export interface MatchItem {
  * It only shows on hover, so the name gives up space for just what's on screen
  * at rest: one button when the paint is in a list, both where nothing can hover.
  */
-export function MatchCard({ item, linkQuery }: { item: MatchItem; linkQuery: string }) {
+export function MatchCard({
+  item,
+  linkQuery,
+  difference,
+}: {
+  item: MatchItem;
+  linkQuery: string;
+  /** How it differs from the paint on the page: "slightly lighter". */
+  difference?: string;
+}) {
   const { enabled, statusOf } = useCollection();
   const clear = !enabled
     ? ""
@@ -50,7 +59,10 @@ export function MatchCard({ item, linkQuery }: { item: MatchItem; linkQuery: str
           <span className="block truncate text-xs text-muted-foreground">
             {item.brand} · {item.range}
           </span>
-          <MatchBadge distance={item.distance} />
+          <span className="flex min-w-0 items-baseline gap-1 text-xs text-muted-foreground">
+            <MatchBadge distance={item.distance} />
+            {difference ? <span className="truncate">· {difference}</span> : null}
+          </span>
         </span>
       </Link>
       <div className="col-start-1 row-start-1 self-start justify-self-end p-1.5">

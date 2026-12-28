@@ -11,6 +11,7 @@ import {
 import { BROWSE_INDEX_URL } from "@/lib/paints/browse-index";
 import { formerBrand } from "@/lib/paints/brand-aliases";
 import { brandPath, rangePath } from "@/lib/paints/brand-pages";
+import { closestElsewhere, shadeAndHighlight } from "@/lib/paints/paint-notes";
 import { facetLabel } from "@/lib/paints/facet-availability";
 import { PAINT_TYPES, rangesOf, VALUE_LABELS, type Paint, type PaintWithLab } from "@/lib/paints/types";
 import { CopyHex } from "@/components/copy-hex";
@@ -101,6 +102,15 @@ export default async function PaintDetailPage({
     ...(paint.discontinued ? [["Status", "Discontinued"] as [string, string]] : []),
   ];
 
+  const { shade, highlight } = shadeAndHighlight(paint, catalogue);
+  const other = closestElsewhere(paint, catalogue);
+  const picks = [
+    ["Shade with", shade],
+    ["Highlight with", highlight],
+    // Past "Close" it isn't a stand-in for this paint.
+    ["Closest other brand", other && other.distance < 10 ? other.paint : null],
+  ].filter((p): p is [string, PaintWithLab] => p[1] !== null);
+
   // Home → Brands → brand → range → paint. Deliberately not a Product node:
   // these paints aren't sold on Paintdex (no offers/review/aggregateRating), and
   // Google validates `@type: "Product"` as a real product listing regardless of
@@ -161,6 +171,31 @@ export default async function PaintDetailPage({
                 someone is signed in, so the prerendered HTML is unchanged. */}
             <CollectionButtons paintId={paint.id} />
           </div>
+
+          {picks.length > 0 ? (
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {picks.map(([label, p]) => (
+                <li key={label}>
+                  <Link href={`/paints/${p.id}`} className="group flex items-center gap-2.5">
+                    <span
+                      className="h-9 w-9 flex-none rounded-lg ring-1 ring-inset ring-foreground/15"
+                      style={{ backgroundColor: p.hex }}
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0 text-sm">
+                      <span className="block text-xs text-muted-foreground">{label}</span>
+                      <span className="block truncate font-medium group-hover:underline">
+                        {p.name}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {p.brand === paint.brand ? p.range : `${p.brand} · ${p.range}`}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <dl className="flex flex-wrap gap-x-9 gap-y-3 text-sm">
             {facts.map(([k, v]) => (

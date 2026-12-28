@@ -1,5 +1,7 @@
 "use client";
 
+import { hexToLab, type Lab } from "@/lib/color";
+import { describeDifference } from "@/lib/paints/paint-notes";
 import { MatchCard, type MatchItem } from "./match-card";
 
 /**
@@ -12,6 +14,7 @@ export const CARD_GRID = "grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-col
 export function SimilarList({
   items,
   linkQuery,
+  targetLab,
 }: {
   items: MatchItem[];
   /**
@@ -19,12 +22,18 @@ export function SimilarList({
    * by `similarLinkQuery`; `""` when nothing is filtered.
    */
   linkQuery: string;
+  /** The page's paint, which each card says how it differs from. */
+  targetLab: Lab;
 }) {
   return (
     <ul className={CARD_GRID}>
       {items.map((item) => (
         <li key={item.id}>
-          <MatchCard item={item} linkQuery={linkQuery} />
+          <MatchCard
+            item={item}
+            linkQuery={linkQuery}
+            difference={describeDifference(targetLab, hexToLab(item.hex))}
+          />
         </li>
       ))}
     </ul>

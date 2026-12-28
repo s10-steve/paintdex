@@ -321,7 +321,7 @@ export function SimilarColours({
                 : "No alternatives match these filters. Try widening them."}
             </div>
           ) : (
-            <SimilarList items={items} linkQuery={linkQuery} />
+            <SimilarList items={items} linkQuery={linkQuery} targetLab={targetLab} />
           )}
         </div>
       </div>
