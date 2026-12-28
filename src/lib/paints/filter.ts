@@ -2,7 +2,7 @@ import { ciede2000 } from "@/lib/color";
 import type { BrowsePaint, PaintWithLab } from "./types";
 import type { MetallicFilter, SortKey } from "./filter-params";
 import { matchesFacets, type FacetSelection } from "./facet-availability";
-import { formerBrand } from "./brand-aliases";
+import { brandSearchNames, formerBrand } from "./brand-aliases";
 
 /** What `filterPaints` narrows by. Browse's URL state fits it as it stands. */
 export interface PaintFilters {
@@ -103,7 +103,7 @@ export function filterPaints(
     if (tokens.length) {
       // The former brand is searchable too — people still type "citadel".
       const hay =
-        `${p.name} ${p.brand} ${formerBrand(p) ?? ""} ${p.range} ${p.code ?? ""}`.toLowerCase();
+        `${p.name} ${p.brand} ${formerBrand(p) ?? ""} ${brandSearchNames(p.brand)} ${p.range} ${p.code ?? ""}`.toLowerCase();
       // indexOf per token, not a regex per paint — this runs over the whole
       // catalogue on every keystroke.
       for (const t of tokens) if (hay.indexOf(t) === -1) return false;

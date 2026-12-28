@@ -14,6 +14,7 @@ file is a JSON array of paint records for one brand:
 - `liquitex.json` — Liquitex
 - `mig.json` — AMMO by Mig Jimenez (incl. ATOM)
 - `p3.json` — Privateer Press Formula P3
+- `pro-acryl.json` — Pro Acryl, by Monument Hobbies
 - `scale-75.json` — Scale 75
 - `tamiya.json` — Tamiya
 
@@ -137,6 +138,25 @@ things to know before correcting one:
 Names follow AMMO's shop without the FS numbers. "Phtalo", "Fucsia" and
 "Schwartzgrün" are spelled correctly here so a search finds them. Upstream has
 no ATOM paints, so a re-import would drop them.
+
+The 219 Pro Acryl hexes are sampled from Monument Hobbies' own Swatch List PDF
+(December 2026): the median of a ring just inside each swatch's edge, clear of
+the names and the big S, G, M, T, P and W letters. Things to know before
+correcting one:
+
+- The PDF's colours are CMYK, so they depend on the converter. These come from
+  PDFium, which shows what Chrome does. Poppler gives slightly different ones.
+- 1-Step swatches fade from light to dark, so each hex is about halfway between.
+- Basing Textures are photos, so theirs is an average.
+- The chart prints some paints in exactly the same colour: the three titanium
+  whites, Coal Black and Carbon Black, Transparent Black and the Black primer,
+  and three primers with the paint they're named after (Black Brown, Dark Camo
+  Green, Dark Neutral Grey).
+
+Codes are the ones on the chart; shops put "MPA-" and similar in front.
+"Pthalo" is spelled correctly here so a search finds it, and "Dark Sea Ben" is
+the paint's real name. The chart's eight Weathering Pigments are left out: they
+are dry powders, not paints. Upstream's data isn't imported for this brand.
 
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.

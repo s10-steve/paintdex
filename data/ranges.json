@@ -471,6 +471,93 @@
         "defaultType": "wash"
       }
     },
+    "Pro Acryl": {
+      "Standard Colors": {
+        "slug": "standard",
+        "line": "standard",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque"
+      },
+      "Metallics": {
+        "slug": "metallics",
+        "line": "metallics",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "metallic": true
+      },
+      "Transparents": {
+        "slug": "transparents",
+        "line": "transparents",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "glaze",
+        "note": "Hue shifters and glazes that behave much like inks"
+      },
+      "Signature Series": {
+        "slug": "signature-series",
+        "line": "signature-series",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Artist colours; two are metallic, and some dry satin"
+      },
+      "AMP Colors": {
+        "slug": "amp-colors",
+        "line": "amp-colors",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Four of them are washes, and Steel is metallic"
+      },
+      "Fluorescents": {
+        "slug": "fluorescents",
+        "line": "fluorescents",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Slightly transparent, like most fluorescents"
+      },
+      "Expert Artist Acrylics": {
+        "slug": "expert-artist-acrylics",
+        "line": "expert-artist-acrylics",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Thicker paint, sold in 30ml tubes"
+      },
+      "1-Step": {
+        "slug": "1-step",
+        "line": "1-step",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "contrast"
+      },
+      "Primers": {
+        "slug": "primers",
+        "line": "primers",
+        "format": "airbrush",
+        "binder": "acrylic",
+        "defaultType": "primer",
+        "note": "Pro Acryl PRIME, sold as airbrush primers"
+      },
+      "Washes": {
+        "slug": "washes",
+        "line": "washes",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "wash"
+      },
+      "Basing Textures": {
+        "slug": "basing-textures",
+        "line": "basing-textures",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "technical",
+        "note": "Texture pastes; the colours are an average of the chart photos"
+      }
+    },
     "Scale 75": {
       "Artist Range": {
         "slug": "artist-range",

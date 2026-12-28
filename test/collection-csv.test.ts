@@ -88,6 +88,14 @@ describe("the template", () => {
 });
 
 describe("matching", () => {
+  it("knows Pro Acryl by its maker's name", () => {
+    const catalogue = [bp("jade", "Jade", "Pro Acryl", "Standard Colors", { code: "021" })];
+    for (const brand of ["Monument Hobbies", "Monument", "ProAcryl", "Pro Acryl"]) {
+      const { rows } = readPaintList(`Name,Brand\nJade,${brand}`, catalogue);
+      expect(matchPaintList(rows, catalogue).map(show)).toEqual(["jade"]);
+    }
+  });
+
   it("sees past case, accents, punctuation, American spelling and nicknames", () => {
     expect(ids("Name,Brand\nNULN-OIL,games workshop\nhellgrun,AK\nDark Blue Gray,vallejo")).toEqual([
       "nuln", "ak-green", "mc-grey",

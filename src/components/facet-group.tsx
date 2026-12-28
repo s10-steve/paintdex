@@ -45,10 +45,13 @@ export function FacetGroup({
         </span>
         <ChevronIcon className={`h-3.5 w-3.5 text-muted-foreground ${open ? "" : "-rotate-90"}`} />
       </button>
+      {/* 22rem is 13½ rows: every brand shows without scrolling, and a longer list
+          is cut mid-row, so it's clear there's more. At 18rem the twelfth brand,
+          Warhammer, was hidden exactly at a row's edge. */}
       {open ? (
         <ul
           className={`mt-2 ${
-            dots ? "grid grid-cols-2" : options.length > 8 ? "max-h-72 overflow-y-auto pr-1" : ""
+            dots ? "grid grid-cols-2" : options.length > 8 ? "max-h-[22rem] overflow-y-auto pr-1" : ""
           }`}
         >
           {options.map((o) => (
