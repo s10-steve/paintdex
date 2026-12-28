@@ -29,6 +29,14 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-dom"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint (via eslint-config-next) only accepts TypeScript below
+      # 6.1, and refuses to lint on 7. Drop this once its peer range allows 7.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # Vitest 5.1.2 can't read this release's Blobs, which fails six use-poster
+      # tests. Later jsdom releases are still offered.
+      - dependency-name: "jsdom"
+        versions: ["31.3.0"]
 
   # Actions used by .github/workflows/ci.yml (actions/checkout, setup-node).
   - package-ecosystem: github-actions

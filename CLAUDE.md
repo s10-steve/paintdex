@@ -57,7 +57,7 @@ build → `npm audit --audit-level=high` on every PR. Run these before pushing.
 
 ### Dependencies
 
-Five things here have each cost a red CI run or a week of stalled PRs.
+Six things here have each cost a red CI run or a week of stalled PRs.
 
 - **Never regenerate the lock file with `npm install --package-lock-only`.** It
   resolves against the current machine's platform and drops the bundled wasm
@@ -76,10 +76,15 @@ Five things here have each cost a red CI run or a week of stalled PRs.
 - **`jsdom` is pinned exactly (no caret), deliberately.** 30.1.0 broke
   `URL.createObjectURL`: a `File` from the jsdom environment's own global, handed
   to jsdom's own `createObjectURL`, threw `Cannot read properties of undefined
-  (reading '_buffer')`, failing six `use-poster` tests. 30.1.2 and
-  31.0.1 pass them, and the pin is now 31.0.1 — but keep it exact: a caret is what let a clean resolve
-  pick up the broken release, and the `use-poster` suite is what to watch when
-  Dependabot offers the next one.
+  (reading '_buffer')`, failing six `use-poster` tests. 31.3.0 fails the same six
+  another way ("Vitest cannot read the bytes of a jsdom Blob", a Vitest bug as of
+  5.1.2), so the pin is 31.2.0 and `dependabot.yml` ignores 31.3.0. Keep it exact:
+  a caret is what let a clean resolve pick up the broken release, and the
+  `use-poster` suite is what to watch when Dependabot offers the next one.
+- **TypeScript stays on 6.0.x until typescript-eslint supports 7.** Its peer range
+  is `<6.1.0`, and on 7 `npm run lint` stops at "typescript-eslint does not support
+  TS 7.0". `dependabot.yml` ignores 6.1 and up; check with
+  `npm view typescript-eslint peerDependencies`, and drop the ignore once it allows 7.
 - **`eslint.config.mjs` names the React version instead of letting the plugin
   detect it.** ESLint 10 removed the rule-context API that `eslint-plugin-react`'s
   version sniffer calls, so `detect` — what `eslint-config-next` leaves in place —
