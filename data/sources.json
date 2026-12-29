@@ -112,7 +112,8 @@
       "checked": "2026-12-29",
       "ranges": {
         "Mecha Color": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Magenta (69.010) is purple-pink on this chart but red on Vallejo's product page, so it keeps the red"
         }
       }
     },
@@ -127,7 +128,7 @@
       "ranges": {
         "Metal Color": {
           "status": "validated",
-          "note": "Colours not compared"
+          "note": "Copper and Gold use the edge of the gradient swatch; the greys still average it, so they are lighter than the edge"
         }
       }
     },
@@ -160,7 +161,7 @@
         },
         "Liquid Gold": {
           "status": "validated",
-          "note": "The colours in Paintdex are far too pale"
+          "note": "Colours are the edge of each gradient swatch, not its highlight"
         }
       }
     },
