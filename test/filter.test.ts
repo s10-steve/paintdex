@@ -24,6 +24,12 @@ describe("filterPaints", () => {
     expect(filterPaints(paints, { includeDiscontinued: true }).length).toBe(5);
   });
 
+  it("finds a renumbered paint by either code", () => {
+    const moved = make({ id: "ak-x", name: "X", brand: "AK Interactive", range: "Real Colors", type: "opaque", hex: "#335533", discontinued: false, code: "RC804", oldCode: "RC001" });
+    expect(filterPaints([moved], { search: "rc001" })).toHaveLength(1);
+    expect(filterPaints([moved], { search: "rc804" })).toHaveLength(1);
+  });
+
   it("filters by brand (OR within facet)", () => {
     const r = filterPaints(paints, { brands: ["Vallejo"] });
     expect(r.map((p) => p.id)).toEqual(["vallejo-black"]);

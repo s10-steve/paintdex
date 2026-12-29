@@ -282,8 +282,9 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
       index.ranges.add(squash(range));
     }
     push(index.byName, key, paint);
-    if (paint.code) {
-      const code = squashCode(paint.code);
+    for (const printed of [paint.code, paint.oldCode]) {
+      if (!printed) continue;
+      const code = squashCode(printed);
       push(index.byCode, code, paint);
       const digits = code.replace(/^[a-z]+/, "");
       // Four digits or more: "Dark Green 2" isn't Tamiya's TS-2.

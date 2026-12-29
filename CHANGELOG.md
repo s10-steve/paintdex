@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-29
+
+### Added
+
+- **32 AK Interactive paints that were missing**, checked against AK's 2026
+  catalogue: the 24 car and motorbike colours in the new Real Colors Civil range,
+  the Real Colors Aotake, and seven from 3rd Gen: Purple, Cork, Metallic Green and
+  the Blood, Viscera, Chipping and Frost effects. The metallic, pearl and effects
+  colours are approximate, since a flat colour can't show the finish.
+- **AK's new Real Colors codes.** AK renumbered the range when it moved to 18 ml
+  bottles, so Flat Black went from RC001 to RC804. 155 paints now show the new
+  code. The old one still works in search, in list imports and in saved schemes,
+  and each paint's page shows both.
+
+### Changed
+
+- **488 AK paints are now marked discontinued.** These are the older AFV, Air,
+  Figures, General and Naval paints that 3rd Gen replaced, and 96 Real Colors that
+  aren't in the new numbering. AK doesn't publish a list of retired paints, so this
+  is based on their absence from its catalogue. They're hidden from browsing unless
+  you ask for discontinued paints, and stay in your lists and schemes.
+
+### Fixed
+
+- **28 Real Colors have AK's current colours.** They were clearly different from the
+  swatches in AK's catalogue and shop, such as British Desert Pink, which was bright
+  orange. If you match colours against these, the results will change.
+- **More than 400 AK paint names tidied up.** "Raf Dark Earth" is now "RAF Dark
+  Earth", "Ral 7009" is "RAL 7009", and the bottle size is gone from the end of the
+  Real Colors names. In an older saved scheme, a paint whose name lost its bottle
+  size may lose its owned and wishlist buttons until you add it again.
+
 ## [0.30.1] - 2026-12-29
 
 ### Fixed

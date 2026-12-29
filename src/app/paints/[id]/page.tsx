@@ -146,7 +146,8 @@ export default async function PaintDetailPage({
                 <Link href={brandPath(paint.brand)} className={MAKER_LINK}>
                   {paint.brand}
                 </Link>
-                {paint.code ? ` ${paint.code}` : ""} ·{" "}
+                {paint.code ? ` ${paint.code}` : ""}
+                {paint.oldCode ? ` (was ${paint.oldCode})` : ""} ·{" "}
                 {rangesOf(paint).map((range, i) => (
                   <Fragment key={range}>
                     {i > 0 ? ", " : ""}

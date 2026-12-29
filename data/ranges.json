@@ -6,7 +6,8 @@
         "line": "2nd-gen",
         "format": "brush",
         "binder": "acrylic",
-        "defaultType": "opaque"
+        "defaultType": "opaque",
+        "note": "Replaced by AFV (3rd Gen); all discontinued but AK751, which AK still sells in a weathering set"
       },
       "AFV (3rd Gen)": {
         "slug": "afv-3rd-gen",
@@ -21,7 +22,8 @@
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque",
-        "note": "Aircraft colours, not airbrush paints"
+        "note": "Aircraft colours, not airbrush paints",
+        "discontinued": true
       },
       "Air (3rd Gen)": {
         "slug": "air-3rd-gen",
@@ -54,12 +56,20 @@
         "binder": "enamel",
         "defaultType": "wash"
       },
+      "Effects (3rd Gen)": {
+        "slug": "effects-3rd-gen",
+        "line": "3rd-gen",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "technical"
+      },
       "Figures": {
         "slug": "figures",
         "line": "2nd-gen",
         "format": "brush",
         "binder": "acrylic",
-        "defaultType": "opaque"
+        "defaultType": "opaque",
+        "discontinued": true
       },
       "Figures (3rd Gen)": {
         "slug": "figures-3rd-gen",
@@ -73,7 +83,8 @@
         "line": "2nd-gen",
         "format": "brush",
         "binder": "acrylic",
-        "defaultType": "opaque"
+        "defaultType": "opaque",
+        "discontinued": true
       },
       "Ink (3rd Gen)": {
         "slug": "ink-3rd-gen",
@@ -102,7 +113,8 @@
         "line": "2nd-gen",
         "format": "brush",
         "binder": "acrylic",
-        "defaultType": "opaque"
+        "defaultType": "opaque",
+        "discontinued": true
       },
       "Pastel (3rd Gen)": {
         "slug": "pastel-3rd-gen",
@@ -133,6 +145,14 @@
         "binder": "lacquer",
         "defaultType": "opaque",
         "note": "Aircraft colours, not airbrush paints"
+      },
+      "Real Colors - Civil": {
+        "slug": "real-colors-civil",
+        "line": "real-colors",
+        "format": "brush",
+        "binder": "lacquer",
+        "defaultType": "opaque",
+        "note": "Car and motorbike colours, added in the 2026 catalogue"
       },
       "Real Colors - Clear": {
         "slug": "real-colors-clear",

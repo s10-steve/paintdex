@@ -30,6 +30,7 @@ file is a JSON array of paint records for one brand:
   "type": "opaque", // what the paint does (see below)
   "hex": "#231F20", // uppercase #RRGGBB
   "code": null, // OPTIONAL manufacturer code, or null
+  "oldCode": "RC001", // OPTIONAL code before the brand renumbered it; search and imports accept it
   "discontinued": false,
   "metallic": true, // OPTIONAL: metallic finish (absent = false)
 }
@@ -193,6 +194,16 @@ second copy of Viking Grey. 13 paints that were on the charts but not here were
 added, and 62 that had left them were marked discontinued. The old Game Air
 Dwarf Skin (72.741) moved to `Game Air (old formula)`. Upstream still has the old
 values, so a re-import would undo all of this.
+
+AK Interactive was checked against its 2026 catalogue (see `data/sources.json`).
+Real Colors was renumbered there: `code` is the new RC801 to RC980 number and
+`oldCode` the one on 10 ml bottles. Paints with no match in the new numbering,
+and the AFV, Air, Figures, General and Naval ranges that 3rd Gen replaced, are
+marked discontinued. AK751 stays because AK still sells it in a weathering set.
+The 3rd Gen tables in the catalogue print some colours wrongly: AK's shop photos
+agree with ours, so check those before trusting it. "Russet Shadow" (AK11277)
+keeps its newer name, though the catalogue prints the old one. A re-import would
+undo all of this.
 
 Vallejo prints its metallics as gradients with a white highlight. The Liquid Gold
 and Game Color ones had been sampled on that highlight and were nearly white;

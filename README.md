@@ -9,7 +9,7 @@ schemes, sync them across devices, and share them by link.
 
 ## Features
 
-- **Searchable, filterable database** of 5,800+ paints across 12 brands —
+- **Searchable, filterable database** of 5,900+ paints across 12 brands —
   **Warhammer** (formerly Citadel, now including Tone Pro), **Vallejo** (including
   Squidmar Color), **AK Interactive**, **The Army Painter** (including the John Blanche Masterclass
   range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**

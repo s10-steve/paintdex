@@ -74,6 +74,11 @@ export interface PaintRecord {
   hex: string;
   /** Manufacturer product code, when known. */
   code?: string | null;
+  /**
+   * The code this paint was sold under before the brand renumbered it. Old
+   * bottles still carry it, so search, list imports and saved schemes accept it.
+   */
+  oldCode?: string;
   discontinued: boolean;
   /**
    * Whether the paint has a metallic finish. Independent of `type` — brands
