@@ -165,6 +165,21 @@
       }
     },
     {
+      "id": "vallejo-squidmar-color",
+      "brand": "Vallejo",
+      "title": "Squidmar Color launch brochure",
+      "url": "https://www.super-hobby.com/static/public_test/img/squidmar_en.pdf",
+      "version": "September 2026",
+      "sha256": "96fae96ebc1662bbc6d2b77d454649862cf3906310d016e75e3838e62bf0cc13",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Squidmar Color": {
+          "status": "validated",
+          "note": "Vallejo's brochure, hosted by a retailer; the eight auxiliary products aren't included"
+        }
+      }
+    },
+    {
       "id": "warhammer-colour-chart",
       "brand": "Warhammer",
       "title": "Warhammer Colour chart",

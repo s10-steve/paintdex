@@ -10,8 +10,8 @@ schemes, sync them across devices, and share them by link.
 ## Features
 
 - **Searchable, filterable database** of 5,800+ paints across 12 brands —
-  **Warhammer** (formerly Citadel, now including Tone Pro), **Vallejo**, **AK
-  Interactive**, **The Army Painter** (including the John Blanche Masterclass
+  **Warhammer** (formerly Citadel, now including Tone Pro), **Vallejo** (including
+  Squidmar Color), **AK Interactive**, **The Army Painter** (including the John Blanche Masterclass
   range), **Duncan Rhodes**, **Green Stuff World**, **Liquitex**, **Mig**
   (including ATOM), **P3**, **Pro Acryl**, **Scale 75** and **Tamiya**. Filter by brand, product range, what the paint does (opaque, wash, contrast, glaze…), brush/airbrush/spray, binder, colour family and
   metallic finish.

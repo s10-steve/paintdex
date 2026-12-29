@@ -179,6 +179,14 @@ Codes are the ones on the chart; shops put "MPA-" and similar in front.
 the paint's real name. The chart's eight Weathering Pigments are left out: they
 are dry powders, not paints. Upstream's data isn't imported for this brand.
 
+The 72 Vallejo Squidmar Color hexes are sampled from the colour chart in
+Vallejo's launch brochure (September 2026), read with PDFium. The swatches are
+flat, except the seven metallics: those have a highlight down the middle, so
+theirs is the median over the whole swatch. The copy we used is on a retailer's
+site, because Vallejo's own chart (CC346) wasn't reachable. The eight auxiliary
+products on the chart (mediums, thinner, varnishes, liquid mask) are left out:
+they have no colour. Upstream has no Squidmar Color paints, so a re-import would drop them.
+
 Vallejo's codes, names and ink types were corrected against its own charts (see
 `data/sources.json`): 53 missing codes, eight names, 12 Game Color inks and a
 second copy of Viking Grey. Upstream still has the old values, so a re-import

@@ -800,6 +800,14 @@
         "binder": "acrylic",
         "defaultType": "opaque"
       },
+      "Squidmar Color": {
+        "slug": "squidmar-color",
+        "line": "squidmar-color",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "opaque",
+        "note": "Released October 2026, 74.201 to 74.272; the last 12 are inks"
+      },
       "Surface Primer": {
         "slug": "surface-primer",
         "line": "surface-primer",

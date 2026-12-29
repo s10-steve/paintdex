@@ -102,6 +102,14 @@ describe("filterPaints", () => {
     ]);
   });
 
+  it("ignores accents, in the name and in the query", () => {
+    const mork = { ...paints[0], id: "vallejo-mork-blue", name: "Mörk Blue" };
+    const other = { ...paints[0], id: "other", name: "Other" };
+    for (const search of ["mork", "Mörk", "mo\u0308rk"]) {
+      expect(filterPaints([mork, other], { search }).map((p) => p.id)).toEqual([mork.id]);
+    }
+  });
+
   it("filters by colour family", () => {
     const reds = filterPaints(paints, { families: ["red"], includeDiscontinued: true });
     expect(reds.every((p) => p.family === "red")).toBe(true);

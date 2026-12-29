@@ -41,6 +41,10 @@ function toFacetSelection(filters: PaintFilters): FacetSelection {
   };
 }
 
+/** Lowercase without accents, so "mork" finds "Mörk Blue" and "mörk" does too. */
+const fold = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 /**
  * Split a search box's contents into lowercased words. Every token has to match
  * for a paint to qualify, which is what lets a half-remembered product name find
@@ -48,7 +52,7 @@ function toFacetSelection(filters: PaintFilters): FacetSelection {
  * Brown", where a single contiguous substring test would not.
  */
 function searchTokens(search?: string): string[] {
-  const q = search?.trim().toLowerCase();
+  const q = fold(search?.trim() ?? "");
   if (!q) return [];
   return q.split(/\s+/);
 }
@@ -59,7 +63,7 @@ function searchTokens(search?: string): string[] {
  * order rather than the numbers.
  */
 function scoreMatch(paint: BrowsePaint, tokens: string[], query: string): number {
-  const name = paint.name.toLowerCase();
+  const name = fold(paint.name);
   let score = 0;
 
   // The whole query typed out as it appears in the name is the strongest signal,
@@ -90,7 +94,7 @@ export function filterPaints(
   filters: PaintFilters,
   sort: SortKey = "name",
 ): BrowsePaint[] {
-  const query = filters.search?.trim().toLowerCase() ?? "";
+  const query = fold(filters.search?.trim() ?? "");
   const tokens = searchTokens(filters.search);
   // The facet half of the test is `matchesFacets`, shared with the availability
   // pass and the alternatives panel — see its doc comment for why there is
@@ -102,8 +106,9 @@ export function filterPaints(
     if (!matchesFacets(p, selection)) return false;
     if (tokens.length) {
       // The former brand is searchable too — people still type "citadel".
-      const hay =
-        `${p.name} ${p.brand} ${formerBrand(p) ?? ""} ${brandSearchNames(p.brand)} ${rangesOf(p).join(" ")} ${p.code ?? ""}`.toLowerCase();
+      const hay = fold(
+        `${p.name} ${p.brand} ${formerBrand(p) ?? ""} ${brandSearchNames(p.brand)} ${rangesOf(p).join(" ")} ${p.code ?? ""}`,
+      );
       // indexOf per token, not a regex per paint — this runs over the whole
       // catalogue on every keystroke.
       for (const t of tokens) if (hay.indexOf(t) === -1) return false;
