@@ -112,7 +112,8 @@
       "checked": "2026-12-29",
       "ranges": {
         "Mecha Color": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Magenta (69.010) is purple-pink on this chart but red on Vallejo's product page, so it keeps the red"
         }
       }
     },

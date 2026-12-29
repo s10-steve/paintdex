@@ -189,8 +189,10 @@ values, so a re-import would undo all of this.
 Vallejo prints its metallics as gradients with a white highlight. The Liquid Gold
 and Game Color ones had been sampled on that highlight and were nearly white;
 they now use the edge of the swatch, which is what Model Air's already matched.
-Mecha Color's Magenta and Metallic Blue and Model Air's Underside Blue "Faded"
-were a different colour from the chart and were resampled too. Smaller
+Mecha Color's Metallic Blue and Model Air's Underside Blue "Faded" were a
+different colour from the chart and were resampled too. Mecha Color's Magenta
+(69.010) was left red: the 2021 chart prints it purple-pink, but Vallejo's own
+product page shows red and shops show both. Smaller
 differences were left, because the charts don't agree with each other that
 closely. Metal Color's hexes average the whole gradient: Copper and Gold had lost
 their colour that way and use the edge now, while the greys were left as they are.

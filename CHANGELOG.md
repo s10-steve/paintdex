@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   sense. A flat colour still can't show the shine.
 - **Metal Color's Copper and Gold look like copper and gold.** They were close to
   grey, for much the same reason.
-- **Three other Vallejo colours corrected:** Mecha Color's Magenta, which we
-  showed as red, its Metallic Blue, and Model Air's Underside Blue "Faded".
+- **Two other Vallejo colours corrected:** Mecha Color's Metallic Blue and Model
+  Air's Underside Blue "Faded".
 - **Eight Vallejo paints are now marked as metallic**, including Tinny Tin and
   Model Air's Signal Red (Metallic), so the metallic filter finds them.
 
