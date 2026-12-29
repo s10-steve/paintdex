@@ -23,6 +23,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Paint search ignores accents.** Typing "mork blue" finds Mörk Blue, and
   "dunkelgrun" finds Dunkelgrün.
 
+## [0.29.0] - 2026-12-29
+
+### Added
+
+- **13 Vallejo paints we were missing.** Model Color gains Faded Red, Light Pink,
+  Light Blue Green, Light Emerald, Pacific Green, Bright Green, Old Wood and
+  Desert Tan. Game Air gains Dark Green and Neutral Grey, Game Color gains its
+  Black Ink, and Surface Primer gains Sun Yellow and Chainmail Silver.
+
+### Changed
+
+- **62 Vallejo paints are now marked as discontinued.** They've gone from
+  Vallejo's current charts: the old Model Color glazes, fluorescents and most of
+  the transparents, Game Color's Heavy colours and old effects, and about twenty
+  ordinary colours such as Dwarf Skin and Ultramarine. They no longer turn up in
+  browsing or colour matches unless you include discontinued paints. Any you own
+  stay in *My paints*, and saved schemes keep them.
+- **Game Air's old Dwarf Skin has moved to Game Air (old formula)**, with its
+  code, 72.741.
+
 ## [0.28.2] - 2026-12-29
 
 ### Fixed

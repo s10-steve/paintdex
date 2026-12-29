@@ -69,8 +69,8 @@
       "checked": "2026-12-29",
       "ranges": {
         "Game Air": {
-          "status": "partial",
-          "note": "Dark Green (76.028) and Neutral Grey (76.050) to add; Dwarf Skin isn't on the chart"
+          "status": "validated",
+          "note": "Dark Green and Neutral Grey use their Game Color hexes, like the rest of the range"
         }
       }
     },
@@ -84,15 +84,15 @@
       "checked": "2026-12-29",
       "ranges": {
         "Game Color": {
-          "status": "partial",
-          "note": "Black ink (72.094) to add, and older paints that aren't on the chart"
+          "status": "validated",
+          "note": "Older paints that aren't on the chart are marked discontinued; 72.094 is called Black on the chart"
         },
         "Game Color Special FX": {
           "status": "validated"
         },
         "Game Color Wash": {
-          "status": "partial",
-          "note": "73.202, 73.205, 73.300 and 73.301 aren't on the chart"
+          "status": "validated",
+          "note": "73.202 and 73.205 are discontinued; 73.300 and 73.301 are the 200 ml bottles of Sepia and Black, still sold"
         },
         "Xpress Color": {
           "status": "validated"
@@ -155,8 +155,8 @@
       "checked": "2026-12-29",
       "ranges": {
         "Model Color": {
-          "status": "partial",
-          "note": "Eight paints to add; 26 of ours aren't on the chart"
+          "status": "validated",
+          "note": "26 paints that aren't on the chart are marked discontinued"
         },
         "Liquid Gold": {
           "status": "validated",
