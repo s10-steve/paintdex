@@ -96,6 +96,27 @@ and kept their `citadel-*` ids; paints launched since (Tone Pro) get
 `warhammer-*` ones. The `<brand-slug>-<name-slug>` rule is for minting new ids,
 not for checking old ones.
 
+## Sources (`data/sources.json`)
+
+Which official chart each range has been checked against. A range that isn't
+listed has no source yet: its data came from the community import below.
+
+- `url`, `version` and `sha256` identify the exact file. If the brand's file no
+  longer has that fingerprint, the chart has changed and needs checking again.
+  A `null` is something we don't have, such as a public link.
+- `checked` is the day the paints were compared with it.
+- `ranges` lists what the chart covers. **`validated`** means the paint list,
+  codes and names agree with the chart, allowing for its abbreviations.
+  **`partial`** means something is still open, and its `note` says what.
+
+Neither status says anything about colours. A printed chart is only
+approximate, and Vallejo's own Game Color and Game Air charts print the same
+paints in visibly different shades, so change a hex only when it's clearly
+wrong.
+
+**Don't commit the charts themselves.** They're the brands' copyright and this
+repo is public.
+
 ## How to fix or add a paint
 
 1. Edit the relevant JSON file (or add a new object to the array). A paint in

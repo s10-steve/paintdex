@@ -12,15 +12,79 @@
  * what made owning Game Color indistinguishable from owning Game Air), and a
  * discontinued line's paints say so.
  *
+ * `data/sources.json` records which official chart each range was checked
+ * against; every brand and range it names has to exist.
+ *
  * Run: npm run validate:data
  * Exits non-zero on any problem, so it can gate CI and PRs.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { z } from "zod";
 import { RANGES, rangeInfo } from "../src/lib/paints/ranges";
 import { paintsFileSchema } from "../src/lib/paints/schema";
 
 const DATA_DIR = join(process.cwd(), "data", "paints");
+const SOURCES_FILE = join(process.cwd(), "data", "sources.json");
+
+const sourcesFileSchema = z.strictObject({
+  sources: z.array(
+    z.strictObject({
+      id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+      brand: z.string(),
+      title: z.string().min(1),
+      url: z.url({ protocol: /^https$/ }).nullable(),
+      version: z.string().nullable(),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
+      checked: z.iso.date().nullable(),
+      ranges: z.record(
+        z.string(),
+        z.discriminatedUnion("status", [
+          z.strictObject({ status: z.literal("validated"), note: z.string().min(1).optional() }),
+          // What's still open has to be written down, or nobody can finish it.
+          z.strictObject({ status: z.literal("partial"), note: z.string().min(1) }),
+        ]),
+      ),
+    }),
+  ),
+});
+
+/** Checks `data/sources.json` and says how many ranges have a source. */
+function validateSources(errors: string[]): string {
+  let json: unknown;
+  try {
+    json = JSON.parse(readFileSync(SOURCES_FILE, "utf8"));
+  } catch (e) {
+    errors.push(`data/sources.json: ${(e as Error).message}`);
+    return "";
+  }
+  const parsed = sourcesFileSchema.safeParse(json);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`data/sources.json: ${issue.path.join(".")} — ${issue.message}`);
+    }
+    return "";
+  }
+  const ids = new Set<string>();
+  const statuses = new Map<string, Set<string>>();
+  for (const s of parsed.data.sources) {
+    if (ids.has(s.id)) errors.push(`data/sources.json: duplicate id "${s.id}"`);
+    ids.add(s.id);
+    for (const [range, { status }] of Object.entries(s.ranges)) {
+      if (!rangeInfo(s.brand, range)) {
+        errors.push(`data/sources.json: "${s.id}" covers "${s.brand} / ${range}", which has no entry in data/ranges.json`);
+      }
+      if (status === "validated" && !(s.sha256 && s.checked)) {
+        errors.push(`data/sources.json: "${s.id}" calls "${range}" validated without a sha256 and a checked date`);
+      }
+      const key = `${s.brand}|${range}`;
+      statuses.set(key, (statuses.get(key) ?? new Set()).add(status));
+    }
+  }
+  const total = Object.values(RANGES.ranges).reduce((n, r) => n + Object.keys(r).length, 0);
+  const validated = [...statuses.values()].filter((s) => s.has("validated")).length;
+  return `Sources: ${validated} ranges validated, ${statuses.size - validated} partly, ${total - statuses.size} without one.`;
+}
 
 function main() {
   const files = readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
@@ -106,6 +170,8 @@ function main() {
     if (!ids.has(id)) errors.push(`data/ranges.json: exception for "${id}", which isn't a paint`);
   }
 
+  const sourceSummary = validateSources(errors);
+
   if (errors.length) {
     console.error(`\n✗ ${errors.length} problem(s):`);
     for (const e of errors) console.error(`  - ${e}`);
@@ -113,6 +179,7 @@ function main() {
   }
 
   console.log(`\n✓ All good — ${total} paints across ${files.length} files.`);
+  console.log(`  ${sourceSummary}`);
 }
 
 main();

@@ -1,0 +1,187 @@
+{
+  "sources": [
+    {
+      "id": "ammo-atom-guide",
+      "brand": "Mig",
+      "title": "ATOM user guide",
+      "url": "https://www.migjimenez.com/img/cms/PDF/acrylic-colors-conversion-chart.pdf",
+      "version": "October 2024",
+      "sha256": "a6c9f3d675eda98de1745ab3ca0677536ee971e7192aa89f4dd13fcd72f8da10",
+      "checked": "2026-12-25",
+      "ranges": {
+        "ATOM": {
+          "status": "validated",
+          "note": "Names follow AMMO's shop, with three spellings corrected"
+        }
+      }
+    },
+    {
+      "id": "pro-acryl-swatch-list",
+      "brand": "Pro Acryl",
+      "title": "Swatch List",
+      "url": null,
+      "version": "December 2026",
+      "sha256": "13573b9620d15099c799a2f0a3dec583660909ea829dcf2afcc34069279fc2dc",
+      "checked": "2026-12-28",
+      "ranges": {
+        "1-Step": {
+          "status": "validated"
+        },
+        "AMP Colors": {
+          "status": "validated"
+        },
+        "Basing Textures": {
+          "status": "validated"
+        },
+        "Expert Artist Acrylics": {
+          "status": "validated"
+        },
+        "Fluorescents": {
+          "status": "validated"
+        },
+        "Metallics": {
+          "status": "validated"
+        },
+        "Primers": {
+          "status": "validated"
+        },
+        "Signature Series": {
+          "status": "validated"
+        },
+        "Standard Colors": {
+          "status": "validated"
+        },
+        "Transparents": {
+          "status": "validated"
+        },
+        "Washes": {
+          "status": "validated"
+        }
+      }
+    },
+    {
+      "id": "vallejo-game-air",
+      "brand": "Vallejo",
+      "title": "Game Air color chart (CC298 Rev02)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2025/09/CC298-Game_Air.pdf",
+      "version": "September 2025",
+      "sha256": "0531495c07571e73e16ec360649aa85a1a26fb88ad7bfb57de2a261ef5dc46b7",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Game Air": {
+          "status": "partial",
+          "note": "Two paints and 22 codes to add; Dwarf Skin isn't on the chart"
+        }
+      }
+    },
+    {
+      "id": "vallejo-game-color",
+      "brand": "Vallejo",
+      "title": "Game Color and Xpress Color charts (CC266 Rev01)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2024/02/CC266-Game_Color-NewIC.pdf",
+      "version": "February 2024",
+      "sha256": "abc91b1bf56805f99f076ae4874a018bfc9e04a9fe5eef508a931ba505b40422",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Game Color": {
+          "status": "partial",
+          "note": "Black ink and 26 codes to add, inks filed as opaque, and older paints that aren't on the chart"
+        },
+        "Game Color Special FX": {
+          "status": "partial",
+          "note": "Two misspelled names"
+        },
+        "Game Color Wash": {
+          "status": "partial",
+          "note": "Four washes aren't on the chart, and one name is misspelled"
+        },
+        "Xpress Color": {
+          "status": "partial",
+          "note": "72.448 is Xpress Medium on the chart, Medium Xpress here"
+        },
+        "Xpress Color Intense": {
+          "status": "partial",
+          "note": "72.483 Viking Grey is in twice"
+        }
+      }
+    },
+    {
+      "id": "vallejo-mecha-color",
+      "brand": "Vallejo",
+      "title": "Mecha Color chart (CC064 Rev03)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2021/09/CC064-MechaColor-Rev03-baja.pdf",
+      "version": "July 2021",
+      "sha256": "1a6a422b00fced28fa0302ad547edda22c86a529f8e132a46befdbafdad6eabc",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Mecha Color": {
+          "status": "partial",
+          "note": "Three codes to add"
+        }
+      }
+    },
+    {
+      "id": "vallejo-metal-color",
+      "brand": "Vallejo",
+      "title": "Metal Color chart (CC069 Rev04)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2021/09/CC069-Metal_Color-Rev04-baja.pdf",
+      "version": "April 2020",
+      "sha256": "dac1647ff24ab54d94fa938158240931048d579a1650eb0c20412dd0c6ca46a2",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Metal Color": {
+          "status": "validated",
+          "note": "Colours not compared"
+        }
+      }
+    },
+    {
+      "id": "vallejo-model-air",
+      "brand": "Vallejo",
+      "title": "Model Air color chart 2026 (CC340 R00)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2025/12/CC340-R00-Model-Air-2026.pdf",
+      "version": "November 2025",
+      "sha256": "37abee9d9adba03444d0e9fc845bb27ec0775a88c3bfe045c357e7de8b87de48",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Model Air": {
+          "status": "validated"
+        }
+      }
+    },
+    {
+      "id": "vallejo-model-color",
+      "brand": "Vallejo",
+      "title": "Model Color and Liquid Metal charts (CC329 R00)",
+      "url": "https://old.acrylicosvallejo.com/wp-content/uploads/2024/03/CC329-R00-Model-Color-NewIC.pdf",
+      "version": "March 2024",
+      "sha256": "5e226eb3b27c02fdc5e09dabe24da0d6e04e53cf66fe4de29c386351e4269abb",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Model Color": {
+          "status": "partial",
+          "note": "Eight paints and one code to add; 26 of ours aren't on the chart"
+        },
+        "Liquid Gold": {
+          "status": "validated",
+          "note": "The colours in Paintdex are far too pale"
+        }
+      }
+    },
+    {
+      "id": "warhammer-colour-chart",
+      "brand": "Warhammer",
+      "title": "Warhammer Colour chart",
+      "url": "https://images.ctfassets.net/ur4mtvpiojcu/2c4LUxfCxdfRyH9EP4J071/882fe0bd96dca477e43263e90e68a71f/LPB_P-25-WHColourChat.jpg",
+      "version": null,
+      "sha256": null,
+      "checked": null,
+      "ranges": {
+        "Contrast": {
+          "status": "partial",
+          "note": "Colours were sampled from it; names and the paint list haven't been checked"
+        }
+      }
+    }
+  ]
+}
