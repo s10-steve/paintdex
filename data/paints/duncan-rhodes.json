@@ -146,7 +146,7 @@
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "wash",
-    "hex": "#939EA0",
+    "hex": "#495D5C",
     "code": null,
     "discontinued": false
   },
@@ -172,7 +172,7 @@
   },
   {
     "id": "duncan-rhodes-batle-axe-brass",
-    "name": "Batle Axe Brass",
+    "name": "Battle Axe Brass",
     "brand": "Duncan Rhodes",
     "range": "Wave 2",
     "type": "opaque",
@@ -238,7 +238,7 @@
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "wash",
-    "hex": "#B6A8A9",
+    "hex": "#62443C",
     "code": null,
     "discontinued": false
   },
@@ -260,7 +260,8 @@
     "type": "opaque",
     "hex": "#4F955A",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-carcharodon-grey",
@@ -385,7 +386,7 @@
   },
   {
     "id": "duncan-rhodes-death-metal",
-    "name": "Death Metal",
+    "name": "Doom Metal",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "opaque",
@@ -538,7 +539,7 @@
   },
   {
     "id": "duncan-rhodes-elder-robe",
-    "name": "Elder Robe",
+    "name": "Eldar Robe",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "opaque",
@@ -594,7 +595,8 @@
     "type": "opaque",
     "hex": "#7A6089",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-enchantment-blue",
@@ -604,7 +606,8 @@
     "type": "opaque",
     "hex": "#347DAA",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-enchantress-purple",
@@ -684,7 +687,8 @@
     "type": "opaque",
     "hex": "#C36E4A",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-flak-gun-yellow",
@@ -863,7 +867,7 @@
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "wash",
-    "hex": "#E5C0B4",
+    "hex": "#BB6745",
     "code": null,
     "discontinued": false
   },
@@ -880,7 +884,7 @@
   },
   {
     "id": "duncan-rhodes-helion-red-wash",
-    "name": "Helion Red Wash",
+    "name": "Hellion Red Wash",
     "brand": "Duncan Rhodes",
     "range": "Wave 2",
     "type": "wash",
@@ -970,7 +974,7 @@
   },
   {
     "id": "duncan-rhodes-keleton-legion",
-    "name": "Keleton Legion",
+    "name": "Skeleton Legion",
     "brand": "Duncan Rhodes",
     "range": "Wave 1",
     "type": "opaque",
@@ -1050,7 +1054,7 @@
   },
   {
     "id": "duncan-rhodes-matt-varnish",
-    "name": "Matt Varnish",
+    "name": "Satin Varnish",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "varnish",
@@ -1060,7 +1064,7 @@
   },
   {
     "id": "duncan-rhodes-merald-green",
-    "name": "Merald Green",
+    "name": "Emerald Green",
     "brand": "Duncan Rhodes",
     "range": "Wave 1",
     "type": "opaque",
@@ -1086,7 +1090,8 @@
     "type": "opaque",
     "hex": "#7D7F7F",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-necrosis-green-wash",
@@ -1136,7 +1141,8 @@
     "type": "opaque",
     "hex": "#58B9B6",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-orange-flare",
@@ -1247,7 +1253,8 @@
     "type": "opaque",
     "hex": "#787979",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-platinum-crown",
@@ -1257,7 +1264,8 @@
     "type": "opaque",
     "hex": "#CEC2A4",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-purple-glaze",
@@ -1291,7 +1299,7 @@
   },
   {
     "id": "duncan-rhodes-rc-flesh-wash",
-    "name": "RC Flesh Wash",
+    "name": "Orc Flesh Wash",
     "brand": "Duncan Rhodes",
     "range": "Wave 1",
     "type": "wash",
@@ -1331,13 +1339,14 @@
   },
   {
     "id": "duncan-rhodes-ritz-o-tin",
-    "name": "Ritz O'Tin",
+    "name": "Bits O'Tin",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "opaque",
     "hex": "#968273",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-rodent-grey",
@@ -1427,7 +1436,8 @@
     "type": "opaque",
     "hex": "#B04045",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "duncan-rhodes-scorched-earth",
@@ -1461,7 +1471,7 @@
   },
   {
     "id": "duncan-rhodes-septric-green",
-    "name": "Septric Green",
+    "name": "Septic Green",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "opaque",
@@ -1516,7 +1526,7 @@
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "wash",
-    "hex": "#FBFCFB",
+    "hex": "#B5B1A7",
     "code": null,
     "discontinued": false
   },
@@ -1675,7 +1685,7 @@
   },
   {
     "id": "duncan-rhodes-ur-cloak",
-    "name": "Ur Cloak",
+    "name": "Fur Cloak",
     "brand": "Duncan Rhodes",
     "range": "Wave 1",
     "type": "opaque",
@@ -1705,7 +1715,7 @@
   },
   {
     "id": "duncan-rhodes-von-evile-pimple",
-    "name": "Von Evile Pimple",
+    "name": "Von Evile Purple",
     "brand": "Duncan Rhodes",
     "range": "Wave 3",
     "type": "opaque",

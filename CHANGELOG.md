@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.1] - 2026-12-29
+
+### Fixed
+
+- **12 Duncan Rhodes paint names corrected**, checked against the brand's own Two
+  Thin Coats charts. Several had been cut short, so Emerald Green was "Merald
+  Green" and Fur Cloak was "Ur Cloak", and searching for the real name didn't find
+  them. Wave 3's Matt Varnish is now Satin Varnish, which is what was released.
+  In a saved scheme, a renamed paint may lose its owned and wishlist buttons until
+  you add it again.
+- **Four Wave 3 washes show their real colours.** Smoke Grey, Hazard Yellow, Aztec
+  Turquoise and Bone Wash were far too pale, because they'd been read from the
+  white middle of the chart's swatch.
+- **Ten Duncan Rhodes metallics are now marked as metallic**, including Mythril
+  Blade and Scarab Red, so the metallic filter finds them.
+
 ## [0.30.0] - 2026-12-29
 
 ### Added

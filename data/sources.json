@@ -16,6 +16,49 @@
       }
     },
     {
+      "id": "duncan-rhodes-wave-1",
+      "brand": "Duncan Rhodes",
+      "title": "Two Thin Coats paint conversion chart",
+      "url": "https://www.duncanrhodes.com/wp-content/uploads/2023/08/Conversion-Chart-Wave-1_2023_01.pdf",
+      "version": "December 2022",
+      "sha256": "e8f5faf558c86397362948b0ba29ad3a9e44027972fa49967af8f9cb56bfa273",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Wave 1": {
+          "status": "validated"
+        }
+      }
+    },
+    {
+      "id": "duncan-rhodes-wave-2",
+      "brand": "Duncan Rhodes",
+      "title": "Two Thin Coats paint conversion chart, Wave 2",
+      "url": "https://www.duncanrhodes.com/wp-content/uploads/2023/08/Conversion-Chart-Wave-2_2023_01.pdf",
+      "version": "March 2023",
+      "sha256": "2ee6e8cb91336a869c9dc1aae455c37afb39feda25b9cdf0d837a0eb4071614a",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Wave 2": {
+          "status": "validated"
+        }
+      }
+    },
+    {
+      "id": "duncan-rhodes-wave-3",
+      "brand": "Duncan Rhodes",
+      "title": "Two Thin Coats paint comparison chart, Wave 3",
+      "url": "https://www.duncanrhodes.com/wp-content/uploads/2025/10/Wave-3-Colour-Chart_2024.pdf",
+      "version": "October 2024",
+      "sha256": "bcfdbae55e13903e9a9b6a4a8a094055bb258ac1fe3df6c644b1e2e2ac392453",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Wave 3": {
+          "status": "validated",
+          "note": "The chart misspells Enticing Purple as \"Enticing Puple\""
+        }
+      }
+    },
+    {
       "id": "pro-acryl-swatch-list",
       "brand": "Pro Acryl",
       "title": "Swatch List",

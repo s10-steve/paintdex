@@ -208,6 +208,12 @@ their colour that way and use the edge now, while the greys were left as they ar
 73.300 and 73.301 aren't on the Game Color chart either, but they're the 200 ml
 bottles of Sepia and Black Wash and shops still sell them, so they aren't marked.
 
+Duncan Rhodes was checked against the brand's three Two Thin Coats charts: 12
+names corrected (upstream had them cut short or misread, such as "Merald Green"),
+ten metallics marked, and four Wave 3 washes resampled from the edge of their
+swatch, because they'd been read on its white highlight. Upstream still has the
+old values.
+
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
 
