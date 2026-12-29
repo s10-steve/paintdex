@@ -66,7 +66,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#1B3E54",
-    "code": null,
+    "code": "72.120",
     "discontinued": false
   },
   {
@@ -166,7 +166,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#7161A8",
-    "code": null,
+    "code": "76.076",
     "discontinued": false
   },
   {
@@ -192,7 +192,7 @@
   },
   {
     "id": "vallejo-aluminum-metallic",
-    "name": "Aluminum (Metallic)",
+    "name": "Aluminium (Metallic)",
     "brand": "Vallejo",
     "range": "Model Air",
     "type": "opaque",
@@ -298,7 +298,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#324D2C",
-    "code": null,
+    "code": "76.123",
     "discontinued": false
   },
   {
@@ -429,7 +429,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#C85B54",
-    "code": null,
+    "code": "76.107",
     "discontinued": false
   },
   {
@@ -509,7 +509,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#926641",
-    "code": null,
+    "code": "76.071",
     "discontinued": false
   },
   {
@@ -699,7 +699,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#D5D900",
-    "code": null,
+    "code": "72.122",
     "discontinued": false
   },
   {
@@ -739,7 +739,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#000000",
-    "code": null,
+    "code": "72.051",
     "discontinued": false
   },
   {
@@ -749,7 +749,7 @@
     "range": "Mecha Color",
     "type": "opaque",
     "hex": "#010101",
-    "code": null,
+    "code": "70.642",
     "discontinued": false
   },
   {
@@ -857,7 +857,7 @@
     "name": "Black Green",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#3D634A",
     "code": "72.090",
     "discontinued": false
@@ -1039,7 +1039,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#D41C1C",
-    "code": null,
+    "code": "76.010",
     "discontinued": false
   },
   {
@@ -1047,7 +1047,7 @@
     "name": "Blue",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#00528E",
     "code": "72.088",
     "discontinued": false
@@ -1249,7 +1249,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#BEA374",
-    "code": null,
+    "code": "72.034",
     "discontinued": false
   },
   {
@@ -1448,7 +1448,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#B16921",
-    "code": null,
+    "code": "72.036",
     "discontinued": false
   },
   {
@@ -1516,7 +1516,7 @@
     "name": "Brown",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#9A632A",
     "code": "72.092",
     "discontinued": false
@@ -1869,7 +1869,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#8B7732",
-    "code": null,
+    "code": "72.031",
     "discontinued": false
   },
   {
@@ -2211,7 +2211,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#422A26",
-    "code": null,
+    "code": "76.045",
     "discontinued": false
   },
   {
@@ -3202,7 +3202,7 @@
     "name": "Dark Turquoise",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#01708B",
     "code": "72.084",
     "discontinued": false
@@ -3274,7 +3274,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#C3AA4D",
-    "code": null,
+    "code": "72.035",
     "discontinued": false
   },
   {
@@ -3314,7 +3314,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#FFFFFF",
-    "code": null,
+    "code": "76.001",
     "discontinued": false
   },
   {
@@ -3524,7 +3524,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#996732",
-    "code": null,
+    "code": "72.063",
     "discontinued": false
   },
   {
@@ -3716,7 +3716,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#775730",
-    "code": null,
+    "code": "72.062",
     "discontinued": false
   },
   {
@@ -3766,7 +3766,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#4399B2",
-    "code": null,
+    "code": "72.023",
     "discontinued": false
   },
   {
@@ -3816,7 +3816,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#CA8854",
-    "code": null,
+    "code": "76.004",
     "discontinued": false
   },
   {
@@ -4202,7 +4202,7 @@
   },
   {
     "id": "vallejo-flesh-blood",
-    "name": "Flesh Blood",
+    "name": "Fresh Blood",
     "brand": "Vallejo",
     "range": "Game Color Special FX",
     "type": "technical",
@@ -4857,7 +4857,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#83C192",
-    "code": null,
+    "code": "76.121",
     "discontinued": false
   },
   {
@@ -4965,7 +4965,7 @@
   },
   {
     "id": "vallejo-glossy-black",
-    "name": "Glossy Black",
+    "name": "Gloss Black",
     "brand": "Vallejo",
     "range": "Model Color",
     "type": "opaque",
@@ -5127,7 +5127,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#D67419",
-    "code": null,
+    "code": "76.007",
     "discontinued": false
   },
   {
@@ -5295,7 +5295,7 @@
     "name": "Green",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#007133",
     "code": "72.089",
     "discontinued": false
@@ -5363,7 +5363,7 @@
   },
   {
     "id": "vallejo-green-grey",
-    "name": "Green Grey",
+    "name": "Light Green Grey",
     "brand": "Vallejo",
     "range": "Model Color",
     "type": "opaque",
@@ -5433,7 +5433,7 @@
   },
   {
     "id": "vallejo-green-rush",
-    "name": "Green Rush",
+    "name": "Green Rust",
     "brand": "Vallejo",
     "range": "Game Color Special FX",
     "type": "technical",
@@ -5658,7 +5658,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#864326",
-    "code": null,
+    "code": "72.115",
     "discontinued": false
   },
   {
@@ -6297,7 +6297,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#262A47",
-    "code": null,
+    "code": "76.020",
     "discontinued": false
   },
   {
@@ -6517,7 +6517,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#007155",
-    "code": null,
+    "code": "72.026",
     "discontinued": false
   },
   {
@@ -6718,7 +6718,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#8D5E2A",
-    "code": null,
+    "code": "72.040",
     "discontinued": false
   },
   {
@@ -7329,7 +7329,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#B78BBC",
-    "code": null,
+    "code": "72.114",
     "discontinued": false
   },
   {
@@ -7387,7 +7387,7 @@
     "name": "Magenta",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#A62355",
     "code": "72.083",
     "discontinued": false
@@ -7429,7 +7429,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#0069AA",
-    "code": null,
+    "code": "72.021",
     "discontinued": false
   },
   {
@@ -7735,7 +7735,7 @@
   },
   {
     "id": "vallejo-medium-xpress",
-    "name": "Medium Xpress",
+    "name": "Xpress Medium",
     "brand": "Vallejo",
     "range": "Xpress Color",
     "type": "contrast",
@@ -7900,7 +7900,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#2D1E33",
-    "code": null,
+    "code": "72.116",
     "discontinued": false
   },
   {
@@ -8000,7 +8000,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#EEB800",
-    "code": null,
+    "code": "72.005",
     "discontinued": false
   },
   {
@@ -8351,7 +8351,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#202430",
-    "code": null,
+    "code": "76.019",
     "discontinued": false
   },
   {
@@ -8371,7 +8371,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#551C22",
-    "code": null,
+    "code": "72.111",
     "discontinued": false
   },
   {
@@ -8766,7 +8766,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#EB5B1E",
-    "code": null,
+    "code": "72.008",
     "discontinued": false
   },
   {
@@ -8957,7 +8957,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#CBA37F",
-    "code": null,
+    "code": "72.003",
     "discontinued": false
   },
   {
@@ -9087,7 +9087,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#A35C1E",
-    "code": null,
+    "code": "72.042",
     "discontinued": false
   },
   {
@@ -9488,7 +9488,7 @@
     "name": "Red",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#CD1316",
     "code": "72.086",
     "discontinued": false
@@ -9672,7 +9672,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#E58A6B",
-    "code": null,
+    "code": "76.100",
     "discontinued": false
   },
   {
@@ -9722,7 +9722,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#302337",
-    "code": null,
+    "code": "72.016",
     "discontinued": false
   },
   {
@@ -10202,7 +10202,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#761E1D",
-    "code": null,
+    "code": "76.012",
     "discontinued": false
   },
   {
@@ -10242,7 +10242,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#4F8436",
-    "code": null,
+    "code": "76.032",
     "discontinued": false
   },
   {
@@ -10272,7 +10272,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#1F4D43",
-    "code": null,
+    "code": "72.027",
     "discontinued": false
   },
   {
@@ -10341,7 +10341,7 @@
     "name": "Sepia",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#563D27",
     "code": "72.091",
     "discontinued": false
@@ -10550,7 +10550,7 @@
     "name": "Skin",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#5C2D27",
     "code": "72.093",
     "discontinued": false
@@ -10712,7 +10712,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#535D69",
-    "code": null,
+    "code": "76.048",
     "discontinued": false
   },
   {
@@ -10822,7 +10822,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#C778A5",
-    "code": null,
+    "code": "76.013",
     "discontinued": false
   },
   {
@@ -10977,7 +10977,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#9C9384",
-    "code": null,
+    "code": "76.049",
     "discontinued": false
   },
   {
@@ -11047,7 +11047,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#F6A300",
-    "code": null,
+    "code": "76.006",
     "discontinued": false
   },
   {
@@ -11077,7 +11077,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#73C9EC",
-    "code": null,
+    "code": "76.118",
     "discontinued": false
   },
   {
@@ -11307,7 +11307,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#E8D457",
-    "code": null,
+    "code": "72.109",
     "discontinued": false
   },
   {
@@ -11467,7 +11467,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#016160",
-    "code": null,
+    "code": "76.024",
     "discontinued": false
   },
   {
@@ -11512,7 +11512,7 @@
   },
   {
     "id": "vallejo-uk-bsc-64-portland-stone",
-    "name": "Uk BSC 64 Portland Stone",
+    "name": "UK BSC 64 Portland Stone",
     "brand": "Vallejo",
     "range": "Model Air",
     "type": "opaque",
@@ -11577,7 +11577,7 @@
     "range": "Game Color",
     "type": "opaque",
     "hex": "#383967",
-    "code": null,
+    "code": "72.022",
     "discontinued": false
   },
   {
@@ -12066,16 +12066,6 @@
     "brand": "Vallejo",
     "range": "Xpress Color Intense",
     "type": "contrast",
-    "hex": "#45515D",
-    "code": "72.483",
-    "discontinued": false
-  },
-  {
-    "id": "vallejo-viking-grey-xpress-color-intense",
-    "name": "Viking Grey",
-    "brand": "Vallejo",
-    "range": "Xpress Color Intense",
-    "type": "contrast",
     "hex": "#374855",
     "code": "72.483",
     "discontinued": false
@@ -12105,7 +12095,7 @@
     "name": "Violet",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#6E3D74",
     "code": "72.087",
     "discontinued": false
@@ -12142,9 +12132,9 @@
   },
   {
     "id": "vallejo-violeta-wash",
-    "name": "Violeta Wash",
+    "name": "Violet Wash",
     "brand": "Vallejo",
-    "range": "Game Color",
+    "range": "Game Color Wash",
     "type": "wash",
     "hex": "#886CA7",
     "code": "73.209",
@@ -12295,9 +12285,9 @@
     "name": "White",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#FFFFFF",
-    "code": null,
+    "code": "72.082",
     "discontinued": false
   },
   {
@@ -12317,7 +12307,7 @@
     "range": "Mecha Color",
     "type": "opaque",
     "hex": "#FFFFFF",
-    "code": null,
+    "code": "70.640",
     "discontinued": false
   },
   {
@@ -12327,7 +12317,7 @@
     "range": "Model Color",
     "type": "opaque",
     "hex": "#FFFFFF",
-    "code": null,
+    "code": "70.951",
     "discontinued": false
   },
   {
@@ -12347,7 +12337,7 @@
     "range": "Surface Primer",
     "type": "primer",
     "hex": "#FFFFFF",
-    "code": null,
+    "code": "70.600",
     "discontinued": false
   },
   {
@@ -12499,7 +12489,7 @@
     "range": "Game Air",
     "type": "opaque",
     "hex": "#C3D1D1",
-    "code": null,
+    "code": "76.047",
     "discontinued": false
   },
   {
@@ -12567,7 +12557,7 @@
     "name": "Yellow",
     "brand": "Vallejo",
     "range": "Game Color",
-    "type": "opaque",
+    "type": "ink",
     "hex": "#EBA90C",
     "code": "72.085",
     "discontinued": false
@@ -12599,7 +12589,7 @@
     "range": "Mecha Color",
     "type": "opaque",
     "hex": "#EFE641",
-    "code": null,
+    "code": "69.054",
     "discontinued": false
   },
   {
@@ -12716,7 +12706,7 @@
     "id": "vallejo-yellow-wash",
     "name": "Yellow Wash",
     "brand": "Vallejo",
-    "range": "Game Color",
+    "range": "Game Color Wash",
     "type": "wash",
     "hex": "#E9E85C",
     "code": "73.208",

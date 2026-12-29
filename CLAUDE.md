@@ -1127,8 +1127,8 @@ paint's own page, and the alternatives list; managed on `/my-paints`.
     editor shows `paintCode()`, the matched record's code, so old schemes get
     one without being backfilled; never write that value back. The share page
     has no catalogue loaded, so it shows only saved codes.
-  - **Codes aren't quite unique** (Army Painter WP1405 and Vallejo 72.483 are
-    each on two records), so among several the name decides, then the colour. An
+  - **Codes aren't quite unique** (Army Painter WP1405 is on two
+    records), so among several the name decides, then the colour. An
     unknown code falls through to the name, because codes get corrected too. A
     code whose records all have another name is either a rename or a code we
     moved, so the colour picks between those records and the name's.
