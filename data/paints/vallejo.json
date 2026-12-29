@@ -380,7 +380,7 @@
     "type": "opaque",
     "hex": "#FFFFFF",
     "code": "72.002",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-arena-sand",
@@ -840,7 +840,7 @@
     "type": "glaze",
     "hex": "#383838",
     "code": "70.855",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-black-green",
@@ -860,6 +860,16 @@
     "type": "ink",
     "hex": "#3D634A",
     "code": "72.090",
+    "discontinued": false
+  },
+  {
+    "id": "vallejo-black-ink",
+    "name": "Black Ink",
+    "brand": "Vallejo",
+    "range": "Game Color",
+    "type": "ink",
+    "hex": "#000000",
+    "code": "72.094",
     "discontinued": false
   },
   {
@@ -1013,6 +1023,17 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-chainmail-silver",
+    "name": "Chainmail Silver",
+    "brand": "Vallejo",
+    "range": "Surface Primer",
+    "type": "primer",
+    "hex": "#8A939A",
+    "code": "70.631",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
     "id": "vallejo-bloody-red-game-air",
     "name": "Bloody Red",
     "brand": "Vallejo",
@@ -1090,7 +1111,7 @@
     "type": "opaque",
     "hex": "#0370B1",
     "code": "70.736",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-blue-green",
@@ -1302,6 +1323,16 @@
     "code": "70.801",
     "discontinued": false,
     "metallic": true
+  },
+  {
+    "id": "vallejo-bright-green-model-color",
+    "name": "Bright Green",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#6D8351",
+    "code": "70.758",
+    "discontinued": false
   },
   {
     "id": "vallejo-brassy-brass",
@@ -1519,7 +1550,7 @@
     "type": "ink",
     "hex": "#9A632A",
     "code": "72.092",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-brown-engine-soot",
@@ -1549,7 +1580,7 @@
     "type": "glaze",
     "hex": "#4E403D",
     "code": "70.854",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-brown-green",
@@ -2215,6 +2246,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-dark-green-game-air-76-028",
+    "name": "Dark Green",
+    "brand": "Vallejo",
+    "range": "Game Air",
+    "type": "opaque",
+    "hex": "#1F3727",
+    "code": "76.028",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-charred-brown-game-air",
     "name": "Charred Brown",
     "brand": "Vallejo",
@@ -2633,7 +2674,7 @@
     "type": "opaque",
     "hex": "#464775",
     "code": "72.017",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-dark-blue-mecha-color",
@@ -2673,7 +2714,7 @@
     "type": "opaque",
     "hex": "#6D8589",
     "code": "70.904",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-dark-blue-grey-model-color",
@@ -3458,6 +3499,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-desert-tan-model-color",
+    "name": "Desert Tan",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#AD9D85",
+    "code": "70.765",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-desert-dust",
     "name": "Desert Dust",
     "brand": "Vallejo",
@@ -3635,7 +3686,7 @@
     "type": "opaque",
     "hex": "#622A1D",
     "code": "72.133",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-dry-rust",
@@ -3645,7 +3696,7 @@
     "type": "opaque",
     "hex": "#5E332D",
     "code": "72.136",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-dull-aluminium",
@@ -3687,17 +3738,17 @@
     "type": "opaque",
     "hex": "#D99169",
     "code": "72.041",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-dwarf-skin-game-air",
     "name": "Dwarf Skin",
     "brand": "Vallejo",
-    "range": "Game Air",
+    "range": "Game Air (old formula)",
     "type": "opaque",
     "hex": "#D99169",
-    "code": null,
-    "discontinued": false
+    "code": "72.741",
+    "discontinued": true
   },
   {
     "id": "vallejo-dwarf-skin-xpress-color",
@@ -3971,6 +4022,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-faded-red",
+    "name": "Faded Red",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#B85F58",
+    "code": "70.747",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-faded-p-r-u-blue",
     "name": "Faded P.R.U. Blue",
     "brand": "Vallejo",
@@ -4038,7 +4099,7 @@
     "type": "opaque",
     "hex": "#E99300",
     "code": "72.037",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-fire-flame",
@@ -4508,7 +4569,7 @@
     "type": "opaque",
     "hex": "#5F6772",
     "code": "70.900",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-french-tank-crew",
@@ -4538,7 +4599,7 @@
     "type": "opaque",
     "hex": "#7E2B19",
     "code": "72.132",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-frost",
@@ -4868,7 +4929,7 @@
     "type": "opaque",
     "hex": "#C2CBD4",
     "code": "72.046",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-glacier-blue",
@@ -4961,7 +5022,7 @@
     "type": "opaque",
     "hex": "#F5F3F4",
     "code": "70.842",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-glossy-black",
@@ -5158,7 +5219,7 @@
     "type": "opaque",
     "hex": "#808145",
     "code": "70.857",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-golden-yellow",
@@ -5348,7 +5409,7 @@
     "type": "opaque",
     "hex": "#A8C958",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-green-gold",
@@ -5459,7 +5520,7 @@
     "type": "wash",
     "hex": "#72B25B",
     "code": "73.205",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-green-yellow",
@@ -5808,7 +5869,7 @@
     "type": "opaque",
     "hex": "#3E4943",
     "code": "72.147",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-blue",
@@ -5818,7 +5879,7 @@
     "type": "opaque",
     "hex": "#405B78",
     "code": "72.143",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-bluegrey",
@@ -5828,7 +5889,7 @@
     "type": "opaque",
     "hex": "#CBCAC8",
     "code": "72.144",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-brown",
@@ -5838,7 +5899,7 @@
     "type": "opaque",
     "hex": "#7B674E",
     "code": "72.153",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-gold-brown",
@@ -5848,7 +5909,7 @@
     "type": "opaque",
     "hex": "#B68644",
     "code": "72.151",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-green",
@@ -5858,7 +5919,7 @@
     "type": "opaque",
     "hex": "#566637",
     "code": "72.146",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-kakhi",
@@ -5868,7 +5929,7 @@
     "type": "opaque",
     "hex": "#B49F50",
     "code": "72.149",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-ochre",
@@ -5878,7 +5939,7 @@
     "type": "opaque",
     "hex": "#AE7727",
     "code": "72.150",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-orange",
@@ -5888,7 +5949,7 @@
     "type": "opaque",
     "hex": "#EA5E0F",
     "code": "72.152",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-red",
@@ -5898,7 +5959,7 @@
     "type": "opaque",
     "hex": "#8D363C",
     "code": "72.141",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-siena",
@@ -5908,7 +5969,7 @@
     "type": "opaque",
     "hex": "#5E483B",
     "code": "72.154",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-skin-tone",
@@ -5918,7 +5979,7 @@
     "type": "opaque",
     "hex": "#AD8468",
     "code": "72.140",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-heavy-violet",
@@ -5928,7 +5989,7 @@
     "type": "opaque",
     "hex": "#484069",
     "code": "72.142",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-hemp",
@@ -6408,7 +6469,7 @@
     "type": "opaque",
     "hex": "#646D76",
     "code": "70.903",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-intermediate-blue-model-air",
@@ -6792,6 +6853,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-light-blue-green",
+    "name": "Light Blue Green",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#1C9CA6",
+    "code": "70.753",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-light-avocado",
     "name": "Light Avocado",
     "brand": "Vallejo",
@@ -6872,6 +6943,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-light-emerald",
+    "name": "Light Emerald",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#0E8178",
+    "code": "70.755",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-light-brown-mud",
     "name": "Light Brown Mud",
     "brand": "Vallejo",
@@ -6929,7 +7010,7 @@
     "type": "opaque",
     "hex": "#007943",
     "code": "70.942",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-light-green-mecha-color",
@@ -7102,6 +7183,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-light-pink",
+    "name": "Light Pink",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#DE8A9F",
+    "code": "70.748",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-light-red",
     "name": "Light Red",
     "brand": "Vallejo",
@@ -7179,7 +7270,7 @@
     "type": "opaque",
     "hex": "#A1B1B1",
     "code": "70.973",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-light-steel",
@@ -7260,7 +7351,7 @@
     "type": "opaque",
     "hex": "#9DC451",
     "code": "72.033",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-lizard-green",
@@ -7410,7 +7501,7 @@
     "type": "opaque",
     "hex": "#E6418D",
     "code": "70.735",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-magenta-fluorescent-mecha-color",
@@ -8014,6 +8105,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-neutral-grey-game-air",
+    "name": "Neutral Grey",
+    "brand": "Vallejo",
+    "range": "Game Air",
+    "type": "opaque",
+    "hex": "#6F6D61",
+    "code": "76.050",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-moon-yellow-game-air",
     "name": "Moon Yellow",
     "brand": "Vallejo",
@@ -8111,7 +8212,7 @@
     "type": "opaque",
     "hex": "#4C7650",
     "code": "72.105",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-mystic-blue",
@@ -8202,7 +8303,7 @@
     "type": "opaque",
     "hex": "#EAA432",
     "code": "70.834",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-navy-blue",
@@ -8589,6 +8690,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-old-wood-model-color",
+    "name": "Old Wood",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#7B6C57",
+    "code": "70.761",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-old-silver",
     "name": "Old Silver",
     "brand": "Vallejo",
@@ -8797,7 +8908,7 @@
     "type": "opaque",
     "hex": "#E86016",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-orange-ochre",
@@ -8837,7 +8948,7 @@
     "type": "opaque",
     "hex": "#DC4319",
     "code": "70.910",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-orange-rust",
@@ -8887,6 +8998,16 @@
     "type": "opaque",
     "hex": "#3E3A53",
     "code": "70.807",
+    "discontinued": false
+  },
+  {
+    "id": "vallejo-pacific-green",
+    "name": "Pacific Green",
+    "brand": "Vallejo",
+    "range": "Model Color",
+    "type": "opaque",
+    "hex": "#5A746A",
+    "code": "70.757",
     "discontinued": false
   },
   {
@@ -9018,7 +9139,7 @@
     "type": "wash",
     "hex": "#CACAD2",
     "code": "73.202",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-pale-lavender",
@@ -9048,7 +9169,7 @@
     "type": "opaque",
     "hex": "#EBCE7E",
     "code": "72.097",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-panzer-dark-gray",
@@ -9693,7 +9814,7 @@
     "type": "opaque",
     "hex": "#F0EEEF",
     "code": "72.130",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-royal-blue",
@@ -9943,7 +10064,7 @@
     "type": "opaque",
     "hex": "#E45314",
     "code": "72.131",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-rust-game-color-special-fx",
@@ -10663,7 +10784,7 @@
     "type": "ink",
     "hex": "#493632",
     "code": "72.068",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-snake-green",
@@ -10911,6 +11032,16 @@
     "discontinued": false
   },
   {
+    "id": "vallejo-sun-yellow-surface-primer",
+    "name": "Sun Yellow",
+    "brand": "Vallejo",
+    "range": "Surface Primer",
+    "type": "primer",
+    "hex": "#F9A224",
+    "code": "70.629",
+    "discontinued": false
+  },
+  {
     "id": "vallejo-steel-grey-game-color",
     "name": "Steel Grey",
     "brand": "Vallejo",
@@ -10998,7 +11129,7 @@
     "type": "opaque",
     "hex": "#413F57",
     "code": "72.018",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-succubus-skin",
@@ -11158,7 +11289,7 @@
     "type": "glaze",
     "hex": "#D59335",
     "code": "70.831",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-tan-yellow",
@@ -11168,7 +11299,7 @@
     "type": "opaque",
     "hex": "#C19B6E",
     "code": "70.912",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-tangerine",
@@ -11228,7 +11359,7 @@
     "type": "opaque",
     "hex": "#693E38",
     "code": "72.065",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-textile-medium",
@@ -11338,7 +11469,7 @@
     "type": "glaze",
     "hex": "#323D5D",
     "code": "70.938",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-transparent-green",
@@ -11348,7 +11479,7 @@
     "type": "glaze",
     "hex": "#007943",
     "code": "70.936",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-transparent-orange",
@@ -11358,7 +11489,7 @@
     "type": "glaze",
     "hex": "#EA651A",
     "code": "70.935",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-transparent-red",
@@ -11368,7 +11499,7 @@
     "type": "glaze",
     "hex": "#B62336",
     "code": "70.934",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-transparent-yellow",
@@ -11378,7 +11509,7 @@
     "type": "glaze",
     "hex": "#F7A501",
     "code": "70.937",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-troll-green",
@@ -11558,7 +11689,7 @@
     "type": "opaque",
     "hex": "#2D559D",
     "code": "70.839",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-ultramarine-surface-primer",
@@ -12018,7 +12149,7 @@
     "type": "opaque",
     "hex": "#91CBCC",
     "code": "72.135",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-verdigris-game-color",
@@ -12038,7 +12169,7 @@
     "type": "glaze",
     "hex": "#99D0CA",
     "code": "70.832",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-vermilion",
@@ -12168,7 +12299,7 @@
     "type": "opaque",
     "hex": "#847C33",
     "code": "72.134",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-wagram-blue",
@@ -12379,7 +12510,7 @@
     "type": "glaze",
     "hex": "#F4F4F6",
     "code": "70.853",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-white-gold",
@@ -12580,7 +12711,7 @@
     "type": "opaque",
     "hex": "#EFE641",
     "code": "70.730",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-yellow-fluorescent-mecha-color",
@@ -12680,7 +12811,7 @@
     "type": "opaque",
     "hex": "#1E4F39",
     "code": "72.064",
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "vallejo-yellow-olive-model-color",

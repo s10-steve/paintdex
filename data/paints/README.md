@@ -181,8 +181,13 @@ are dry powders, not paints. Upstream's data isn't imported for this brand.
 
 Vallejo's codes, names and ink types were corrected against its own charts (see
 `data/sources.json`): 53 missing codes, eight names, 12 Game Color inks and a
-second copy of Viking Grey. Upstream still has the old values, so a re-import
-would undo them.
+second copy of Viking Grey. 13 paints that were on the charts but not here were
+added, and 62 that had left them were marked discontinued. The old Game Air
+Dwarf Skin (72.741) moved to `Game Air (old formula)`. Upstream still has the old
+values, so a re-import would undo all of this.
+
+73.300 and 73.301 aren't on the Game Color chart either, but they're the 200 ml
+bottles of Sepia and Black Wash and shops still sell them, so they aren't marked.
 
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
