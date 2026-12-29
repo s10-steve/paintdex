@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **28 Real Colors have AK's current colours.** They were clearly different from the
   swatches in AK's catalogue and shop, such as British Desert Pink, which was bright
   orange. If you match colours against these, the results will change.
+- **All ten Color Punch paints match AK's shop.** They were slightly dull, so Beast
+  Brown is a little redder and Slime Green a little brighter.
 - **More than 400 AK paint names tidied up.** "Raf Dark Earth" is now "RAF Dark
   Earth", "Ral 7009" is "RAL 7009", and the bottle size is gone from the end of the
   Real Colors names. In an older saved scheme, a paint whose name lost its bottle
