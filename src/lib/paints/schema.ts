@@ -17,6 +17,8 @@ const paintSchema = z.object({
   type: z.enum(PAINT_TYPES),
   hex: z.string().regex(/^#[0-9A-F]{6}$/, "hex must be uppercase #RRGGBB"),
   code: z.string().min(1).nullable().optional(),
+  /** The code before the brand renumbered it. */
+  oldCode: z.string().min(1).optional(),
   discontinued: z.boolean(),
   /**
    * Whether the paint has a metallic finish — the only metallic marker, since

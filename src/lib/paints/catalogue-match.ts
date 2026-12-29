@@ -122,6 +122,7 @@ function indexOf(paints: readonly BrowsePaint[]): Index {
   const wide = new Map<string, BrowsePaint[]>();
   for (const p of paints) {
     if (p.code) add(code, codeKey(p.brand, p.code), p);
+    if (p.oldCode) add(code, codeKey(p.brand, p.oldCode), p);
     add(narrow, narrowKey(p.brand, p.range, p.name), p);
     for (const range of p.ranges ?? []) add(narrow, narrowKey(p.brand, range, p.name), p);
     add(wide, wideKey(p.brand, p.name), p);

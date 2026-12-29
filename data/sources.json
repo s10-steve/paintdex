@@ -1,6 +1,104 @@
 {
   "sources": [
     {
+      "id": "ak-catalogue-2026",
+      "brand": "AK Interactive",
+      "title": "AK Catalogue 2026",
+      "url": "https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf",
+      "version": "February 2026",
+      "sha256": "59c404170b24302915af351355e5ad634c47287ba9fa2718ed9c2c6392875438",
+      "checked": "2026-12-29",
+      "ranges": {
+        "Standard (3rd Gen)": {
+          "status": "validated"
+        },
+        "Intense (3rd Gen)": {
+          "status": "validated"
+        },
+        "Pastel (3rd Gen)": {
+          "status": "validated"
+        },
+        "Figures (3rd Gen)": {
+          "status": "validated"
+        },
+        "Air (3rd Gen)": {
+          "status": "validated"
+        },
+        "AFV (3rd Gen)": {
+          "status": "validated",
+          "note": "Where the catalogue's colour differed noticeably, AK's own shop photos were mostly closer to ours, so ours were kept"
+        },
+        "Metallic (3rd Gen)": {
+          "status": "partial",
+          "note": "Names and codes checked. For Bronze, Metallic Blue and Astral Beryllium the catalogue, AK's shop and our colours all disagree"
+        },
+        "Color Punch (3rd Gen)": {
+          "status": "validated",
+          "note": "Colours come from the product photos on AK's shop, as the catalogue prints most of them wrongly. AK11277 is \"Redskin shadow\" in the catalogue but Russet Shadow in the shop"
+        },
+        "Auxiliary (3rd Gen)": {
+          "status": "partial",
+          "note": "The catalogue shows no real colours for these, and doesn't list Crackle Medium by code"
+        },
+        "Primer (3rd Gen)": {
+          "status": "partial",
+          "note": "The codes are all in the catalogue; colours haven't been checked"
+        },
+        "Real Colors - Civil": {
+          "status": "validated",
+          "note": "Metallic and pearl colours are approximate"
+        },
+        "Real Colors - AFV": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "Real Colors - Air": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "Real Colors - Clear": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "Real Colors - Modern": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "Real Colors - Standard": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "Real Colors - WWII": {
+          "status": "validated",
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+        },
+        "AFV": {
+          "status": "partial",
+          "note": "Only appears as an old reference beside 3rd Gen paints, so marked discontinued; colours can't be checked"
+        },
+        "Air": {
+          "status": "partial",
+          "note": "Only appears, if at all, as an old reference beside 3rd Gen paints, so marked discontinued; colours can't be checked"
+        },
+        "Figures": {
+          "status": "partial",
+          "note": "Only appears, if at all, as an old reference beside 3rd Gen paints, so marked discontinued; colours can't be checked"
+        },
+        "General": {
+          "status": "partial",
+          "note": "Only appears, if at all, as an old reference beside 3rd Gen paints, so marked discontinued; colours can't be checked"
+        },
+        "Naval": {
+          "status": "partial",
+          "note": "Only appears, if at all, as an old reference beside 3rd Gen paints, so marked discontinued; colours can't be checked"
+        },
+        "Effects (3rd Gen)": {
+          "status": "validated",
+          "note": "The catalogue has no swatches, so colours come from the bottles in AK's shop photos"
+        }
+      }
+    },
+    {
       "id": "ammo-atom-guide",
       "brand": "Mig",
       "title": "ATOM user guide",

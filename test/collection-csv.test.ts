@@ -31,7 +31,7 @@ const CATALOGUE = [
   bp("mc-grey", "Dark Blue Grey", "Vallejo", "Model Color", { code: "70.904" }),
   bp("ak-green", "Hellgrün", "AK Interactive", "Real Colors", { code: "RC055" }),
   bp("liq", "Mars Black", "Liquitex", "Heavy Body", { code: "276" }),
-  bp("ral", "Flat Black, RAL 9005", "AK Interactive", "Real Colors", { code: "RC001" }),
+  bp("ral", "Flat Black, RAL 9005", "AK Interactive", "Real Colors", { code: "RC804", oldCode: "RC001" }),
 ];
 
 const read = (text: string) => readPaintList(text, CATALOGUE);

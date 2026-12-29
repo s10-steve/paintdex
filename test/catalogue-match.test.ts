@@ -11,7 +11,7 @@
  * control, never one wired to the wrong paint.
  */
 import { describe, it, expect } from "vitest";
-import { cataloguePaintId } from "@/lib/paints/catalogue-match";
+import { cataloguePaintId, paintCode } from "@/lib/paints/catalogue-match";
 import { getAllPaints } from "@/lib/paints/load";
 import type { BrowsePaint } from "@/lib/paints/types";
 
@@ -195,6 +195,13 @@ describe("cataloguePaintId", () => {
     it("doesn't cross brands", () => {
       const other = [paint("ak-1", "Something Else", "AK Interactive", "Acrylics", { code: "70.867" })];
       expect(cataloguePaintId(saved, other)).toBeNull();
+    });
+
+    it("still finds a paint by the code it had before a renumbering", () => {
+      const moved = paint("ak-black", "Flat Black", "AK Interactive", "Real Colors", { code: "RC804", oldCode: "RC001" });
+      const q = { ...query("Flat Black 10ml", "AK Interactive", "Real Colors"), code: "RC001" };
+      expect(cataloguePaintId(q, [moved])).toBe("ak-black");
+      expect(paintCode(q, [moved])).toBe("RC804");
     });
 
     it("falls back to the name when the code is unknown", () => {
