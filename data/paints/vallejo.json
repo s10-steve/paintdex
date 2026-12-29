@@ -390,7 +390,8 @@
     "type": "opaque",
     "hex": "#373C4F",
     "code": "71.071",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-arctic-white",
@@ -860,7 +861,8 @@
     "type": "opaque",
     "hex": "#625E6C",
     "code": "71.073",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-black-glaze",
@@ -1411,7 +1413,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#E9D7CB",
+    "hex": "#AA6A45",
     "code": "72.058",
     "discontinued": false,
     "metallic": true
@@ -1433,7 +1435,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#E7D5BF",
+    "hex": "#9E5816",
     "code": "72.057",
     "discontinued": false,
     "metallic": true
@@ -2250,7 +2252,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#E4E5E9",
+    "hex": "#8A939A",
     "code": "72.053",
     "discontinued": false,
     "metallic": true
@@ -2533,7 +2535,7 @@
     "brand": "Vallejo",
     "range": "Metal Color",
     "type": "opaque",
-    "hex": "#9C8F87",
+    "hex": "#7A5D50",
     "code": "77.710",
     "discontinued": false,
     "metallic": true
@@ -2566,7 +2568,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#E7CFC5",
+    "hex": "#98472A",
     "code": "70.797",
     "discontinued": false,
     "metallic": true
@@ -3092,7 +3094,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#DADADA",
+    "hex": "#696D72",
     "code": "72.054",
     "discontinued": false,
     "metallic": true
@@ -5260,7 +5262,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#F4E3C5",
+    "hex": "#D08B34",
     "code": "72.056",
     "discontinued": false,
     "metallic": true
@@ -5427,7 +5429,7 @@
     "brand": "Vallejo",
     "range": "Metal Color",
     "type": "opaque",
-    "hex": "#AAA184",
+    "hex": "#927B52",
     "code": "77.725",
     "discontinued": false,
     "metallic": true
@@ -5438,7 +5440,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#EEE6E3",
+    "hex": "#AB9A86",
     "code": "70.791",
     "discontinued": false,
     "metallic": true
@@ -5762,7 +5764,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#E3D8C4",
+    "hex": "#867232",
     "code": "70.795",
     "discontinued": false,
     "metallic": true
@@ -6201,7 +6203,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#DCCFC7",
+    "hex": "#724532",
     "code": "72.059",
     "discontinued": false,
     "metallic": true
@@ -8305,9 +8307,10 @@
     "brand": "Vallejo",
     "range": "Mecha Color",
     "type": "opaque",
-    "hex": "#373C4F",
+    "hex": "#406584",
     "code": "69.067",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-metallic-green",
@@ -8317,7 +8320,8 @@
     "type": "opaque",
     "hex": "#1B927F",
     "code": "69.068",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-metallic-green-premium-airbrush-color",
@@ -8368,7 +8372,8 @@
     "type": "opaque",
     "hex": "#CB5970",
     "code": "69.066",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-metallic-red-premium-airbrush-color",
@@ -9158,7 +9163,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#F2ECCA",
+    "hex": "#BEB137",
     "code": "70.792",
     "discontinued": false,
     "metallic": true
@@ -9994,7 +9999,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#F8ECC2",
+    "hex": "#E3B330",
     "code": "72.055",
     "discontinued": false,
     "metallic": true
@@ -10206,7 +10211,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#F3E2C8",
+    "hex": "#C88F2B",
     "code": "70.794",
     "discontinued": false,
     "metallic": true
@@ -10317,7 +10322,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#E9DEC2",
+    "hex": "#A48135",
     "code": "70.793",
     "discontinued": false,
     "metallic": true
@@ -10670,7 +10675,8 @@
     "type": "opaque",
     "hex": "#755445",
     "code": "71.069",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-rust-texture",
@@ -11111,7 +11117,8 @@
     "type": "opaque",
     "hex": "#CB5970",
     "code": "71.070",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-silver",
@@ -11130,7 +11137,7 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#EBEDEC",
+    "hex": "#A9B2B3",
     "code": "72.052",
     "discontinued": false,
     "metallic": true
@@ -11174,7 +11181,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#F5F6F8",
+    "hex": "#CAD3D7",
     "code": "70.790",
     "discontinued": false,
     "metallic": true
@@ -12043,9 +12050,10 @@
     "brand": "Vallejo",
     "range": "Game Color",
     "type": "opaque",
-    "hex": "#D5C7C6",
+    "hex": "#512A26",
     "code": "72.060",
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "vallejo-tire-black",
@@ -12443,7 +12451,7 @@
     "brand": "Vallejo",
     "range": "Model Air",
     "type": "opaque",
-    "hex": "#C4D4D1",
+    "hex": "#77A7BD",
     "code": "71.332",
     "discontinued": false
   },
@@ -13225,7 +13233,7 @@
     "brand": "Vallejo",
     "range": "Liquid Gold",
     "type": "opaque",
-    "hex": "#F6F6F6",
+    "hex": "#D6D9DA",
     "code": "70.796",
     "discontinued": false,
     "metallic": true
