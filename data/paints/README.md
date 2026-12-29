@@ -179,6 +179,11 @@ Codes are the ones on the chart; shops put "MPA-" and similar in front.
 the paint's real name. The chart's eight Weathering Pigments are left out: they
 are dry powders, not paints. Upstream's data isn't imported for this brand.
 
+Vallejo's codes, names and ink types were corrected against its own charts (see
+`data/sources.json`): 53 missing codes, eight names, 12 Game Color inks and a
+second copy of Viking Grey. Upstream still has the old values, so a re-import
+would undo them.
+
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
 

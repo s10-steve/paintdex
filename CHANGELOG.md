@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.2] - 2026-12-29
+
+### Fixed
+
+- **Vallejo codes, names and types, checked against Vallejo's own charts.** We
+  went through Model Color, Model Air, Game Color, Xpress Color, Game Air, Mecha
+  Color and Metal Color. 53 paints that had no product code now have one, mostly
+  in Game Color and Game Air, so you can find them by the number on the bottle.
+- **Eight names corrected**, including Fresh Blood (we had "Flesh Blood") and
+  Green Rust ("Green Rush"). In a scheme saved before we stored product codes, a
+  renamed paint may lose its owned and wishlist buttons until you add it again.
+- **12 Game Color inks are now filed as inks.** They were listed as ordinary
+  opaque paints. The yellow and violet washes have moved to Game Color Wash.
+- **Viking Grey is listed once.** It was in Xpress Color Intense twice, with two
+  slightly different colours, and we kept the one closer to Vallejo's chart. If
+  you'd marked the other copy as owned or wanted, *My paints* will show it as no
+  longer in the catalogue, so remove it and add Viking Grey again.
+
 ## [0.28.1] - 2026-12-28
 
 ### Fixed

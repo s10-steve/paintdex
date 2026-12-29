@@ -64,6 +64,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // The same paint was in the catalogue twice (Vallejo 72.483).
+      {
+        source: "/paints/vallejo-viking-grey-xpress-color-intense",
+        destination: "/paints/vallejo-viking-grey",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

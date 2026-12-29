@@ -19,7 +19,7 @@
       "id": "pro-acryl-swatch-list",
       "brand": "Pro Acryl",
       "title": "Swatch List",
-      "url": null,
+      "url": "https://drive.google.com/uc?export=download&id=1s37xlpZDHq1IGg4wyGyhsNbBSnrLqTzZ",
       "version": "December 2026",
       "sha256": "13573b9620d15099c799a2f0a3dec583660909ea829dcf2afcc34069279fc2dc",
       "checked": "2026-12-28",
@@ -70,7 +70,7 @@
       "ranges": {
         "Game Air": {
           "status": "partial",
-          "note": "Two paints and 22 codes to add; Dwarf Skin isn't on the chart"
+          "note": "Dark Green (76.028) and Neutral Grey (76.050) to add; Dwarf Skin isn't on the chart"
         }
       }
     },
@@ -85,23 +85,20 @@
       "ranges": {
         "Game Color": {
           "status": "partial",
-          "note": "Black ink and 26 codes to add, inks filed as opaque, and older paints that aren't on the chart"
+          "note": "Black ink (72.094) to add, and older paints that aren't on the chart"
         },
         "Game Color Special FX": {
-          "status": "partial",
-          "note": "Two misspelled names"
+          "status": "validated"
         },
         "Game Color Wash": {
           "status": "partial",
-          "note": "Four washes aren't on the chart, and one name is misspelled"
+          "note": "73.202, 73.205, 73.300 and 73.301 aren't on the chart"
         },
         "Xpress Color": {
-          "status": "partial",
-          "note": "72.448 is Xpress Medium on the chart, Medium Xpress here"
+          "status": "validated"
         },
         "Xpress Color Intense": {
-          "status": "partial",
-          "note": "72.483 Viking Grey is in twice"
+          "status": "validated"
         }
       }
     },
@@ -115,8 +112,7 @@
       "checked": "2026-12-29",
       "ranges": {
         "Mecha Color": {
-          "status": "partial",
-          "note": "Three codes to add"
+          "status": "validated"
         }
       }
     },
@@ -160,7 +156,7 @@
       "ranges": {
         "Model Color": {
           "status": "partial",
-          "note": "Eight paints and one code to add; 26 of ours aren't on the chart"
+          "note": "Eight paints to add; 26 of ours aren't on the chart"
         },
         "Liquid Gold": {
           "status": "validated",
