@@ -241,6 +241,9 @@ If these are missing, `next build`/`next dev` regenerate them. Don't commit them
   **A new range also needs an entry in `data/ranges.json`** (format, binder,
   line, default type) — `validate:data` fails until it has one, on purpose: a
   silent default would file it as brush-on acrylic. See "Paint categories".
+  `data/sources.json` records which official chart each range was checked
+  against and what's still open; update it with any data fix that came from a
+  chart. The PDFs stay out of the repo (it's public and they're copyrighted).
   **Citadel is brand `Warhammer` (in `warhammer.json`) but its ids are still
   `citadel-*`, on purpose** — URLs, `paint_collection.paint_id` rows and preset
   ids all point at them; only new paints (Tone Pro) get `warhammer-*`. The old
