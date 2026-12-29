@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-29
+
+### Added
+
+- **Vallejo Squidmar Color.** All 72 paints in the range Vallejo released with
+  Squidmar Miniatures in October 2026: 48 acrylics, 7 metallics, 5 fluorescents
+  and 12 inks, with their product codes. The colours come from Vallejo's launch
+  brochure, so treat them as a close guide, above all for the metallics and
+  fluorescents, which print can't show properly. The mediums, thinner and
+  varnishes sold alongside aren't included.
+
+### Fixed
+
+- **Paint search ignores accents.** Typing "mork blue" finds Mörk Blue, and
+  "dunkelgrun" finds Dunkelgrün.
+
 ## [0.29.1] - 2026-12-29
 
 ### Fixed
