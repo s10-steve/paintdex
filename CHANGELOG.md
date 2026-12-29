@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-12-29
+
+### Fixed
+
+- **Vallejo's Liquid Gold and Game Color metallics have their real colours.** All
+  17 were nearly white, because they'd been read from the shiny highlight on
+  Vallejo's chart. Copper is copper again, and colour matches for them now make
+  sense. A flat colour still can't show the shine.
+- **Metal Color's Copper and Gold look like copper and gold.** They were close to
+  grey, for much the same reason.
+- **Three other Vallejo colours corrected:** Mecha Color's Magenta, which we
+  showed as red, its Metallic Blue, and Model Air's Underside Blue "Faded".
+- **Eight Vallejo paints are now marked as metallic**, including Tinny Tin and
+  Model Air's Signal Red (Metallic), so the metallic filter finds them.
+
 ## [0.29.0] - 2026-12-29
 
 ### Added

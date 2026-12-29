@@ -127,7 +127,7 @@
       "ranges": {
         "Metal Color": {
           "status": "validated",
-          "note": "Colours not compared"
+          "note": "Copper and Gold use the edge of the gradient swatch; the greys still average it, so they are lighter than the edge"
         }
       }
     },
@@ -160,7 +160,7 @@
         },
         "Liquid Gold": {
           "status": "validated",
-          "note": "The colours in Paintdex are far too pale"
+          "note": "Colours are the edge of each gradient swatch, not its highlight"
         }
       }
     },
