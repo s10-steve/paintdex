@@ -10,27 +10,32 @@
       "checked": "2026-12-29",
       "ranges": {
         "Standard (3rd Gen)": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree. The clear paints were left, as their photos fade from tint to white"
         },
         "Intense (3rd Gen)": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree"
         },
         "Pastel (3rd Gen)": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree"
         },
         "Figures (3rd Gen)": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree"
         },
         "Air (3rd Gen)": {
-          "status": "validated"
+          "status": "validated",
+          "note": "Names, codes and colours from the catalogue. Not from AK's shop photos: most are far darker, WWI German Lilac is brown in them, and AK's own Real Colors versions of the same colours agree with the catalogue"
         },
         "AFV (3rd Gen)": {
           "status": "validated",
-          "note": "Where the catalogue's colour differed noticeably, AK's own shop photos were mostly closer to ours, so ours were kept"
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree"
         },
         "Metallic (3rd Gen)": {
-          "status": "partial",
-          "note": "Names and codes checked. For Bronze, Metallic Blue and Astral Beryllium the catalogue, AK's shop and our colours all disagree"
+          "status": "validated",
+          "note": "Names and codes from the catalogue; colours from the product photos on AK's shop, which is the colour source for AK where the two disagree. Each is the average of a gradient, so it's approximate"
         },
         "Color Punch (3rd Gen)": {
           "status": "validated",
@@ -46,31 +51,31 @@
         },
         "Real Colors - Civil": {
           "status": "validated",
-          "note": "Metallic and pearl colours are approximate"
+          "note": "Colours from AK's shop photos, except the two golds and Holographic Pearl, which are approximate"
         },
         "Real Colors - AFV": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "Real Colors - Air": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "Real Colors - Clear": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "Real Colors - Modern": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "Real Colors - Standard": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "Real Colors - WWII": {
           "status": "validated",
-          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours that differed noticeably now follow the catalogue, which AK's shop agrees with; varnishes and clears were left"
+          "note": "Checked against the RC801 to RC980 numbering; paints with no match there are marked discontinued. Colours from AK's shop photos, except varnishes and clears"
         },
         "AFV": {
           "status": "partial",

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.31.1] - 2026-12-29
+
+### Fixed
+
+- **471 AK Interactive paints now use the colours on AK's own shop.** AK's catalogue
+  and its shop disagree, so this settles on the shop, for every 3rd Gen range but
+  Air and for Real Colors. Many changes are slight, but some are big: French Army
+  Grey-Blue was dark green, and Pastel Blue was a pale green. Colour matches for
+  these paints will change.
+- **3rd Gen metallics are closer to the real thing.** AK shows them as a gradient,
+  and we now use its average, so Metallic Blue is blue instead of grey. A flat
+  colour still can't show the shine.
+- 3rd Gen Air keeps the catalogue's colours, because the shop's photos of that range
+  don't look right: its WWI German Lilac is dark brown.
+
 ## [0.31.0] - 2026-12-29
 
 ### Added
