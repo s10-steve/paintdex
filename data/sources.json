@@ -332,12 +332,40 @@
       "title": "Warhammer Colour chart",
       "url": "https://images.ctfassets.net/ur4mtvpiojcu/2c4LUxfCxdfRyH9EP4J071/882fe0bd96dca477e43263e90e68a71f/LPB_P-25-WHColourChat.jpg",
       "version": null,
-      "sha256": null,
-      "checked": null,
+      "sha256": "7348e4ca0880798dfe135cd7e90ec984d5846600bcea37c678bd109d23e4a115",
+      "checked": "2026-12-29",
       "ranges": {
+        "Base": {
+          "status": "partial",
+          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+        },
+        "Layer": {
+          "status": "partial",
+          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+        },
+        "Shade": {
+          "status": "partial",
+          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+        },
         "Contrast": {
           "status": "partial",
-          "note": "Colours were sampled from it; names and the paint list haven't been checked"
+          "note": "Names and the paint list match, and the colours were sampled from it"
+        },
+        "Dry": {
+          "status": "partial",
+          "note": "Names match, and the colours are close. Eight paints missing from it are marked discontinued"
+        },
+        "Air": {
+          "status": "partial",
+          "note": "Names match. 33 paints missing from it are marked discontinued. Its colours are muted, so ours weren't changed"
+        },
+        "Technical": {
+          "status": "partial",
+          "note": "Names match. Armageddon Dunes, Astrogranite Debris and Stirland Battlemire aren't on it, and their status is unknown"
+        },
+        "Glaze": {
+          "status": "partial",
+          "note": "None of the four are on it, so the range is marked discontinued"
         }
       }
     }

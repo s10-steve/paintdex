@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.31.2] - 2026-12-30
+
+### Changed
+
+- **45 Warhammer paints are now marked discontinued:** 33 Air, eight Dry and the four
+  Glazes. Games Workshop doesn't publish a list of retired paints, so this is based on
+  their absence from its colour chart. They're hidden from browsing unless you ask
+  for discontinued paints, and stay in your lists and schemes.
+
+### Fixed
+
+- **11 Warhammer names match the official chart**, such as Bugman's Glow, Catachan
+  Flesh, Casandora Yellow and Trollslayer Orange. In an older saved scheme, these
+  paints may lose their owned and wishlist buttons until you add them again.
+- **Steel Legion Drab is no longer listed as a metallic**, and the Dry paints Golden
+  Griffon and Sigmarite now are.
+
 ## [0.31.1] - 2026-12-29
 
 ### Fixed

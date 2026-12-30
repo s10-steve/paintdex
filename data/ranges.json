@@ -924,7 +924,8 @@
         "line": "glaze",
         "format": "brush",
         "binder": "acrylic",
-        "defaultType": "glaze"
+        "defaultType": "glaze",
+        "discontinued": true
       },
       "Layer": {
         "slug": "layer",
