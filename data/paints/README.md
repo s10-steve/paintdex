@@ -227,6 +227,12 @@ ten metallics marked, and four Wave 3 washes resampled from the edge of their
 swatch, because they'd been read on its white highlight. Upstream still has the
 old values.
 
+Warhammer was checked against the same official chart as Contrast: 11 names
+corrected, 45 paints missing from it marked discontinued (33 Air, eight Dry, four
+Glaze), and four metallic flags fixed. Its colours weren't copied outside Contrast,
+because the print is muted: Corax White comes out grey. Tone Pro and Spray
+aren't on it. A re-import would bring back upstream's names.
+
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
 

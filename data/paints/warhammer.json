@@ -1,7 +1,7 @@
 [
   {
     "id": "citadel-ardcoat",
-    "name": "Ardcoat",
+    "name": "Ardcoat Gloss Varnish",
     "brand": "Warhammer",
     "range": "Technical",
     "type": "varnish",
@@ -368,7 +368,7 @@
     "type": "opaque",
     "hex": "#875408",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-balthasar-gold",
@@ -601,7 +601,7 @@
     "type": "glaze",
     "hex": "#F37355",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-bloodreaver-flesh",
@@ -678,7 +678,7 @@
   },
   {
     "id": "citadel-bugman-glow",
-    "name": "Bugman Glow",
+    "name": "Bugman's Glow",
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
@@ -725,7 +725,7 @@
     "type": "opaque",
     "hex": "#366699",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-calgar-blue",
@@ -745,7 +745,7 @@
     "type": "opaque",
     "hex": "#2A497F",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-caliban-green",
@@ -820,7 +820,7 @@
   },
   {
     "id": "citadel-cassandora-yellow",
-    "name": "Cassandora Yellow",
+    "name": "Casandora Yellow",
     "brand": "Warhammer",
     "range": "Shade",
     "type": "wash",
@@ -867,12 +867,12 @@
     "type": "opaque",
     "hex": "#C68351",
     "code": null,
-    "discontinued": false,
+    "discontinued": true,
     "metallic": true
   },
   {
     "id": "citadel-catachan-fleshtone",
-    "name": "Catachan Fleshtone",
+    "name": "Catachan Flesh",
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
@@ -919,7 +919,7 @@
     "type": "opaque",
     "hex": "#F3ABCA",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-chaos-black",
@@ -959,7 +959,7 @@
     "type": "opaque",
     "hex": "#4F356C",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-chronus-blue",
@@ -969,7 +969,7 @@
     "type": "opaque",
     "hex": "#4B90CF",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-codex-grey",
@@ -1239,7 +1239,7 @@
     "type": "opaque",
     "hex": "#3D4539",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-deathclaw-brown",
@@ -1259,7 +1259,7 @@
     "type": "opaque",
     "hex": "#AF634F",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-deathshroud-clear",
@@ -1269,11 +1269,11 @@
     "type": "opaque",
     "hex": "#1C1C1B",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-deathworld-forest",
-    "name": "Deathworld Forest",
+    "name": "Death World Forest",
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
@@ -1283,7 +1283,7 @@
   },
   {
     "id": "citadel-deathworld-forest-air",
-    "name": "Deathworld Forest",
+    "name": "Death World Forest",
     "brand": "Warhammer",
     "range": "Air",
     "type": "opaque",
@@ -1399,7 +1399,7 @@
     "type": "opaque",
     "hex": "#2B2A24",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-dwarf-bronze",
@@ -1474,7 +1474,7 @@
   },
   {
     "id": "citadel-emperor-children",
-    "name": "Emperor Children",
+    "name": "Emperor's Children",
     "brand": "Warhammer",
     "range": "Layer",
     "type": "opaque",
@@ -1731,7 +1731,7 @@
     "type": "opaque",
     "hex": "#4B213C",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-gauss-blaster-green",
@@ -1745,7 +1745,7 @@
   },
   {
     "id": "citadel-gehenna-gold",
-    "name": "Gehenna Gold",
+    "name": "Gehenna's Gold",
     "brand": "Warhammer",
     "range": "Layer",
     "type": "opaque",
@@ -1772,7 +1772,7 @@
     "type": "opaque",
     "hex": "#7658A5",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-ghostly-grey",
@@ -1802,7 +1802,8 @@
     "type": "opaque",
     "hex": "#E1BA7F",
     "code": null,
-    "discontinued": false
+    "discontinued": false,
+    "metallic": true
   },
   {
     "id": "citadel-golden-yellow",
@@ -1954,7 +1955,7 @@
     "type": "glaze",
     "hex": "#2F9AD6",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-guilliman-flesh",
@@ -1995,7 +1996,7 @@
     "type": "opaque",
     "hex": "#7FC1A5",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-hexos-palesun",
@@ -2136,7 +2137,7 @@
     "type": "opaque",
     "hex": "#B2A79F",
     "code": null,
-    "discontinued": false,
+    "discontinued": true,
     "metallic": true
   },
   {
@@ -2169,7 +2170,7 @@
     "type": "opaque",
     "hex": "#899092",
     "code": null,
-    "discontinued": false,
+    "discontinued": true,
     "metallic": true
   },
   {
@@ -2260,7 +2261,7 @@
     "type": "opaque",
     "hex": "#8869AE",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-kantor-blue",
@@ -2300,7 +2301,7 @@
     "type": "opaque",
     "hex": "#B7945C",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-khemri-brown",
@@ -2340,7 +2341,7 @@
     "type": "opaque",
     "hex": "#F69C82",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-kislev-flesh",
@@ -2430,7 +2431,7 @@
     "type": "glaze",
     "hex": "#FFF56B",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-leadbelcher",
@@ -2624,7 +2625,7 @@
     "type": "opaque",
     "hex": "#002C2B",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-macharius-solar-orange",
@@ -3056,7 +3057,7 @@
     "type": "opaque",
     "hex": "#162A29",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-nuln-oil",
@@ -3080,7 +3081,7 @@
   },
   {
     "id": "citadel-nurgles-rot",
-    "name": "Nurgles Rot",
+    "name": "Nurgle's Rot",
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
@@ -3276,7 +3277,7 @@
     "type": "opaque",
     "hex": "#ED8022",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-rakarth-flesh",
@@ -3346,7 +3347,7 @@
     "type": "opaque",
     "hex": "#EAC58F",
     "code": null,
-    "discontinued": false,
+    "discontinued": true,
     "metallic": true
   },
   {
@@ -3594,7 +3595,7 @@
     "type": "opaque",
     "hex": "#FFE32F",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-sigmarite",
@@ -3604,7 +3605,8 @@
     "type": "opaque",
     "hex": "#D6AC57",
     "code": null,
-    "discontinued": false
+    "discontinued": true,
+    "metallic": true
   },
   {
     "id": "citadel-skarsnik-green",
@@ -3705,7 +3707,7 @@
     "type": "opaque",
     "hex": "#8B8893",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-smelly-primer",
@@ -3765,7 +3767,7 @@
     "type": "opaque",
     "hex": "#00545E",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-sotek-green",
@@ -3835,8 +3837,7 @@
     "type": "opaque",
     "hex": "#584E2D",
     "code": null,
-    "discontinued": false,
-    "metallic": true
+    "discontinued": false
   },
   {
     "id": "citadel-steel-legion-drab-air",
@@ -3846,8 +3847,7 @@
     "type": "opaque",
     "hex": "#584E2D",
     "code": null,
-    "discontinued": false,
-    "metallic": true
+    "discontinued": true
   },
   {
     "id": "citadel-stegadon-scale-green",
@@ -3912,7 +3912,7 @@
   },
   {
     "id": "citadel-stormshield",
-    "name": "Stormshield",
+    "name": "Stormshield Satin Varnish",
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
@@ -3948,7 +3948,7 @@
     "type": "opaque",
     "hex": "#597F1C",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-sunburst-yellow",
@@ -3978,7 +3978,7 @@
     "type": "opaque",
     "hex": "#17A166",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-sycorax-bronze",
@@ -4059,7 +4059,7 @@
     "type": "opaque",
     "hex": "#A07409",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-tanned-flesh",
@@ -4073,7 +4073,7 @@
   },
   {
     "id": "citadel-tau-light-ochre",
-    "name": "Tau Light Ochre",
+    "name": "T'au Light Ochre",
     "brand": "Warhammer",
     "range": "Layer",
     "type": "opaque",
@@ -4083,13 +4083,13 @@
   },
   {
     "id": "citadel-tau-light-ochre-air",
-    "name": "Tau Light Ochre",
+    "name": "T'au Light Ochre",
     "brand": "Warhammer",
     "range": "Air",
     "type": "opaque",
     "hex": "#BC6B10",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-tausept-ochre",
@@ -4159,7 +4159,7 @@
     "type": "opaque",
     "hex": "#C8B79D",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-terracotta",
@@ -4260,7 +4260,7 @@
     "type": "opaque",
     "hex": "#396A70",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-tin-bitz",
@@ -4275,7 +4275,7 @@
   },
   {
     "id": "citadel-troll-slayer-orange",
-    "name": "Troll Slayer Orange",
+    "name": "Trollslayer Orange",
     "brand": "Warhammer",
     "range": "Layer",
     "type": "opaque",
@@ -4285,7 +4285,7 @@
   },
   {
     "id": "citadel-troll-slayer-orange-air",
-    "name": "Troll Slayer Orange",
+    "name": "Trollslayer Orange",
     "brand": "Warhammer",
     "range": "Air",
     "type": "opaque",
@@ -4311,7 +4311,7 @@
     "type": "opaque",
     "hex": "#863231",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-typhon-ash",
@@ -4431,7 +4431,7 @@
     "type": "opaque",
     "hex": "#CE8D51",
     "code": null,
-    "discontinued": false,
+    "discontinued": true,
     "metallic": true
   },
   {
@@ -4472,7 +4472,7 @@
     "type": "opaque",
     "hex": "#7E3331",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-vile-green",
@@ -4522,7 +4522,7 @@
     "type": "opaque",
     "hex": "#223C2E",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-waaagh-flesh",
@@ -4552,7 +4552,7 @@
     "type": "opaque",
     "hex": "#317E57",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-warlock-purple",
@@ -4623,7 +4623,7 @@
     "type": "glaze",
     "hex": "#6DC066",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-wazdakka-red",
@@ -4683,7 +4683,7 @@
     "type": "opaque",
     "hex": "#620104",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-wrack-white",
@@ -4753,7 +4753,7 @@
     "type": "opaque",
     "hex": "#6C4811",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-yriel-yellow",

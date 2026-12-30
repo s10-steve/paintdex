@@ -269,14 +269,14 @@ export const SCHEME_PRESETS: PresetSpec[] = [
         paints: [
           ref("citadel-screamer-pink", "base", { name: "Screamer Pink", brand: "Warhammer", range: "Base", hex: "#7A0E44" }),
           ref("citadel-carroburg-crimson", "wash", { name: "Carroburg Crimson", brand: "Warhammer", range: "Shade", hex: "#752455" }),
-          ref("citadel-emperor-children", "layer", { name: "Emperor Children", brand: "Warhammer", range: "Layer", hex: "#B74073" }),
+          ref("citadel-emperor-children", "layer", { name: "Emperor's Children", brand: "Warhammer", range: "Layer", hex: "#B74073" }),
         ],
       },
       {
         name: "Lenses",
         paints: [
           ref("citadel-jokaero-orange", "base", { name: "Jokaero Orange", brand: "Warhammer", range: "Base", hex: "#ED3814" }),
-          ref("citadel-troll-slayer-orange", "layer", { name: "Troll Slayer Orange", brand: "Warhammer", range: "Layer", hex: "#F16C23" }),
+          ref("citadel-troll-slayer-orange", "layer", { name: "Trollslayer Orange", brand: "Warhammer", range: "Layer", hex: "#F16C23" }),
           ref("citadel-fire-dragon-bright", "layer", { name: "Fire Dragon Bright", brand: "Warhammer", range: "Layer", hex: "#F4874E" }),
           ref("citadel-white-scar", "highlight", { name: "White Scar", brand: "Warhammer", range: "Layer", hex: "#FFFFFF" }),
         ],
