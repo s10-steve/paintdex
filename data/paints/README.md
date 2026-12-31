@@ -201,6 +201,12 @@ before correcting one:
 - The shop titles 224 "Hooker's Green Deep Hue Permanent", but its own product
   label, the leaflet and Heavy Body's 224 all say "Hue Permanent".
 
+83 of the 105 Heavy Body hexes come from the same shop's swatches (December 2026):
+the median of the flat middle of each smear, clear of its shine and shadow. At
+least 11 of the imported values were nearly white. The 22 that were
+already within ΔE 5 were left, which keeps Titanium White from picking up the
+photo's shading. A re-import would undo this.
+
 A colour has the same code in Heavy Body and in ink, so a Liquitex code alone
 doesn't name one paint. Upstream has no Liquitex inks, so a re-import would drop
 them.
