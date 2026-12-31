@@ -275,7 +275,7 @@ export const SCHEME_PRESETS: PresetSpec[] = [
       {
         name: "Lenses",
         paints: [
-          ref("citadel-jokaero-orange", "base", { name: "Jokaero Orange", brand: "Warhammer", range: "Base", hex: "#ED3814" }),
+          ref("citadel-jokaero-orange", "base", { name: "Jokaero Orange", brand: "Warhammer", range: "Base", hex: "#AF300D" }),
           ref("citadel-troll-slayer-orange", "layer", { name: "Trollslayer Orange", brand: "Warhammer", range: "Layer", hex: "#F16C23" }),
           ref("citadel-fire-dragon-bright", "layer", { name: "Fire Dragon Bright", brand: "Warhammer", range: "Layer", hex: "#F4874E" }),
           ref("citadel-white-scar", "highlight", { name: "White Scar", brand: "Warhammer", range: "Layer", hex: "#FFFFFF" }),

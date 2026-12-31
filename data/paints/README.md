@@ -229,9 +229,15 @@ old values.
 
 Warhammer was checked against the same official chart as Contrast: 11 names
 corrected, 45 paints missing from it marked discontinued (33 Air, eight Dry, four
-Glaze), and four metallic flags fixed. Its colours weren't copied outside Contrast,
-because the print is muted: Corax White comes out grey. Tone Pro and Spray
-aren't on it. A re-import would bring back upstream's names.
+Glaze), and four metallic flags fixed. The print is muted
+(Corax White comes out grey), so outside Contrast the colours were checked against
+the pictures on Warhammer's shop instead. Those are flat, except that shades run
+down to full strength at the bottom, Contrast is solid on the left and metallics
+fade from a dark edge to a white centre. Most of ours already matched, so only the
+eight that were clearly off changed. Contrast stayed as it was: the shop's version
+is about what v0.17.0 used. The shop's Sybarite Green looks like the wrong picture.
+White Scar spray was added, and five more paints the shop doesn't sell were marked
+discontinued. A re-import would bring back upstream's names and those colours.
 
 Hex values are approximate and derived from manufacturer/community sources — the
 whole point of keeping them here as open data is that anyone can correct them.
