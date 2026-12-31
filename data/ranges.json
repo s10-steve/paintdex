@@ -434,6 +434,13 @@
         "format": "brush",
         "binder": "acrylic",
         "defaultType": "opaque"
+      },
+      "Professional Acrylic Ink": {
+        "slug": "professional-acrylic-ink",
+        "line": "professional-acrylic-ink",
+        "format": "brush",
+        "binder": "acrylic",
+        "defaultType": "ink"
       }
     },
     "Mig": {

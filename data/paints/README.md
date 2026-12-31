@@ -188,6 +188,23 @@ site, because Vallejo's own chart (CC346) wasn't reachable. The eight auxiliary
 products on the chart (mediums, thinner, varnishes, liquid mask) are left out:
 they have no colour. Upstream has no Squidmar Color paints, so a re-import would drop them.
 
+The 55 Liquitex Professional Acrylic Ink hexes are sampled from the painted
+swatches on Liquitex's UK shop (December 2026): the median of everything darker
+than the paper. Names and codes come from its Acrylic Ink leaflet. Things to know
+before correcting one:
+
+- The swatches are washes that run from pale to nearly black, so a hex is a
+  middle value. The leaflet's chart is flat colour and often quite different
+  (it prints Purple as lavender and Sepia as red-brown).
+- The shop shows the Red Shade picture for Phthalocyanine Blue Green Shade, so
+  that one uses the leaflet's colour.
+- The shop titles 224 "Hooker's Green Deep Hue Permanent", but its own product
+  label, the leaflet and Heavy Body's 224 all say "Hue Permanent".
+
+A colour has the same code in Heavy Body and in ink, so a Liquitex code alone
+doesn't name one paint. Upstream has no Liquitex inks, so a re-import would drop
+them.
+
 Vallejo's codes, names and ink types were corrected against its own charts (see
 `data/sources.json`): 53 missing codes, eight names, 12 Game Color inks and a
 second copy of Viking Grey. 13 paints that were on the charts but not here were

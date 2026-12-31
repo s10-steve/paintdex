@@ -484,7 +484,8 @@ function matchRow(original: ListRow, index: Index): RowMatch {
 
   if (byCode.length) {
     const agreed = name ? byCode.filter((p) => byName.includes(p)) : byCode;
-    if (agreed.length) return settle(agreed);
+    // Liquitex reuses a colour's code and name across ranges.
+    if (agreed.length) return settle(inRange(agreed, range));
     // The code says one paint and the name says something else. When the name
     // is nothing we know it's a rename or another spelling, so the code is the
     // guess; when it's a different paint, only the user can say which is right.

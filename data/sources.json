@@ -162,6 +162,21 @@
       }
     },
     {
+      "id": "liquitex-acrylic-ink-leaflet",
+      "brand": "Liquitex",
+      "title": "Acrylic Ink leaflet",
+      "url": "https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQX-LEAFLET-INK-ENG-WEB..pdf?v=1704833743",
+      "version": "December 2022",
+      "sha256": "b61e482cca9a43562cb10d3136a270924c643ab68b5120f08e3251e0eef207a8",
+      "checked": "2026-12-31",
+      "ranges": {
+        "Professional Acrylic Ink": {
+          "status": "validated",
+          "note": "Names and codes from the leaflet, and the same 55 inks are on Liquitex's UK shop; colours from the painted swatches on that shop, except Phthalocyanine Blue Green Shade, where the shop shows the Red Shade picture"
+        }
+      }
+    },
+    {
       "id": "pro-acryl-swatch-list",
       "brand": "Pro Acryl",
       "title": "Swatch List",

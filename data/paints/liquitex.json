@@ -1060,5 +1060,560 @@
     "hex": "#C08521",
     "code": "416",
     "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-bismuth-yellow",
+    "name": "Bismuth Yellow",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FEE924",
+    "code": "155",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-bright-orange",
+    "name": "Bright Orange",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FE5A1A",
+    "code": "720",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-cadmium-yellow-light-hue",
+    "name": "Cadmium Yellow Light Hue",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FDEF4F",
+    "code": "159",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-carbon-black",
+    "name": "Carbon Black",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#36322D",
+    "code": "337",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-cerulean-blue-hue",
+    "name": "Cerulean Blue Hue",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#2C99B2",
+    "code": "470",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-deep-violet",
+    "name": "Deep Violet",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#863060",
+    "code": "115",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-dioxazine-purple",
+    "name": "Dioxazine Purple",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#633F77",
+    "code": "186",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-blue",
+    "name": "Fluorescent Blue",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#36C4FE",
+    "code": "984",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-green",
+    "name": "Fluorescent Green",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#02E04E",
+    "code": "985",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-orange",
+    "name": "Fluorescent Orange",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FE7336",
+    "code": "982",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-pink",
+    "name": "Fluorescent Pink",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FE6FA3",
+    "code": "987",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-red",
+    "name": "Fluorescent Red",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FD4137",
+    "code": "983",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-fluorescent-yellow",
+    "name": "Fluorescent Yellow",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#F2FF3D",
+    "code": "981",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-hooker-s-green-hue-permanent",
+    "name": "Hooker’s Green Hue Permanent",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#265B21",
+    "code": "224",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-iridescent-bright-gold",
+    "name": "Iridescent Bright Gold",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#E9AF4E",
+    "code": "234",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "liquitex-acrylic-ink-iridescent-bright-silver",
+    "name": "Iridescent Bright Silver",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#9A9482",
+    "code": "236",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "liquitex-acrylic-ink-iridescent-rich-bronze",
+    "name": "Iridescent Rich Bronze",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#8E562A",
+    "code": "229",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "liquitex-acrylic-ink-iridescent-rich-copper",
+    "name": "Iridescent Rich Copper",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#B75130",
+    "code": "230",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "liquitex-acrylic-ink-iridescent-rose-gold",
+    "name": "Iridescent Rose Gold",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#C25D4B",
+    "code": "227",
+    "discontinued": false,
+    "metallic": true
+  },
+  {
+    "id": "liquitex-acrylic-ink-muted-green",
+    "name": "Muted Green",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#1D4741",
+    "code": "501",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-muted-grey",
+    "name": "Muted Grey",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#3E3440",
+    "code": "505",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-muted-pink",
+    "name": "Muted Pink",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#B0474F",
+    "code": "504",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-muted-turquoise",
+    "name": "Muted Turquoise",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#1B4352",
+    "code": "503",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-muted-violet",
+    "name": "Muted Violet",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#6F3147",
+    "code": "502",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-naphthol-crimson",
+    "name": "Naphthol Crimson",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#E23E3C",
+    "code": "292",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-naphthol-red-light",
+    "name": "Naphthol Red Light",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#F84D3C",
+    "code": "294",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-neutral-gray-5",
+    "name": "Neutral Gray 5",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#919183",
+    "code": "599",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-perylene-maroon",
+    "name": "Perylene Maroon",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#B54C47",
+    "code": "507",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-phthalocyanine-blue-green-shade",
+    "name": "Phthalocyanine Blue Green Shade",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#003B71",
+    "code": "316",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-phthalocyanine-blue-red-shade",
+    "name": "Phthalocyanine Blue Red Shade",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#443467",
+    "code": "314",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-phthalocyanine-green-blue-shade",
+    "name": "Phthalocyanine Green Blue Shade",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#027B5A",
+    "code": "317",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-phthalocyanine-green-yellow-shade",
+    "name": "Phthalocyanine Green Yellow Shade",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#018A38",
+    "code": "319",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-prism-violet",
+    "name": "Prism Violet",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#744566",
+    "code": "391",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-prussian-blue-hue",
+    "name": "Prussian Blue Hue",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#38507A",
+    "code": "320",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-purple",
+    "name": "Purple",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#672460",
+    "code": "015",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-pyrrole-red",
+    "name": "Pyrrole Red",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#F95D5D",
+    "code": "321",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-quinacridone-magenta",
+    "name": "Quinacridone Magenta",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#DF2973",
+    "code": "114",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-red-oxide",
+    "name": "Red Oxide",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#DE7B51",
+    "code": "335",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-rubine-red",
+    "name": "Rubine Red",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#DD475A",
+    "code": "388",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-sap-green-permanent",
+    "name": "Sap Green Permanent",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#1A4220",
+    "code": "315",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-sepia",
+    "name": "Sepia",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#6B503A",
+    "code": "609",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-titanium-white",
+    "name": "Titanium White",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#F0F0EE",
+    "code": "432",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-transparent-burnt-sienna",
+    "name": "Transparent Burnt Sienna",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#C5633B",
+    "code": "129",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-transparent-burnt-umber",
+    "name": "Transparent Burnt Umber",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#8B5D3B",
+    "code": "130",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-transparent-raw-sienna",
+    "name": "Transparent Raw Sienna",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#DEAB4E",
+    "code": "332",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-transparent-raw-umber",
+    "name": "Transparent Raw Umber",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#71471E",
+    "code": "333",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-turquoise",
+    "name": "Turquoise",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#048186",
+    "code": "287",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-turquoise-deep",
+    "name": "Turquoise Deep",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#024D51",
+    "code": "561",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-vivid-lime-green",
+    "name": "Vivid Lime Green",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#5BBF27",
+    "code": "740",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-vivid-red-orange",
+    "name": "Vivid Red Orange",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FE5741",
+    "code": "620",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-yellow-deep",
+    "name": "Yellow Deep",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FEA235",
+    "code": "295",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-yellow-medium-azo",
+    "name": "Yellow Medium Azo",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FFE904",
+    "code": "412",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-yellow-orange",
+    "name": "Yellow Orange",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FF934B",
+    "code": "298",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-yellow-orange-azo",
+    "name": "Yellow Orange Azo",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#FEC811",
+    "code": "414",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-acrylic-ink-yellow-oxide",
+    "name": "Yellow Oxide",
+    "brand": "Liquitex",
+    "range": "Professional Acrylic Ink",
+    "type": "ink",
+    "hex": "#EA9D2C",
+    "code": "416",
+    "discontinued": false
   }
 ]
