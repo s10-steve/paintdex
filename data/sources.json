@@ -177,6 +177,21 @@
       }
     },
     {
+      "id": "liquitex-heavy-body-leaflet",
+      "brand": "Liquitex",
+      "title": "Heavy Body leaflet",
+      "url": "https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQX-HEAVY-BODY-LEAFLET-ENG-2024_0a44c168-3808-40e7-aba7-c5872f6122d8.pdf?v=1704831920",
+      "version": "January 2024",
+      "sha256": "4e568bbadaf54f0eeec0718f60aa7373098d703b395dc88000ea64b0c2b17ddf",
+      "checked": "2026-12-31",
+      "ranges": {
+        "Liquitex Heavy Body Acrylix": {
+          "status": "partial",
+          "note": "All 105 codes match. Open: 11 of the leaflet's 116 colours are missing here (the cadmiums, the cobalts and Transparent Mixing White), it spells 322 Indanthrene Blue, and 810 is Light Portrait Pink. Colours come from the paint swatches on Liquitex's UK shop"
+        }
+      }
+    },
+    {
       "id": "pro-acryl-swatch-list",
       "brand": "Pro Acryl",
       "title": "Swatch List",

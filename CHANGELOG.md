@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.33.1] - 2026-12-31
+
+### Fixed
+
+- **83 Liquitex Heavy Body colours match the official shop.** At least 11 were nearly
+  white, including Burnt Umber, Payne's Gray and Dioxazine Purple, and many others were
+  duller than the paint. The other 22 already agreed and stay as they were. Colour
+  matches for these paints will change. Schemes you've already saved keep the old
+  colour until you add the paint again.
+
 ## [0.33.0] - 2026-12-31
 
 ### Added
