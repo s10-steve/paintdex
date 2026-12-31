@@ -1,6 +1,6 @@
 import { ciede2000, hexToLab } from "@/lib/color";
 import { canonicalBrand } from "./brand-aliases";
-import type { BrowsePaint } from "./types";
+import { rangesOf, type BrowsePaint } from "./types";
 
 /**
  * Recover a catalogue id for a paint in a scheme: by the maker's code when it
@@ -165,7 +165,12 @@ function cataloguePaint(
   if (!coded) return closest(byName, paint.hex);
 
   const agreed = coded.filter((p) => norm(p.name) === norm(paint.name));
-  if (agreed.length) return closest(agreed, paint.hex);
+  if (agreed.length) {
+    // Liquitex numbers a colour, not a bottle: Heavy Body and Acrylic Ink
+    // Titanium White are both 432, so the range has to separate them.
+    const inRange = agreed.filter((p) => rangesOf(p).some((r) => norm(r) === norm(paint.range)));
+    return closest(inRange.length ? inRange : agreed, paint.hex);
+  }
 
   // The code and the name point at different paints. Either the maker renamed
   // this one and reused its name, or we corrected a code that was on the wrong

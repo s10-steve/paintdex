@@ -231,6 +231,16 @@ describe("cataloguePaintId", () => {
       expect(cataloguePaintId({ ...q, hex: undefined }, corrected)).toBe("ap-brown");
     });
 
+    it("lets the range decide when two paints share a code and a name", () => {
+      const pair = [
+        paint("lq-hb", "Titanium White", "Liquitex", "Heavy Body", { code: "432", hex: "#FFFFFF" }),
+        paint("lq-ink", "Titanium White", "Liquitex", "Acrylic Ink", { code: "432", hex: "#F0F0EE" }),
+      ];
+      // The ink's own colour, but saved from Heavy Body before a hex correction.
+      const q = { ...query("Titanium White", "Liquitex", "Heavy Body"), code: "432", hex: "#F0F0EE" };
+      expect(cataloguePaintId(q, pair)).toBe("lq-hb");
+    });
+
     it("lets the name decide when two paints carry one code", () => {
       const shared = [
         paint("ap-brown", "Basilisk Brown", "Army Painter", "Warpaints", { code: "WP1405" }),

@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-31
+
+### Added
+
+- **Liquitex Professional Acrylic Ink**, all 55 colours, with codes. The colours are read
+  from the painted swatches on Liquitex's own shop. Inks look darker straight from the
+  bottle and paler thinned over white, so take each one as a middle value.
+  Phthalocyanine Blue Green Shade comes from Liquitex's printed chart instead, because
+  the shop shows the wrong picture for it.
+
+### Fixed
+
+- **A paint in a scheme is matched within its own range first.** Liquitex uses one number
+  per colour, so its Heavy Body and ink Titanium White share a name and a code, and
+  the owned and wishlist buttons could have picked the wrong one. Importing a list uses the
+  range the same way.
+
 ## [0.32.0] - 2026-12-31
 
 ### Added
