@@ -207,7 +207,7 @@
     "type": "technical",
     "hex": "#E8D36F",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-armageddon-dust",
@@ -215,7 +215,7 @@
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
-    "hex": "#D2AD00",
+    "hex": "#E3D374",
     "code": null,
     "discontinued": false
   },
@@ -235,7 +235,7 @@
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
-    "hex": "#767675",
+    "hex": "#9D9D9D",
     "code": null,
     "discontinued": false
   },
@@ -247,7 +247,7 @@
     "type": "technical",
     "hex": "#9D9D9D",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-astronomicon-grey",
@@ -418,7 +418,7 @@
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
-    "hex": "#451636",
+    "hex": "#431023",
     "code": null,
     "discontinued": false
   },
@@ -1029,7 +1029,7 @@
     "type": "primer",
     "hex": "#FFFFFF",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-corvus-black",
@@ -1719,7 +1719,7 @@
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
-    "hex": "#4B213C",
+    "hex": "#612E3D",
     "code": null,
     "discontinued": false
   },
@@ -1729,7 +1729,7 @@
     "brand": "Warhammer",
     "range": "Air",
     "type": "opaque",
-    "hex": "#4B213C",
+    "hex": "#612E3D",
     "code": null,
     "discontinued": true
   },
@@ -2229,7 +2229,7 @@
     "brand": "Warhammer",
     "range": "Base",
     "type": "opaque",
-    "hex": "#ED3814",
+    "hex": "#AF300D",
     "code": null,
     "discontinued": false
   },
@@ -2936,7 +2936,7 @@
     "type": "varnish",
     "hex": "#FAFAFA",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-naggaroth-night",
@@ -3867,7 +3867,7 @@
     "type": "technical",
     "hex": "#70490D",
     "code": null,
-    "discontinued": false
+    "discontinued": true
   },
   {
     "id": "citadel-stirland-mud",
@@ -3875,7 +3875,7 @@
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
-    "hex": "#482B00",
+    "hex": "#6C4814",
     "code": null,
     "discontinued": false
   },
@@ -4440,7 +4440,7 @@
     "brand": "Warhammer",
     "range": "Technical",
     "type": "technical",
-    "hex": "#E1E1E1",
+    "hex": "#FFFFFF",
     "code": null,
     "discontinued": false
   },
@@ -4771,7 +4771,7 @@
     "brand": "Warhammer",
     "range": "Layer",
     "type": "opaque",
-    "hex": "#D89D1B",
+    "hex": "#C19630",
     "code": null,
     "discontinued": false
   },
@@ -6392,6 +6392,16 @@
     "range": "Tone Pro",
     "type": "medium",
     "hex": "#F9F9F9",
+    "code": null,
+    "discontinued": false
+  },
+  {
+    "id": "warhammer-white-scar-spray",
+    "name": "White Scar",
+    "brand": "Warhammer",
+    "range": "Spray",
+    "type": "primer",
+    "hex": "#FFFFFF",
     "code": null,
     "discontinued": false
   }

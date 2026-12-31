@@ -348,39 +348,58 @@
       "url": "https://images.ctfassets.net/ur4mtvpiojcu/2c4LUxfCxdfRyH9EP4J071/882fe0bd96dca477e43263e90e68a71f/LPB_P-25-WHColourChat.jpg",
       "version": null,
       "sha256": "7348e4ca0880798dfe135cd7e90ec984d5846600bcea37c678bd109d23e4a115",
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "ranges": {
         "Base": {
-          "status": "partial",
-          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+          "status": "validated",
+          "note": "Names and the paint list match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted"
         },
         "Layer": {
-          "status": "partial",
-          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+          "status": "validated",
+          "note": "Names and the paint list match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted. The shop's Sybarite Green looks like the wrong picture, so ours was kept"
         },
         "Shade": {
-          "status": "partial",
-          "note": "Names and the paint list match. The chart prints muted colours (Corax White is grey), so ours weren't changed to match it"
+          "status": "validated",
+          "note": "Names and the paint list match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted, read at the bottom of the picture"
         },
         "Contrast": {
           "status": "partial",
-          "note": "Names and the paint list match, and the colours were sampled from it"
+          "note": "Names and the paint list match, and the colours were sampled from the chart. The shop's are lighter, and were tried and dropped in v0.17.1"
         },
         "Dry": {
-          "status": "partial",
-          "note": "Names match, and the colours are close. Eight paints missing from it are marked discontinued"
+          "status": "validated",
+          "note": "Names match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted. Eight paints missing from both are marked discontinued"
         },
         "Air": {
-          "status": "partial",
-          "note": "Names match. 33 paints missing from it are marked discontinued. Its colours are muted, so ours weren't changed"
+          "status": "validated",
+          "note": "Names match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted. 33 paints missing from both are marked discontinued. The clear paints were left"
         },
         "Technical": {
-          "status": "partial",
-          "note": "Names match. Armageddon Dunes, Astrogranite Debris and Stirland Battlemire aren't on it, and their status is unknown"
+          "status": "validated",
+          "note": "Names match; colours checked against the pictures on Warhammer's shop, which is the colour source for Warhammer because the chart prints them muted. Armageddon Dunes, Astrogranite Debris and Stirland Battlemire are missing from both and marked discontinued"
         },
         "Glaze": {
+          "status": "validated",
+          "note": "Missing from both the chart and the shop, so the range is marked discontinued"
+        }
+      }
+    },
+    {
+      "id": "warhammer-shop",
+      "brand": "Warhammer",
+      "title": "Warhammer shop paint pictures",
+      "url": "https://www.warhammer.com/en-GB/shop/build-and-paint/paint",
+      "version": null,
+      "sha256": null,
+      "checked": "2026-12-31",
+      "ranges": {
+        "Tone Pro": {
           "status": "partial",
-          "note": "None of the four are on it, so the range is marked discontinued"
+          "note": "Names and the paint list match, and every colour is close to the shop's picture"
+        },
+        "Spray": {
+          "status": "partial",
+          "note": "White Scar added. Corax White and Munitorum Varnish aren't sold there and are marked discontinued. The colours match, apart from the metallics, which are shown as gradients"
         }
       }
     }
