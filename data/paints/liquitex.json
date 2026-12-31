@@ -151,6 +151,56 @@
     "discontinued": false
   },
   {
+    "id": "liquitex-cadmium-orange",
+    "name": "Cadmium Orange",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#FC7502",
+    "code": "150",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cadmium-red-light",
+    "name": "Cadmium Red Light",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#FF3B09",
+    "code": "152",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cadmium-red-medium",
+    "name": "Cadmium Red Medium",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#E6100D",
+    "code": "154",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cadmium-yellow-light",
+    "name": "Cadmium Yellow Light",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#F7E00D",
+    "code": "160",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cadmium-yellow-medium",
+    "name": "Cadmium Yellow Medium",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#FECB01",
+    "code": "161",
+    "discontinued": false
+  },
+  {
     "id": "liquitex-cerulean-blue",
     "name": "Cerulean Blue",
     "brand": "Liquitex",
@@ -178,6 +228,56 @@
     "type": "opaque",
     "hex": "#41642A",
     "code": "166",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cobalt-blue",
+    "name": "Cobalt Blue",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#0D3082",
+    "code": "170",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cobalt-blue-hue",
+    "name": "Cobalt Blue Hue",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#171D75",
+    "code": "381",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cobalt-green",
+    "name": "Cobalt Green",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#025948",
+    "code": "171",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cobalt-teal",
+    "name": "Cobalt Teal",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#01AD97",
+    "code": "172",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-cobalt-turquoise",
+    "name": "Cobalt Turquoise",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "opaque",
+    "hex": "#016B61",
+    "code": "169",
     "discontinued": false
   },
   {
@@ -889,6 +989,16 @@
     "type": "glaze",
     "hex": "#302219",
     "code": "130",
+    "discontinued": false
+  },
+  {
+    "id": "liquitex-transparent-mixing-white",
+    "name": "Transparent Mixing White",
+    "brand": "Liquitex",
+    "range": "Liquitex Heavy Body Acrylix",
+    "type": "glaze",
+    "hex": "#EEEBDF",
+    "code": "430",
     "discontinued": false
   },
   {
