@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-31
+
+### Added
+
+- **The 11 Liquitex Heavy Body colours we were missing**, so all 116 are now here: five
+  cadmiums, Cobalt Blue, Cobalt Blue Hue, Cobalt Green, Cobalt Teal, Cobalt Turquoise and
+  Transparent Mixing White. Colours are read from Liquitex's own shop. Transparent Mixing
+  White shows as off-white, but it's made for lightening mixes, not for covering.
+
 ## [0.33.1] - 2026-12-31
 
 ### Fixed

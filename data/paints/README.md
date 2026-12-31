@@ -207,6 +207,9 @@ least 11 of the imported values were nearly white. The 22 that were
 already within ΔE 5 were left, which keeps Titanium White from picking up the
 photo's shading. A re-import would undo this.
 
+The 11 Heavy Body colours upstream lacks (the cadmiums, the cobalts and Transparent
+Mixing White) were read from the same swatches the same way.
+
 A colour has the same code in Heavy Body and in ink, so a Liquitex code alone
 doesn't name one paint. Upstream has no Liquitex inks, so a re-import would drop
 them.
