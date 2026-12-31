@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-31
+
+### Added
+
+- **Warhammer's White Scar spray**, which we were missing.
+
+### Changed
+
+- **Five more Warhammer paints are marked discontinued**, because Warhammer's shop
+  no longer lists them: Corax White spray, Munitorum Varnish, Armageddon Dunes,
+  Astrogranite Debris and Stirland Battlemire. They're hidden from browsing unless
+  you ask for discontinued paints, and stay in your lists and schemes.
+
+### Fixed
+
+- **Eight Warhammer colours match the official shop.** Jokaero Orange is a darker,
+  redder orange, Armageddon Dust is a pale sand and Valhallan Blizzard is white. The
+  others are Barak-Nar Burgundy, Gal Vorbak Red, Zamesi Desert, Astrogranite and
+  Stirland Mud. Colour matches for these paints will change. We compared the rest of
+  the range too, and most of it already matched. Contrast paints stay as they were,
+  because the shop's lighter versions read too pale in the scheme designer.
+
 ## [0.31.2] - 2026-12-30
 
 ### Changed
